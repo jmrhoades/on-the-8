@@ -16,22 +16,32 @@
     [super awakeFromNib];
 
     self.backgroundColor = [UIColor blackColor];
-    
+
+    // Continuous ("squircle") rounded corners matching the device screen shape.
+    // The radius is set once here; as the cell resizes the clipping scales naturally.
+    self.layer.cornerCurve = kCACornerCurveContinuous;
+    self.layer.cornerRadius = 20.0f;
+    self.clipsToBounds = YES;
+
     //UIFont *labelFont = [UIFont fontWithName:@"Bryant-RegularCondensed" size:28.f];
     UIFont *labelFont = [CountdownViewController getCornerLabelFont];
     UIFont *fieldFont = [UIFont fontWithName:labelFont.fontName size:labelFont.pointSize*1.0f];
     UIFont *ccFont = [UIFont fontWithName:labelFont.fontName size:labelFont.pointSize*0.75f];
-   
+
     UIColor *fieldColor = StyleKit.cellTextFieldColor;
     fieldColor = StyleKit.yellow1;
     UIColor *labelColor = StyleKit.gray1;
-    
+
     CGFloat w = [UIScreen mainScreen].bounds.size.width;
     CGFloat h = [UIScreen mainScreen].bounds.size.height;
     CGFloat baseSize = w;
     CGFloat cornerMargin = 8.f;
     if (w > h) { baseSize = h; }
     if (baseSize > 700) { cornerMargin = 16.f; }
+
+    // Extra inset so corner labels clear the rounded corners
+    CGFloat cornerInset = self.layer.cornerRadius * 0.3f;
+    cornerMargin += cornerInset;
     
     // Center
     _barCountPicker.pickerViewStyle = AKPickerViewStyleFlat;
@@ -191,36 +201,14 @@
     _accentViewWidth.constant = cellWidth;
     _accentViewHeight.constant = cellHeight;
 
-    // Account for safe area insets so labels don't get clipped by rounded corners
-    UIEdgeInsets safeInsets = UIEdgeInsetsZero;
-    if (@available(iOS 11.0, *)) {
-        safeInsets = self.safeAreaInsets;
-    }
-
     CGFloat baseSize = [UIScreen mainScreen].bounds.size.width;
     CGFloat margin = 32.f;
-    CGFloat cornerMargin = 8.f;
-    CGFloat lineWidth = 4.f;
     if ([UIScreen mainScreen].bounds.size.width > [UIScreen mainScreen].bounds.size.height) { baseSize = [UIScreen mainScreen].bounds.size.height;}
     // iPad
     if (baseSize > 700) {
-        lineWidth = 8.f;
         margin = 80.f;
-        cornerMargin = 16.f;
     }
 
-    // Recompute corner label positions with safe area offsets
-    CGFloat topInset = safeInsets.top;
-    CGFloat bottomInset = safeInsets.bottom;
-
-    // Top labels: offset down by safe area top inset
-    _titleFieldY.constant = -_titleFieldHeight.constant/2 + cornerMargin + topInset;
-    _keyFieldY.constant = -_keyFieldHeight.constant/2 + cornerMargin + topInset;
-
-    // Bottom labels: offset up by safe area bottom inset
-    _ccLabelY.constant = -_ccLabelHeight.constant/2 + cornerMargin + bottomInset;
-    _timerLabelY.constant = -_timerLabelHeight.constant/2 + cornerMargin + bottomInset;
-    _bpmLabelY.constant = -_bpmLabelHeight.constant/2 + cornerMargin + bottomInset;
     CGRect ringBounds = CGRectMake(0, 0, baseSize - (margin*2), baseSize - (margin*2));
     UIBezierPath *path = [UIBezierPath bezierPathWithOvalInRect:CGRectInset(ringBounds, 0, 0)];
     _maskShape.path = path.CGPath;
@@ -245,8 +233,9 @@
             ringScaleFactor = 0.5f;
         }
     }
+
     CGFloat duration = 0.33;
-    
+
     [self layoutIfNeeded];
 
     [UIView animateWithDuration:duration animations:^{

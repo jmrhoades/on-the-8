@@ -29,10 +29,8 @@
     self.navigationController.view.backgroundColor = StyleKit.cellBgColor;
     self.edgesForExtendedLayout = UIRectEdgeAll;
     self.extendedLayoutIncludesOpaqueBars = YES;
-    if (@available(iOS 11.0, *)) {
-        self.additionalSafeAreaInsets = UIEdgeInsetsZero;
-        self.view.insetsLayoutMarginsFromSafeArea = NO;
-    }
+    self.additionalSafeAreaInsets = UIEdgeInsetsZero;
+    self.view.insetsLayoutMarginsFromSafeArea = NO;
     
     // Set up PGMIDI Session, listen for notifications
     PGMidiSession *session = [PGMidiSession sharedSession];

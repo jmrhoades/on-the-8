@@ -74,10 +74,8 @@ static NSString * const SongCellIdentifier = @"SongCell";
     self.navigationController.view.backgroundColor = StyleKit.cellBgColor;
     self.edgesForExtendedLayout = UIRectEdgeAll;
     self.extendedLayoutIncludesOpaqueBars = YES;
-    if (@available(iOS 11.0, *)) {
-        self.additionalSafeAreaInsets = UIEdgeInsetsZero;
-        self.view.insetsLayoutMarginsFromSafeArea = NO;
-    }
+    self.additionalSafeAreaInsets = UIEdgeInsetsZero;
+    self.view.insetsLayoutMarginsFromSafeArea = NO;
     
     // Set Up Top Buttons
     CGRect buttonFrame = CGRectMake(0, 0, 24.0, 24.0);
@@ -117,6 +115,10 @@ static NSString * const SongCellIdentifier = @"SongCell";
     // Background Image
     _backgroundImageView.image = [StyleKit imageOfSongsBgSymbolWithFrame:_backgroundImageView.bounds color:[UIColor colorWithWhite:1.0 alpha:0.1]];
     _backgroundImageView.alpha = 1;
+
+    // Place buttons behind the collection view so they are revealed
+    // naturally as cells scale down, rather than fading in on top.
+    [self.view bringSubviewToFront:_songsCollectionView];
     
     // Bar Count Options
     _barCountPickerTitles = @[@"4", @"8", @"16", @"24", @"32", @"40", @"48", @"56", @"64"];
@@ -389,20 +391,13 @@ static NSString * const SongCellIdentifier = @"SongCell";
 }
 
 - (void) updateCornerButtons {
-    if (!_isFocussed) {
-        [self.view bringSubviewToFront:_topButtons];
-        [self.view bringSubviewToFront:_bottomButtons];
-        [UIView animateWithDuration:0.33 animations:^{
-            self->_topButtons.alpha = 1;
-            self->_bottomButtons.alpha = 1;
-        }];
-    } else {
-        [self.view bringSubviewToFront:_songsCollectionView];
-        [UIView animateWithDuration:0.33 animations:^{
-            self->_topButtons.alpha = 0;
-            self->_bottomButtons.alpha = 0;
-        }];
-    }
+    // Buttons live behind the collection view so they are naturally
+    // revealed/hidden as the cells scale down/up during the transition.
+    [self.view sendSubviewToBack:_backgroundImageView];
+    [UIView animateWithDuration:0.33 animations:^{
+        self->_topButtons.alpha = self->_isFocussed ? 0 : 1;
+        self->_bottomButtons.alpha = self->_isFocussed ? 0 : 1;
+    }];
 }
 
 - (NSNumber *) getFirstAvailableCC {

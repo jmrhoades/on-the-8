@@ -36,31 +36,22 @@
     [dataStore migrateLegacyLibraryIfNeeded];
 
     [[UIApplication sharedApplication] setIdleTimerDisabled:YES];
-    
-    // For iOS 12 and earlier (pre-scene support), create window here
-    if (@available(iOS 13.0, *)) {
-        // Window will be created by SceneDelegate
-    } else {
-        self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
-        self.window.backgroundColor = UIColor.blackColor;
-        UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-        self.window.rootViewController = [storyboard instantiateInitialViewController];
-        [self.window makeKeyAndVisible];
-    }
+
+    // Window is created by SceneDelegate (iOS 13+, guaranteed by iOS 15 minimum).
 
     return YES;
 }
 
 #pragma mark - UISceneSession lifecycle
 
-- (UISceneConfiguration *)application:(UIApplication *)application configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession options:(UISceneConnectionOptions *)options API_AVAILABLE(ios(13.0)) {
+- (UISceneConfiguration *)application:(UIApplication *)application configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession options:(UISceneConnectionOptions *)options {
     UISceneConfiguration *configuration = [UISceneConfiguration configurationWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
     configuration.delegateClass = [SceneDelegate class];
     configuration.storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
     return configuration;
 }
 
-- (void)application:(UIApplication *)application didDiscardSceneSessions:(NSSet<UISceneSession *> *)sceneSessions API_AVAILABLE(ios(13.0)) {
+- (void)application:(UIApplication *)application didDiscardSceneSessions:(NSSet<UISceneSession *> *)sceneSessions {
     // Clean up any resources specific to the discarded scenes as needed.
 }
 
