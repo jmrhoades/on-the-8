@@ -2,6 +2,12 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "self:On the 8.xcodeproj">
+      location = "self:">
+   </FileRef>
+   <FileRef
+      location = "group:fix_duplicate_launchscreen.py">
+   </FileRef>
+   <FileRef
+      location = "group:FIX_DUPLICATE_ERROR.md">
    </FileRef>
 </Workspace>

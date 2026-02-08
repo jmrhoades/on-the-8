@@ -16,10 +16,27 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    // Do any additional setup after loading the view.
-    
+
+    // Create WKWebView programmatically (replaces old UIWebView from storyboard)
+    WKWebViewConfiguration *config = [[WKWebViewConfiguration alloc] init];
+    _webView = [[WKWebView alloc] initWithFrame:self.view.bounds configuration:config];
+    _webView.navigationDelegate = self;
     _webView.backgroundColor = [UIColor clearColor];
-    _webView.opaque = FALSE;
+    _webView.opaque = NO;
+    _webView.translatesAutoresizingMaskIntoConstraints = NO;
+
+    [self.view addSubview:_webView];
+
+    // Pin below navigation bar and to superview edges
+    // The old storyboard had the web view below a navigation bar (44pt),
+    // but with Auto Layout we pin to safe area top to account for nav bar
+    [NSLayoutConstraint activateConstraints:@[
+        [_webView.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor],
+        [_webView.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],
+        [_webView.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
+        [_webView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor]
+    ]];
+
     [self loadHelpURL];
 }
 
@@ -30,7 +47,6 @@
 
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
 }
 
 - (void)loadHelpURL {
@@ -39,37 +55,23 @@
     [_webView loadRequest:request];
 }
 
-/*
-#pragma mark - Navigation
+#pragma mark - WKNavigationDelegate
 
-// In a storyboard-based application, you will often want to do a little preparation before navigation
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    // Get the new view controller using [segue destinationViewController].
-    // Pass the selected object to the new view controller.
-}
-*/
-
-
-#pragma mark - UIWebViewDelegate
-
-- (void)webViewDidStartLoad:(UIWebView *)webView {
-    [UIApplication sharedApplication].networkActivityIndicatorVisible = YES;
+- (void)webView:(WKWebView *)webView didStartProvisionalNavigation:(WKNavigation *)navigation {
+    // networkActivityIndicatorVisible is deprecated on iOS 13+, no replacement needed
 }
 
-- (void)webViewDidFinishLoad:(UIWebView *)webView {
-    [UIApplication sharedApplication].networkActivityIndicatorVisible = NO;
+- (void)webView:(WKWebView *)webView didFinishNavigation:(WKNavigation *)navigation {
+    // Loading complete
 }
 
-- (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error {
+- (void)webView:(WKWebView *)webView didFailProvisionalNavigation:(WKNavigation *)navigation withError:(NSError *)error {
     // Report the error inside the web view.
     NSString *localizedErrorMessage = NSLocalizedString(@"An error occured:", nil);
     NSString *errorFormatString = @"<!doctype html><html><body><div style=\"width: 100%%; text-align: center; font-size: 36pt;\">%@%@</div></body></html>";
     NSString *errorHTML = [NSString stringWithFormat:errorFormatString, localizedErrorMessage, error.localizedDescription];
     [_webView loadHTMLString:errorHTML baseURL:nil];
-    [UIApplication sharedApplication].networkActivityIndicatorVisible = NO;
 }
-
-
 
 - (BOOL)prefersStatusBarHidden {
     return YES;

@@ -20,7 +20,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
+
     // Set Up Close Button
     CGRect buttonFrame = CGRectMake(0, 0, 24.0, 24.0);
 
@@ -28,15 +28,25 @@
     UIImage *imageHighlighted = [StyleKit imageOfCloseIconWithFrame:buttonFrame color:StyleKit.yellow1];
     [_closeButton setImage:imageNormal forState:UIControlStateNormal];
     [_closeButton setImage:imageHighlighted forState:UIControlStateHighlighted];
-    
-    /*
-    // Set Up About Text
-    UIFont *font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:24.f];
-    UIColor *color = [UIColor colorWithWhite:1.0 alpha:0.75];
-    _aboutLabel.font = font;
-    _aboutLabel.textColor = color;
-     */
-    
+
+    // Reposition close button to clear Dynamic Island / notch with comfortable padding
+    // Remove storyboard top and leading constraints on the close button
+    NSMutableArray *toRemove = [NSMutableArray array];
+    for (NSLayoutConstraint *constraint in self.view.constraints) {
+        if (constraint.firstItem == _closeButton &&
+            (constraint.firstAttribute == NSLayoutAttributeTop ||
+             constraint.firstAttribute == NSLayoutAttributeLeading)) {
+            [toRemove addObject:constraint];
+        }
+    }
+    [self.view removeConstraints:toRemove];
+
+    // Pin to safe area with 12pt padding
+    [NSLayoutConstraint activateConstraints:@[
+        [_closeButton.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor constant:12],
+        [_closeButton.leadingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.leadingAnchor constant:12]
+    ]];
+
     /*
      Set line height for about text
     */
@@ -45,8 +55,8 @@
     NSDictionary *attributes = @{ NSFontAttributeName:_aboutLabel.font, NSParagraphStyleAttributeName:paragraphStyle};
     NSAttributedString *attributedString = [[NSAttributedString alloc] initWithString:_aboutLabel.text attributes:attributes];
     [_aboutLabel setAttributedText: attributedString];
-    
-    /* 
+
+    /*
      Color "justin rhoades' portion of contact label
     */
     attributes = @{NSParagraphStyleAttributeName:paragraphStyle};
@@ -59,21 +69,36 @@
         [string endEditing];
     }
     _contactLabel.attributedText = string;
-    
+
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(handleSingleTap:)];
     [_contactLabel addGestureRecognizer:tap];
     _contactLabel.userInteractionEnabled = YES;
-    
-    
-    // Set up webview
-    _webView.delegate = self;
-    
+
+
+    // Set up WKWebView programmatically (replaces old UIWebView from storyboard)
+    WKWebViewConfiguration *config = [[WKWebViewConfiguration alloc] init];
+    _webView = [[WKWebView alloc] initWithFrame:self.view.bounds configuration:config];
+    _webView.navigationDelegate = self;
+    _webView.opaque = NO;
+    _webView.backgroundColor = [UIColor clearColor];
+    _webView.scrollView.backgroundColor = [UIColor clearColor];
+    _webView.alpha = 0;
+    _webView.translatesAutoresizingMaskIntoConstraints = NO;
+
+    // Insert behind the scroll view, button bg, and close button
+    [self.view insertSubview:_webView atIndex:0];
+
+    // Pin to superview edges
+    [NSLayoutConstraint activateConstraints:@[
+        [_webView.topAnchor constraintEqualToAnchor:self.view.topAnchor],
+        [_webView.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],
+        [_webView.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
+        [_webView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor]
+    ]];
+
     NSBundle *mainBundle = [NSBundle mainBundle];
     NSURL *url = [mainBundle URLForResource:@"info_view" withExtension:@"html"];
-    NSURLRequest *urlReq = [NSURLRequest requestWithURL:url];
-    [_webView loadRequest:urlReq];
-    
-    //_webView.alpha = 0;
+    [_webView loadFileURL:url allowingReadAccessToURL:[url URLByDeletingLastPathComponent]];
 }
 
 - (void)handleSingleTap:(UITapGestureRecognizer *)recognizer {
@@ -93,30 +118,21 @@
     return YES;
 }
 
-- (void)webViewDidFinishLoad:(UIWebView *)webView {
-    
-    //NSLog(@"webViewDidFinishLoad");
+#pragma mark - WKNavigationDelegate
+
+- (void)webView:(WKWebView *)webView didFinishNavigation:(WKNavigation *)navigation {
     [UIView animateWithDuration:0.33f animations:^{
-        _webView.alpha = 1.0f;
+        self->_webView.alpha = 1.0f;
     }];
 }
 
--(BOOL) webView:(UIWebView *)inWeb shouldStartLoadWithRequest:(NSURLRequest *)inRequest navigationType:(UIWebViewNavigationType)inType {
-    if ( inType == UIWebViewNavigationTypeLinkClicked ) {
-        [[UIApplication sharedApplication] openURL:[inRequest URL]];
-        return NO;
+- (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)navigationAction decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
+    if (navigationAction.navigationType == WKNavigationTypeLinkActivated) {
+        [[UIApplication sharedApplication] openURL:navigationAction.request.URL options:@{} completionHandler:nil];
+        decisionHandler(WKNavigationActionPolicyCancel);
+        return;
     }
-    return YES;
+    decisionHandler(WKNavigationActionPolicyAllow);
 }
-
-/*
-#pragma mark - Navigation
-
-// In a storyboard-based application, you will often want to do a little preparation before navigation
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    // Get the new view controller using [segue destinationViewController].
-    // Pass the selected object to the new view controller.
-}
-*/
 
 @end

@@ -14,6 +14,7 @@
 #import "CountdownViewController.h"
 #import "SongDetailPickerTableViewCell.h"
 #import "ActionTableViewCell.h"
+#import "On_the_8-Swift.h"
 
 @interface SongDetailTableViewController ()
 
@@ -162,11 +163,15 @@
         SongDetailPickerTableViewCell *barCell = (SongDetailPickerTableViewCell *)cellD;
         NSNumber *bar = [NSNumber numberWithUnsignedInteger:barCell.picker.selectedItem];
         
-        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-        NSMutableArray *songsArray = [[defaults arrayForKey:@"songsList"] mutableCopy];
-        [songsArray addObject:@{@"title": title, @"key": key, @"bar":bar, @"cc":cc}];
-        [defaults setValue:songsArray forKey:@"songsList"];
-        [defaults synchronize];
+        NSString *safeTitle = title ?: @"";
+        NSString *safeKey = key ?: @"";
+        NSString *barCount = [NSString stringWithFormat:@"%@", bar];
+        NSDictionary *songPayload = @{@"title": safeTitle,
+                                      @"key": safeKey,
+                                      @"bar": bar,
+                                      @"barCount": barCount,
+                                      @"cc": cc};
+        [[SongsLegacyBridge shared] appendLegacyDictionary:songPayload];
         
         CountdownViewController *countdownViewController = (CountdownViewController *)([[UIApplication sharedApplication] delegate]).window.rootViewController;
         [countdownViewController hideNewSongDetail:self];

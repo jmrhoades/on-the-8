@@ -186,11 +186,18 @@
     
     CGFloat cellWidth = layoutAttributes.size.width;
     CGFloat cellHeight = layoutAttributes.size.height;
-    
+
     _accentViewWidth.constant = cellWidth;
     _accentViewHeight.constant = cellHeight;
-    
+
+    // Account for safe area insets so labels don't get clipped by rounded corners
+    UIEdgeInsets safeInsets = UIEdgeInsetsZero;
+    if (@available(iOS 11.0, *)) {
+        safeInsets = self.safeAreaInsets;
+    }
+
     CGFloat baseSize = [UIScreen mainScreen].bounds.size.width;
+    CGFloat w = baseSize;
     CGFloat margin = 32.f;
     CGFloat cornerMargin = 8.f;
     CGFloat lineWidth = 4.f;
@@ -201,6 +208,19 @@
         margin = 80.f;
         cornerMargin = 16.f;
     }
+
+    // Recompute corner label positions with safe area offsets
+    CGFloat topInset = safeInsets.top;
+    CGFloat bottomInset = safeInsets.bottom;
+
+    // Top labels: offset down by safe area top inset
+    _titleFieldY.constant = -_titleFieldHeight.constant/2 + cornerMargin + topInset;
+    _keyFieldY.constant = -_keyFieldHeight.constant/2 + cornerMargin + topInset;
+
+    // Bottom labels: offset up by safe area bottom inset
+    _ccLabelY.constant = -_ccLabelHeight.constant/2 + cornerMargin + bottomInset;
+    _timerLabelY.constant = -_timerLabelHeight.constant/2 + cornerMargin + bottomInset;
+    _bpmLabelY.constant = -_bpmLabelHeight.constant/2 + cornerMargin + bottomInset;
     CGRect ringBounds = CGRectMake(0, 0, baseSize - (margin*2), baseSize - (margin*2));
     UIBezierPath *path = [UIBezierPath bezierPathWithOvalInRect:CGRectInset(ringBounds, 0, 0)];
     _maskShape.path = path.CGPath;

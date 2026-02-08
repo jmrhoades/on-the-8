@@ -10,6 +10,7 @@
 #import "BarCountPickerView.h"
 #import "AKPickerView.h"
 #import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 
 @implementation BarCountPickerView
@@ -25,10 +26,11 @@
     _titles = [CountdownViewController barCountNames];
     [_picker reloadData];
     
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    NSString *value = [defaults valueForKey:@"barCountUnit"];
-    NSLog(@"BarCountPickerView awakeFromNib value: %@", value);
-    [_picker selectItem:value.intValue animated:NO];
+    NSInteger selection = [AppPreferences shared].barCountSelectionIndex;
+    if (selection < 0 || selection >= (NSInteger)_titles.count) {
+        selection = 0;
+    }
+    [_picker selectItem:selection animated:NO];
 }
 
 

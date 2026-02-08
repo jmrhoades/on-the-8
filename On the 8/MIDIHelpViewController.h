@@ -7,9 +7,10 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <WebKit/WebKit.h>
 
-@interface MIDIHelpViewController : UIViewController <UIWebViewDelegate>
+@interface MIDIHelpViewController : UIViewController <WKNavigationDelegate>
 
-@property (strong, nonatomic) IBOutlet UIWebView *webView;
+@property (strong, nonatomic) WKWebView *webView;
 
 @end

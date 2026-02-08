@@ -13,6 +13,7 @@
 #import "HideSongSegue.h"
 #import "SongsTableViewController.h"
 #import "SongDetailTableViewController.h"
+#import "On_the_8-Swift.h"
 
 @interface CountdownViewController ()
 
@@ -24,6 +25,14 @@
     [super viewDidLoad];
     
     _transitionTime = .25f;
+    self.view.backgroundColor = StyleKit.cellBgColor;
+    self.navigationController.view.backgroundColor = StyleKit.cellBgColor;
+    self.edgesForExtendedLayout = UIRectEdgeAll;
+    self.extendedLayoutIncludesOpaqueBars = YES;
+    if (@available(iOS 11.0, *)) {
+        self.additionalSafeAreaInsets = UIEdgeInsetsZero;
+        self.view.insetsLayoutMarginsFromSafeArea = NO;
+    }
     
     // Set up PGMIDI Session, listen for notifications
     PGMidiSession *session = [PGMidiSession sharedSession];
@@ -78,16 +87,15 @@
     // Assign ref to MIDIStatusView for callback purposes
     _midiStatusView.delegate = self;
     
-    /*
     // Set global bar count from preferences
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    NSString *value = [defaults valueForKey:@"barCountUnit"];
-    NSLog(@"CountdownViewController viewdidload value: %@", value);
+    NSInteger selectionIndex = [AppPreferences shared].barCountSelectionIndex;
     NSArray *barCountNames = [CountdownViewController barCountNames];
-    NSString *name = [barCountNames objectAtIndex:value.intValue];
+    if (selectionIndex < 0 || selectionIndex >= (NSInteger)barCountNames.count) {
+        selectionIndex = 0;
+    }
+    NSString *name = barCountNames[selectionIndex];
     _barCountUnit = name.intValue;
     _numbersLabelView.barCountUnit = _barCountUnit;
-    */
     
     /*
     CABasicAnimation *opacityAnimation =
@@ -246,12 +254,11 @@
     if (value != _currentProgramCC && value > 0 && value < 127) {
         _currentProgramCC = value;
         
-        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-        NSArray *songArray = [defaults arrayForKey:@"songs"];
-        NSDictionary *song = [songArray objectAtIndex:value];
-        //[self updateTitleLabel:song[@"title"] keyLabel:song[@"key"]];
-        [_trackLabels updateTitleLabel:song[@"title"] keyLabel:song[@"key"] animated:YES];
-        [_timerView resetTimer];
+        NSDictionary *song = [[SongsDataStore shared] songDictionaryMatchingControlChange:value];
+        if (song != nil) {
+            [_trackLabels updateTitleLabel:song[@"title"] keyLabel:song[@"key"] animated:YES];
+            [_timerView resetTimer];
+        }
     }
 }
 
@@ -293,6 +300,10 @@
 }
 
 
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+}
 
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
@@ -351,9 +362,7 @@
     _barCountUnit = intVal;
     _numbersLabelView.barCountUnit = _barCountUnit;
     
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    [defaults setValue:[NSString stringWithFormat:@"%li", (long)tag] forKey:@"barCountUnit"];
-    [defaults synchronize];
+    [AppPreferences shared].barCountSelectionIndex = tag;
 }
 
 - (void) hideInterface {

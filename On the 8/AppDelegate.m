@@ -9,6 +9,8 @@
 #import "AppDelegate.h"
 #import "StyleKit.h"
 #import "Song.h"
+#import "SceneDelegate.h"
+#import "On_the_8-Swift.h"
 
 @interface AppDelegate ()
 
@@ -18,48 +20,48 @@
 
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    
     UIFont *font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:21.f];
-    
-    [[UINavigationBar appearance] setTitleTextAttributes: @{ NSFontAttributeName:font, NSForegroundColorAttributeName:StyleKit.navBarTitleColor }];
+    [[UINavigationBar appearance] setTitleTextAttributes:@{ NSFontAttributeName : font,
+                                                           NSForegroundColorAttributeName : StyleKit.navBarTitleColor }];
     [[UINavigationBar appearance] setBarTintColor:StyleKit.navBarBgColor];
 
-    NSDictionary *textAttributes = @{ NSFontAttributeName:font, NSForegroundColorAttributeName:StyleKit.yellow1 };
+    NSDictionary *textAttributes = @{ NSFontAttributeName : font,
+                                      NSForegroundColorAttributeName : StyleKit.yellow1 };
     [[UIBarButtonItem appearance] setTitleTextAttributes:textAttributes forState:UIControlStateNormal];
-    
-    [[UIBarButtonItem appearance] setBackButtonTitlePositionAdjustment:UIOffsetMake(-1000, -1000) forBarMetrics:UIBarMetricsDefault];
-    
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    
-    
-    /*
-    NSArray *songs = [defaults arrayForKey:@"songs"];
-    if (songs == nil) {
-        NSMutableArray *tempArray = [[NSMutableArray alloc] init];
-        for(int i=0; i<128; i++) {
-            [tempArray addObject:@{@"title": @"", @"key": @""}];
-        }
-        [defaults setValue:tempArray forKey:@"songs"];
-        [defaults synchronize];
-    }
-    */
-    
-    NSArray *songsList = [defaults arrayForKey:@"songsList"];
-    if (songsList == nil) {
-        NSMutableArray *songsListArray = [[NSMutableArray alloc] init];
-        [defaults setValue:songsListArray forKey:@"songsList"];
-        [defaults synchronize];
-    }
-    
-    NSString *barCountUnit = [defaults stringForKey:@"barCountUnit"];
-    if (barCountUnit == nil) {
-        [defaults setValue:@"1" forKey:@"barCountUnit"];
-        [defaults synchronize];
-    }
-    
+    [[UIBarButtonItem appearance] setBackButtonTitlePositionAdjustment:UIOffsetMake(-1000, -1000)
+                                                         forBarMetrics:UIBarMetricsDefault];
+
+    SongsDataStore *dataStore = [SongsDataStore shared];
+    [dataStore bootstrapDefaults];
+    [dataStore migrateLegacyLibraryIfNeeded];
+
     [[UIApplication sharedApplication] setIdleTimerDisabled:YES];
+    
+    // For iOS 12 and earlier (pre-scene support), create window here
+    if (@available(iOS 13.0, *)) {
+        // Window will be created by SceneDelegate
+    } else {
+        self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+        self.window.backgroundColor = UIColor.blackColor;
+        UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+        self.window.rootViewController = [storyboard instantiateInitialViewController];
+        [self.window makeKeyAndVisible];
+    }
 
     return YES;
+}
+
+#pragma mark - UISceneSession lifecycle
+
+- (UISceneConfiguration *)application:(UIApplication *)application configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession options:(UISceneConnectionOptions *)options API_AVAILABLE(ios(13.0)) {
+    UISceneConfiguration *configuration = [UISceneConfiguration configurationWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
+    configuration.delegateClass = [SceneDelegate class];
+    configuration.storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+    return configuration;
+}
+
+- (void)application:(UIApplication *)application didDiscardSceneSessions:(NSSet<UISceneSession *> *)sceneSessions API_AVAILABLE(ios(13.0)) {
+    // Clean up any resources specific to the discarded scenes as needed.
 }
 
 - (void)applicationWillResignActive:(UIApplication *)application {

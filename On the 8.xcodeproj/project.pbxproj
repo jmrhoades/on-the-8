@@ -7,6 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2619AEB3DF454F5395919277 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = D78E3605857F447AA3DBA0A5 /* SceneDelegate.m */; };
+		4F45C9023B724FEBA0A1D057 /* SongRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80513164351C4EBAA3B7DF43 /* SongRecord.swift */; };
+		58008826787D45DD901A414C /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAE2F621EBC34DDF948A8562 /* AppPreferences.swift */; };
+		808E19C19C3A4663AD6A2CFB /* SongRecordBridgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 975FA95E4A244FC69411E2A4 /* SongRecordBridgeTests.swift */; };
+		8DDFFB922F38EDBC00AB2633 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8DDFFB912F38EDBC00AB2633 /* LaunchScreen.storyboard */; };
+		951E60193C5248DEA629F051 /* SongsDataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0CBF01D2ADA443AB1E6E678 /* SongsDataStore.swift */; };
+		9CA50DC9A5204162B4A20AB2 /* SongsLegacyBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7248048FB0294091B891EE14 /* SongsLegacyBridge.swift */; };
+		9E134F7D65B948A4A0033DCC /* On_the_8Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = D0385A9719CCC18000E33B6C /* On_the_8Tests.m */; };
 		D001AD001A64AF0E005686D9 /* Song.m in Sources */ = {isa = PBXBuildFile; fileRef = D001ACFF1A64AF0E005686D9 /* Song.m */; };
 		D001AD031A6573FB005686D9 /* NumbersLabelView.m in Sources */ = {isa = PBXBuildFile; fileRef = D001AD021A6573FB005686D9 /* NumbersLabelView.m */; };
 		D00C3ABA1B7BD2CD001DF657 /* MIDIConnectionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D00C3AB91B7BD2CD001DF657 /* MIDIConnectionsViewController.m */; };
@@ -26,7 +34,6 @@
 		D0385A8419CCC18000E33B6C /* CountdownViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D0385A8319CCC18000E33B6C /* CountdownViewController.m */; };
 		D0385A8719CCC18000E33B6C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D0385A8519CCC18000E33B6C /* Main.storyboard */; };
 		D0385A8919CCC18000E33B6C /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D0385A8819CCC18000E33B6C /* Images.xcassets */; };
-		D0385A8C19CCC18000E33B6C /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = D0385A8A19CCC18000E33B6C /* LaunchScreen.xib */; };
 		D0385AAE19CCC36900E33B6C /* PGMidi.mm in Sources */ = {isa = PBXBuildFile; fileRef = D0385AA519CCC36900E33B6C /* PGMidi.mm */; };
 		D0385AAF19CCC36900E33B6C /* PGMidiAllSources.mm in Sources */ = {isa = PBXBuildFile; fileRef = D0385AA719CCC36900E33B6C /* PGMidiAllSources.mm */; };
 		D0385AB019CCC36900E33B6C /* PGMidiFind.mm in Sources */ = {isa = PBXBuildFile; fileRef = D0385AA919CCC36900E33B6C /* PGMidiFind.mm */; };
@@ -75,9 +82,36 @@
 		D0EFD7A51A75EC05004D8E1D /* BPMView.m in Sources */ = {isa = PBXBuildFile; fileRef = D0EFD7A41A75EC05004D8E1D /* BPMView.m */; };
 		D0F151CB1A92A6E700D69D82 /* SongsListView.m in Sources */ = {isa = PBXBuildFile; fileRef = D0F151CA1A92A6E700D69D82 /* SongsListView.m */; };
 		D0F4EE0D1B7AB8C70043F51E /* CoreAudioKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0F4EE0C1B7AB8C70043F51E /* CoreAudioKit.framework */; };
+		8DC0A0012D580001AABBCCDD /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8DC0A0002D580001AABBCCDD /* WebKit.framework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		9E65CE3C0797495F85F770AA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D0385A7019CCC18000E33B6C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D0385A7719CCC18000E33B6C;
+			remoteInfo = "On the 8";
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		105C8CBABFDE4451BDE39296 /* App-Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "App-Base.xcconfig"; sourceTree = "<group>"; };
+		29AEAA5405AD470AA7CD5162 /* App-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "App-Release.xcconfig"; sourceTree = "<group>"; };
+		314F208093F04BBF92F45797 /* Test-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Test-Release.xcconfig"; sourceTree = "<group>"; };
+		32D2F91F1F3A40FD9768C512 /* Project-Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Project-Base.xcconfig"; sourceTree = "<group>"; };
+		5331F774275D4281AB706432 /* Test-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Test-Debug.xcconfig"; sourceTree = "<group>"; };
+		557F059A99074A2E8FEB003E /* Project-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Project-Debug.xcconfig"; sourceTree = "<group>"; };
+		5FEFDB5CB7B34B389DA50A6C /* Test-Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Test-Base.xcconfig"; sourceTree = "<group>"; };
+		658284F58F4C4A91A7923E37 /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
+		697BA98659E846E4B5CCF784 /* "On the 8Tests".xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "\"On the 8Tests\".xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7248048FB0294091B891EE14 /* SongsLegacyBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsLegacyBridge.swift; sourceTree = "<group>"; };
+		80513164351C4EBAA3B7DF43 /* SongRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRecord.swift; sourceTree = "<group>"; };
+		8DDFFB912F38EDBC00AB2633 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		923FB29C43AD4F28B49C39AC /* Project-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Project-Release.xcconfig"; sourceTree = "<group>"; };
+		975FA95E4A244FC69411E2A4 /* SongRecordBridgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRecordBridgeTests.swift; sourceTree = "<group>"; };
+		C7606E76025E4C339BF40954 /* App-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "App-Debug.xcconfig"; sourceTree = "<group>"; };
+		CAE2F621EBC34DDF948A8562 /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
 		D001ACFE1A64AF0E005686D9 /* Song.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Song.h; sourceTree = "<group>"; };
 		D001ACFF1A64AF0E005686D9 /* Song.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Song.m; sourceTree = "<group>"; };
 		D001AD011A6573FB005686D9 /* NumbersLabelView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NumbersLabelView.h; sourceTree = "<group>"; };
@@ -114,7 +148,6 @@
 		D0385A8319CCC18000E33B6C /* CountdownViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CountdownViewController.m; sourceTree = "<group>"; };
 		D0385A8619CCC18000E33B6C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		D0385A8819CCC18000E33B6C /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
-		D0385A8B19CCC18000E33B6C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
 		D0385A9619CCC18000E33B6C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		D0385A9719CCC18000E33B6C /* On_the_8Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = On_the_8Tests.m; sourceTree = "<group>"; };
 		D0385AA219CCC36900E33B6C /* iOSVersionDetection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iOSVersionDetection.h; sourceTree = "<group>"; };
@@ -205,20 +238,58 @@
 		D0F151C91A92A6E700D69D82 /* SongsListView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SongsListView.h; path = "on the 8/SongsListView.h"; sourceTree = SOURCE_ROOT; };
 		D0F151CA1A92A6E700D69D82 /* SongsListView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SongsListView.m; path = "on the 8/SongsListView.m"; sourceTree = SOURCE_ROOT; };
 		D0F4EE0C1B7AB8C70043F51E /* CoreAudioKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudioKit.framework; path = System/Library/Frameworks/CoreAudioKit.framework; sourceTree = SDKROOT; };
+		8DC0A0002D580001AABBCCDD /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		D78E3605857F447AA3DBA0A5 /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
+		E0CBF01D2ADA443AB1E6E678 /* SongsDataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsDataStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		1D872E8191234868BF3B5D1D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D0385A7519CCC18000E33B6C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				D0F4EE0D1B7AB8C70043F51E /* CoreAudioKit.framework in Frameworks */,
+				8DC0A0012D580001AABBCCDD /* WebKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		87EF288DB2AC49B5BC98D461 /* Configs */ = {
+			isa = PBXGroup;
+			children = (
+				32D2F91F1F3A40FD9768C512 /* Project-Base.xcconfig */,
+				557F059A99074A2E8FEB003E /* Project-Debug.xcconfig */,
+				923FB29C43AD4F28B49C39AC /* Project-Release.xcconfig */,
+				105C8CBABFDE4451BDE39296 /* App-Base.xcconfig */,
+				C7606E76025E4C339BF40954 /* App-Debug.xcconfig */,
+				29AEAA5405AD470AA7CD5162 /* App-Release.xcconfig */,
+				5FEFDB5CB7B34B389DA50A6C /* Test-Base.xcconfig */,
+				5331F774275D4281AB706432 /* Test-Debug.xcconfig */,
+				314F208093F04BBF92F45797 /* Test-Release.xcconfig */,
+			);
+			path = Configs;
+			sourceTree = "<group>";
+		};
+		95330042A51146169BA4F4EE /* Modern */ = {
+			isa = PBXGroup;
+			children = (
+				80513164351C4EBAA3B7DF43 /* SongRecord.swift */,
+				E0CBF01D2ADA443AB1E6E678 /* SongsDataStore.swift */,
+				CAE2F621EBC34DDF948A8562 /* AppPreferences.swift */,
+				7248048FB0294091B891EE14 /* SongsLegacyBridge.swift */,
+			);
+			path = Modern;
+			sourceTree = "<group>";
+		};
 		D00C3ABB1B7BD2D8001DF657 /* MIDI Connection View Controller */ = {
 			isa = PBXGroup;
 			children = (
@@ -262,6 +333,8 @@
 			isa = PBXGroup;
 			children = (
 				D0F4EE0C1B7AB8C70043F51E /* CoreAudioKit.framework */,
+				8DC0A0002D580001AABBCCDD /* WebKit.framework */,
+				87EF288DB2AC49B5BC98D461 /* Configs */,
 				D0385A7A19CCC18000E33B6C /* On the 8 */,
 				D0385A9419CCC18000E33B6C /* On the 8Tests */,
 				D0385A7919CCC18000E33B6C /* Products */,
@@ -272,6 +345,7 @@
 			isa = PBXGroup;
 			children = (
 				D0385A7819CCC18000E33B6C /* On the 8.app */,
+				697BA98659E846E4B5CCF784 /* "On the 8Tests".xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -279,6 +353,8 @@
 		D0385A7A19CCC18000E33B6C /* On the 8 */ = {
 			isa = PBXGroup;
 			children = (
+				8DDFFB912F38EDBC00AB2633 /* LaunchScreen.storyboard */,
+				95330042A51146169BA4F4EE /* Modern */,
 				D0385A8519CCC18000E33B6C /* Main.storyboard */,
 				D010081E1AA25522002F3F7C /* Songs View Controller */,
 				D0D0BFBE1AEAA3090098999E /* About View Controller */,
@@ -291,12 +367,13 @@
 				D001ACFF1A64AF0E005686D9 /* Song.m */,
 				D0385A7F19CCC18000E33B6C /* AppDelegate.h */,
 				D0385A8019CCC18000E33B6C /* AppDelegate.m */,
+				658284F58F4C4A91A7923E37 /* SceneDelegate.h */,
+				D78E3605857F447AA3DBA0A5 /* SceneDelegate.m */,
 				D0385A8219CCC18000E33B6C /* CountdownViewController.h */,
 				D0385A8319CCC18000E33B6C /* CountdownViewController.m */,
 				D0F151C91A92A6E700D69D82 /* SongsListView.h */,
 				D0F151CA1A92A6E700D69D82 /* SongsListView.m */,
 				D0385A8819CCC18000E33B6C /* Images.xcassets */,
-				D0385A8A19CCC18000E33B6C /* LaunchScreen.xib */,
 				D0385A7B19CCC18000E33B6C /* Supporting Files */,
 				D0A5DA801A67700C007AA7C0 /* AccentView.h */,
 				D0A5DA811A67700C007AA7C0 /* AccentView.m */,
@@ -351,6 +428,7 @@
 			isa = PBXGroup;
 			children = (
 				D0385A9719CCC18000E33B6C /* On_the_8Tests.m */,
+				975FA95E4A244FC69411E2A4 /* SongRecordBridgeTests.swift */,
 				D0385A9519CCC18000E33B6C /* Supporting Files */,
 			);
 			path = "On the 8Tests";
@@ -508,6 +586,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		6885CF900CD549F78EA3C152 /* On the 8Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BEA55817094F4227ABD27995 /* Build configuration list for PBXNativeTarget "On the 8Tests" */;
+			buildPhases = (
+				BF02D6CF61644EC6AE2A7DB0 /* Sources */,
+				1D872E8191234868BF3B5D1D /* Frameworks */,
+				CAF31EDED00B428E81FDF504 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4B85E13EA388475BA825E540 /* PBXTargetDependency */,
+			);
+			name = "On the 8Tests";
+			productName = "On the 8Tests";
+			productReference = 697BA98659E846E4B5CCF784 /* "On the 8Tests".xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		D0385A7719CCC18000E33B6C /* On the 8 */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = D0385A9B19CCC18000E33B6C /* Build configuration list for PBXNativeTarget "On the 8" */;
@@ -534,17 +630,24 @@
 				LastUpgradeCheck = 0900;
 				ORGANIZATIONNAME = "Justin Rhoades";
 				TargetAttributes = {
+					6885CF900CD549F78EA3C152 = {
+						CreatedOnToolsVersion = 15.0;
+						ProvisioningStyle = Automatic;
+						TestTargetID = D0385A7719CCC18000E33B6C;
+					};
 					D0385A7719CCC18000E33B6C = {
 						CreatedOnToolsVersion = 6.0;
 						DevelopmentTeam = 77HK644LG2;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = D0385A7319CCC18000E33B6C /* Build configuration list for PBXProject "on the 8" */;
+			buildConfigurationList = D0385A7319CCC18000E33B6C /* Build configuration list for PBXProject "On the 8" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				English,
 				en,
 				Base,
 			);
@@ -554,11 +657,19 @@
 			projectRoot = "";
 			targets = (
 				D0385A7719CCC18000E33B6C /* On the 8 */,
+				6885CF900CD549F78EA3C152 /* On the 8Tests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		CAF31EDED00B428E81FDF504 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D0385A7619CCC18000E33B6C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -569,7 +680,7 @@
 				D0514A5F1B82A1FB006935F7 /* info_view_styles.css in Resources */,
 				D0385A8719CCC18000E33B6C /* Main.storyboard in Resources */,
 				D0AA84BB19FE1EB10093612D /* BryantPro-Medium.otf in Resources */,
-				D0385A8C19CCC18000E33B6C /* LaunchScreen.xib in Resources */,
+				8DDFFB922F38EDBC00AB2633 /* LaunchScreen.storyboard in Resources */,
 				D0AA84B719FE1D190093612D /* Bryant-RegularCondensed.otf in Resources */,
 				D0514A5E1B82A1FB006935F7 /* info_view_scripts.js in Resources */,
 				D03573BA1A01CCB300B8B0CF /* BryantPro-Regular.otf in Resources */,
@@ -582,6 +693,15 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		BF02D6CF61644EC6AE2A7DB0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E134F7D65B948A4A0033DCC /* On_the_8Tests.m in Sources */,
+				808E19C19C3A4663AD6A2CFB /* SongRecordBridgeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D0385A7419CCC18000E33B6C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -626,6 +746,7 @@
 				D0E1D8BF1A63AECB0013E535 /* BarCountTableViewCell.m in Sources */,
 				D05D4DE519EE2C2100E2AB4A /* CircleProgressView.m in Sources */,
 				D0385A8119CCC18000E33B6C /* AppDelegate.m in Sources */,
+				2619AEB3DF454F5395919277 /* SceneDelegate.m in Sources */,
 				D0385A7E19CCC18000E33B6C /* main.m in Sources */,
 				D0E1D8BC1A639C190013E535 /* OptionsSectionHeaderCell.m in Sources */,
 				D0E459AA1A5F9AA20031E9BA /* OptionsTableViewController.m in Sources */,
@@ -637,13 +758,25 @@
 				D05ACB941A9F9BF000480201 /* SongCell.m in Sources */,
 				D0385AB219CCC36900E33B6C /* PGMidiSession.mm in Sources */,
 				D0385AAE19CCC36900E33B6C /* PGMidi.mm in Sources */,
+				4F45C9023B724FEBA0A1D057 /* SongRecord.swift in Sources */,
+				58008826787D45DD901A414C /* AppPreferences.swift in Sources */,
 				D0E1BAFA1A77586A00D5C4B4 /* ShowSongsSegue.m in Sources */,
 				D0EFD7A51A75EC05004D8E1D /* BPMView.m in Sources */,
 				D0E1D8B91A63346A0013E535 /* BarCountSegmentControl.m in Sources */,
+				951E60193C5248DEA629F051 /* SongsDataStore.swift in Sources */,
+				9CA50DC9A5204162B4A20AB2 /* SongsLegacyBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4B85E13EA388475BA825E540 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D0385A7719CCC18000E33B6C /* On the 8 */;
+			targetProxy = 9E65CE3C0797495F85F770AA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		D0385A8519CCC18000E33B6C /* Main.storyboard */ = {
@@ -654,19 +787,32 @@
 			name = Main.storyboard;
 			sourceTree = "<group>";
 		};
-		D0385A8A19CCC18000E33B6C /* LaunchScreen.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				D0385A8B19CCC18000E33B6C /* Base */,
-			);
-			name = LaunchScreen.xib;
-			sourceTree = "<group>";
-		};
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		2899C79225EC45DA83EB38F6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 314F208093F04BBF92F45797 /* Test-Release.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				INFOPLIST_FILE = "On the 8Tests/Info.plist";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/On the 8.app/On the 8";
+			};
+			name = Release;
+		};
+		6102B8DE5D7F47C2902E1100 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5331F774275D4281AB706432 /* Test-Debug.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				INFOPLIST_FILE = "On the 8Tests/Info.plist";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/On the 8.app/On the 8";
+			};
+			name = Debug;
+		};
 		D0385A9919CCC18000E33B6C /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 557F059A99074A2E8FEB003E /* Project-Debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
@@ -709,7 +855,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -719,6 +865,7 @@
 		};
 		D0385A9A19CCC18000E33B6C /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 923FB29C43AD4F28B49C39AC /* Project-Release.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
@@ -754,7 +901,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -764,36 +911,55 @@
 		};
 		D0385A9C19CCC18000E33B6C /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = C7606E76025E4C339BF40954 /* App-Debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				DEVELOPMENT_TEAM = 77HK644LG2;
 				INFOPLIST_FILE = "On the 8/Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.anythinghonest.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
 		D0385A9D19CCC18000E33B6C /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 29AEAA5405AD470AA7CD5162 /* App-Release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				DEVELOPMENT_TEAM = 77HK644LG2;
 				INFOPLIST_FILE = "On the 8/Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.anythinghonest.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		D0385A7319CCC18000E33B6C /* Build configuration list for PBXProject "on the 8" */ = {
+		BEA55817094F4227ABD27995 /* Build configuration list for PBXNativeTarget "On the 8Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6102B8DE5D7F47C2902E1100 /* Debug */,
+				2899C79225EC45DA83EB38F6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D0385A7319CCC18000E33B6C /* Build configuration list for PBXProject "On the 8" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D0385A9919CCC18000E33B6C /* Debug */,

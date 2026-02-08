@@ -16,6 +16,7 @@
 #import "OptionSectionFooterCell.h"
 #import "AppDelegate.h"
 #import "CountdownViewController.h"
+#import "On_the_8-Swift.h"
 
 
 static NSString * const BarCountCellIdentifier      = @"BarCountCell";
@@ -47,8 +48,7 @@ static NSString * const OptionsSingleCellIdentifier = @"OptionsSingleCell";
     UITapGestureRecognizer *njLinkTap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(njLinkTapped:)];
     [_njLogo addGestureRecognizer:njLinkTap];
     
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    self.songArray = [[defaults arrayForKey:@"songs"] mutableCopy];
+    [self reloadSongArray];
 }
 
 - (void)njLinkTapped:(UITapGestureRecognizer *)gesture {
@@ -65,6 +65,12 @@ static NSString * const OptionsSingleCellIdentifier = @"OptionsSingleCell";
     return YES;
 }
 
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [self reloadSongArray];
+    [self.tableView reloadData];
+}
+
 #pragma mark - Table view data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -74,7 +80,6 @@ static NSString * const OptionsSingleCellIdentifier = @"OptionsSingleCell";
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     NSInteger rows = 1;
     if (section == 1) {
-        //rows = 9;
         rows = self.songArray.count;
     }
     return rows;
@@ -107,9 +112,8 @@ static NSString * const OptionsSingleCellIdentifier = @"OptionsSingleCell";
     
     if (indexPath.section == 0) {
         BarCountTableViewCell *barCountCell = (BarCountTableViewCell *)cell;
-        
-        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-        [barCountCell.barCountControl setActiveSegment:[defaults integerForKey:@"barCountUnit"]];
+        NSInteger selectionIndex = [AppPreferences shared].barCountSelectionIndex;
+        [barCountCell.barCountControl setActiveSegment:selectionIndex];
     }
     
     if (indexPath.section == 1) {
@@ -132,7 +136,12 @@ static NSString * const OptionsSingleCellIdentifier = @"OptionsSingleCell";
         } else {
             NSDictionary *song = _songArray[indexPath.row];
             titleKeyCell.selectionStyle = UITableViewCellSelectionStyleDefault;
-            titleKeyCell.ccValueLabel.text = [NSString stringWithFormat:@"%ld", (long)indexPath.row];
+            NSNumber *ccValue = song[@"cc"];
+            if (ccValue != nil) {
+                titleKeyCell.ccValueLabel.text = [NSString stringWithFormat:@"%@", ccValue];
+            } else {
+                titleKeyCell.ccValueLabel.text = [NSString stringWithFormat:@"%ld", (long)indexPath.row];
+            }
             titleKeyCell.ccValueLabel.textColor = StyleKit.yellow1;
             titleKeyCell.songTitleTextField.enabled = YES;
             titleKeyCell.songTitleTextField.textColor = StyleKit.cellTextFieldColor;
@@ -291,35 +300,60 @@ static NSString * const OptionsSingleCellIdentifier = @"OptionsSingleCell";
     NSLog(@"%ld", (long)textField.tag);
     NSLog(@"%f", textField.bounds.size.width);
     
-    NSDictionary *song = _songArray[textField.tag];
-    NSDictionary *updatedSong;
+    if (textField.tag == 0 || textField.tag >= (NSInteger)_songArray.count) {
+        return;
+    }
+    
+    NSMutableDictionary *song = [[_songArray objectAtIndex:textField.tag] mutableCopy];
+    if (song == nil) {
+        song = [NSMutableDictionary dictionary];
+    }
 
     float fieldWidth = textField.bounds.size.width;
     if (fieldWidth < 80) {
-        updatedSong = @{@"title":[song valueForKey:@"title"], @"key": textField.text};
+        song[@"key"] = textField.text ?: @"";
     } else {
-        updatedSong = @{@"title":textField.text, @"key": [song valueForKey:@"key"]};
+        song[@"title"] = textField.text ?: @"";
     }
-    [_songArray removeObjectAtIndex:textField.tag];
-    [_songArray insertObject:updatedSong atIndex:textField.tag];
+    [_songArray replaceObjectAtIndex:textField.tag withObject:song];
     
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    [defaults setValue:_songArray forKey:@"songs"];
-    [defaults synchronize];
+    [self persistSongsFromTableData];
 }
 
 #pragma mark - BarCountSegmentControlDelegate
 
 - (void) segmentTapped:(NSInteger)tag {
     NSLog(@"segmentTapped %li", (long)tag);
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    [defaults setInteger:tag forKey:@"barCountUnit"];
-    [defaults synchronize];
+    [AppPreferences shared].barCountSelectionIndex = tag;
     
     CountdownViewController *countdownViewController = (CountdownViewController *)((AppDelegate *)[[UIApplication sharedApplication] delegate]).window.rootViewController;
     [countdownViewController updateBarCountUnit:tag];
     
     //[self performSegueWithIdentifier:@"unwindSegue" sender:self];
+}
+
+#pragma mark - Private
+
+- (void)reloadSongArray {
+    NSMutableArray *songs = [[SongsDataStore shared] legacySongsList];
+    if (songs == nil) {
+        songs = [NSMutableArray array];
+    }
+    self.songArray = [NSMutableArray arrayWithObject:@{@"title":@"", @"key":@""}];
+    [self.songArray addObjectsFromArray:songs];
+}
+
+- (void)persistSongsFromTableData {
+    if (self.songArray.count == 0) {
+        [[SongsDataStore shared] persistLegacyList:@[]];
+        return;
+    }
+    if (self.songArray.count == 1) {
+        [[SongsDataStore shared] persistLegacyList:@[]];
+        return;
+    }
+    NSArray *persistable = [self.songArray subarrayWithRange:NSMakeRange(1, self.songArray.count - 1)];
+    [[SongsDataStore shared] persistLegacyList:persistable];
 }
 
 @end

@@ -12,6 +12,7 @@
 #import "StyleKit.h"
 #import "SongViewCell.h"
 #import "PanelFlowLayout.h"
+#import "On_the_8-Swift.h"
 
 static NSString * const SongCellIdentifier = @"SongCell";
 
@@ -42,6 +43,7 @@ static NSString * const SongCellIdentifier = @"SongCell";
 
 @property (strong, nonatomic) NSMutableArray *songsList;
 @property (strong, nonatomic) NSArray *barCountPickerTitles;
+@property (strong, nonatomic) SongsDataStore *dataStore;
 
 @property (weak, nonatomic) IBOutlet UIView *topButtons;
 @property (weak, nonatomic) IBOutlet UIButton *deleteButton;
@@ -69,6 +71,13 @@ static NSString * const SongCellIdentifier = @"SongCell";
     [super viewDidLoad];
     
     self.view.backgroundColor = StyleKit.cellBgColor;
+    self.navigationController.view.backgroundColor = StyleKit.cellBgColor;
+    self.edgesForExtendedLayout = UIRectEdgeAll;
+    self.extendedLayoutIncludesOpaqueBars = YES;
+    if (@available(iOS 11.0, *)) {
+        self.additionalSafeAreaInsets = UIEdgeInsetsZero;
+        self.view.insetsLayoutMarginsFromSafeArea = NO;
+    }
     
     // Set Up Top Buttons
     CGRect buttonFrame = CGRectMake(0, 0, 24.0, 24.0);
@@ -96,8 +105,11 @@ static NSString * const SongCellIdentifier = @"SongCell";
     [_MIDIButton setImage:midiImageHighlighted forState:UIControlStateHighlighted];
     
     // Get saved song list
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    _songsList = [[defaults arrayForKey:@"songsList"] mutableCopy];
+    self.dataStore = [SongsDataStore shared];
+    _songsList = [self.dataStore legacySongsList];
+    if (_songsList == nil) {
+        _songsList = [NSMutableArray array];
+    }
     
     // Set Up Collection View
     _songsCollectionView.decelerationRate = UIScrollViewDecelerationRateFast;
@@ -304,9 +316,7 @@ static NSString * const SongCellIdentifier = @"SongCell";
 }
 
 - (void) saveSongList {
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    [defaults setValue:_songsList forKey:@"songsList"];
-    [defaults synchronize];
+    [self.dataStore persistLegacyList:_songsList];
 }
 
 - (void) createNewSong {
@@ -670,14 +680,6 @@ static NSString * const SongCellIdentifier = @"SongCell";
                 }
             }
         }
-        
-       /*
-        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-        NSArray *songArray = [defaults arrayForKey:@"songs"];
-        NSDictionary *song = [songArray objectAtIndex:value];
-        [_trackLabels updateTitleLabel:song[@"title"] keyLabel:song[@"key"] animated:YES];
-        [_timerView resetTimer];
-        */
     }
 }
 
@@ -983,9 +985,7 @@ static NSString * const SongCellIdentifier = @"SongCell";
         [self updateButtonStates];
         
         // Save the updated songlist to disk
-        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-        [defaults setValue:_songsList forKey:@"songsList"];
-        [defaults synchronize];
+        [self saveSongList];
         
     } else {
         //NSLog(@"UH OH _selectedItem out of range: %long", (unsigned long)_selectedItem);

@@ -7,14 +7,15 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <WebKit/WebKit.h>
 
 @protocol PresentedViewControllerDelegate
 - (void) didClose;
 @end
 
-@interface AboutViewController : UIViewController <UIWebViewDelegate>
+@interface AboutViewController : UIViewController <WKNavigationDelegate>
 @property (nonatomic, weak) id delegate;
-@property (weak, nonatomic) IBOutlet UIWebView *webView;
+@property (strong, nonatomic) WKWebView *webView;
 
 - (IBAction)Close:(id)sender;
 

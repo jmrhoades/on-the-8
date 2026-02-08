@@ -1,0 +1,5 @@
+#include "Project-Base.xcconfig"
+CODE_SIGNING_ALLOWED = YES
+COPY_PHASE_STRIP = YES
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+ENABLE_NS_ASSERTIONS = NO

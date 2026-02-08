@@ -14,6 +14,7 @@
 #import "SongDetailTableViewController.h"
 #import "ActionTableViewCell.h"
 #import "SongTableViewCell.h"
+#import "On_the_8-Swift.h"
 
 static NSString * const CloseCellIdentifier      = @"CloseCell";
 static NSString * const AddSongCellIdentifier    = @"AddSongCell";
@@ -62,8 +63,7 @@ static NSString * const SongCellIdentifier    = @"SongCell";
     // Return the number of rows in the section.
     NSInteger rows = 2;
     
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    NSMutableArray *songsArray = [[defaults arrayForKey:@"songsList"] mutableCopy];
+    NSMutableArray *songsArray = [[SongsDataStore shared] legacySongsList];
     rows = rows + songsArray.count;
     
     /*
@@ -114,8 +114,7 @@ static NSString * const SongCellIdentifier    = @"SongCell";
 
     } else {
         
-        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-        NSMutableArray *songsArray = [[defaults arrayForKey:@"songsList"] mutableCopy];
+        NSMutableArray *songsArray = [[SongsDataStore shared] legacySongsList];
         NSDictionary *song = songsArray[indexPath.row];
 
         SongTableViewCell *songCell = (SongTableViewCell *)cell;
