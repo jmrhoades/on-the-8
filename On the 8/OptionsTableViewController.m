@@ -52,7 +52,7 @@ static NSString * const OptionsSingleCellIdentifier = @"OptionsSingleCell";
 }
 
 - (void)njLinkTapped:(UITapGestureRecognizer *)gesture {
-    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"http://nojesus.net"]];
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"http://nojesus.net"] options:@{} completionHandler:nil];
 }
 
 - (void)didReceiveMemoryWarning {

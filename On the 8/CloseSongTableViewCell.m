@@ -12,6 +12,7 @@
 @implementation CloseSongTableViewCell
 
 - (void)awakeFromNib {
+    [super awakeFromNib];
     self.selectionStyle = UITableViewCellSelectionStyleNone;
     self.backgroundColor = [UIColor clearColor];
     _closeImageView.image = [StyleKit imageOfCloseIconWithFrame:_closeImageView.bounds color:StyleKit.gray1];

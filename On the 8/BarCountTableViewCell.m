@@ -12,6 +12,7 @@
 @implementation BarCountTableViewCell
 
 - (void)awakeFromNib {
+    [super awakeFromNib];
     self.selectionStyle = UITableViewCellSelectionStyleNone;
     self.backgroundColor = StyleKit.cellBgColor;
     _separator.backgroundColor = StyleKit.cellSeparatorColor;

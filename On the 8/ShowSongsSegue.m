@@ -20,7 +20,7 @@
     double delayInSeconds = .5f;
     dispatch_time_t popTime = dispatch_time(DISPATCH_TIME_NOW, delayInSeconds * NSEC_PER_SEC);
     dispatch_after(popTime, dispatch_get_main_queue(), ^(void){
-        [self.sourceViewController presentModalViewController:self.destinationViewController animated:NO];
+        [self.sourceViewController presentViewController:self.destinationViewController animated:NO completion:nil];
     });
 }
 

@@ -12,6 +12,7 @@
 @implementation ActionTableViewCell
 
 - (void)awakeFromNib {
+    [super awakeFromNib];
     self.selectionStyle = UITableViewCellSelectionStyleNone;
     self.backgroundColor = [UIColor clearColor];
     _separator.backgroundColor = StyleKit.cellSeparatorColor;

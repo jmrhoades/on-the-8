@@ -15,6 +15,7 @@
 @implementation MIDIStatusView
 
 - (void)awakeFromNib {
+    [super awakeFromNib];
 
     _isConnected = YES;
     

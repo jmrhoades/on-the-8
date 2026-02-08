@@ -40,7 +40,7 @@ static NSString * const SectionHeaderCellIdentifier = @"SectionHeaderCell";
 }
 
 - (void)njLinkTapped:(UITapGestureRecognizer *)gesture {
-    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"http://nojesus.net"]];
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"http://nojesus.net"] options:@{} completionHandler:nil];
 }
 
 - (void)didReceiveMemoryWarning {
@@ -136,11 +136,11 @@ static NSString * const SectionHeaderCellIdentifier = @"SectionHeaderCell";
 -(void) tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.row == 2) {
         [tableView deselectRowAtIndexPath:indexPath animated:YES];
-        [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"mailto:support@nojesus.net"]];
+        [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"mailto:support@nojesus.net"] options:@{} completionHandler:nil];
     }
     if (indexPath.row == 3) {
         [tableView deselectRowAtIndexPath:indexPath animated:YES];
-        [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"http://twitter.com/nooojesus"]];
+        [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"http://twitter.com/nooojesus"] options:@{} completionHandler:nil];
     }
 }
 

@@ -163,22 +163,22 @@ static NSString * const SongCellIdentifier = @"SongCell";
     SongViewCell *cell = (SongViewCell *)[_songsCollectionView cellForItemAtIndexPath:indexPath];
     
     [UIView animateWithDuration:0.2f delay:0.0f options:UIViewAnimationOptionCurveEaseInOut animations:^{
-        _topButtons.alpha = 0;
-        _bottomButtons.alpha = 0;
+        self->_topButtons.alpha = 0;
+        self->_bottomButtons.alpha = 0;
         cell.barCountPicker.alpha = 0;
         cell.barCountLabel.alpha = 0;
 
-        NSUInteger l = _songsList.count;
+        NSUInteger l = self->_songsList.count;
         for (NSUInteger i = 0; i < l; i++) {
             NSIndexPath *indexPath = [NSIndexPath indexPathForItem:i inSection:0];
-            SongViewCell *cell = (SongViewCell *)[_songsCollectionView cellForItemAtIndexPath:indexPath];
+            SongViewCell *cell = (SongViewCell *)[self->_songsCollectionView cellForItemAtIndexPath:indexPath];
             if (cell.isEditingCC != YES) {
                 cell.alpha = 0.f;
             }
         }
     } completion:^(BOOL finished) {
         // Select current CC val
-        NSDictionary *song = [_songsList objectAtIndex:indexPath.row];
+        NSDictionary *song = [self->_songsList objectAtIndex:indexPath.row];
         NSNumber *ccValue = (NSNumber *)[song valueForKey:@"cc"];
         [cell.barCountPicker updateSelectedItem:ccValue.intValue-1];
         [cell.barCountPicker reloadData];
@@ -211,22 +211,22 @@ static NSString * const SongCellIdentifier = @"SongCell";
     SongViewCell *cell = (SongViewCell *)[_songsCollectionView cellForItemAtIndexPath:indexPath];
     
     [UIView animateWithDuration:0.2f delay:0.0f options:UIViewAnimationOptionCurveEaseInOut animations:^{
-        _topButtons.alpha = 1.0f;
-        _bottomButtons.alpha = 1.0f;
+        self->_topButtons.alpha = 1.0f;
+        self->_bottomButtons.alpha = 1.0f;
         cell.barCountPicker.alpha = 0.0f;
         cell.ccEditingLabel.alpha = 0.0f;
-        NSUInteger l = _songsList.count;
+        NSUInteger l = self->_songsList.count;
         for (NSUInteger i = 0; i < l; i++) {
             NSIndexPath *indexPath = [NSIndexPath indexPathForItem:i inSection:0];
-            SongViewCell *cell = (SongViewCell *)[_songsCollectionView cellForItemAtIndexPath:indexPath];
+            SongViewCell *cell = (SongViewCell *)[self->_songsCollectionView cellForItemAtIndexPath:indexPath];
             cell.alpha = 1.0f;
         }
     } completion:^(BOOL finished) {
-        _songsCollectionView.scrollEnabled = YES;
-        _isEditingCC = NO;
-        
+        self->_songsCollectionView.scrollEnabled = YES;
+        self->_isEditingCC = NO;
+
         // Set new cc value on label
-        NSDictionary *song = [_songsList objectAtIndex:indexPath.row];
+        NSDictionary *song = [self->_songsList objectAtIndex:indexPath.row];
         NSNumber *ccValue = (NSNumber *)[song valueForKey:@"cc"];
         [cell setCCValue:ccValue];
         
@@ -383,8 +383,8 @@ static NSString * const SongCellIdentifier = @"SongCell";
         bgImageAlpha = 1.0;
     }
     [UIView animateWithDuration:0.33 animations:^{
-        _deleteButton.alpha = deleteButtonAlpha;
-        _backgroundImageView.alpha = bgImageAlpha;
+        self->_deleteButton.alpha = deleteButtonAlpha;
+        self->_backgroundImageView.alpha = bgImageAlpha;
     }];
 }
 
@@ -393,14 +393,14 @@ static NSString * const SongCellIdentifier = @"SongCell";
         [self.view bringSubviewToFront:_topButtons];
         [self.view bringSubviewToFront:_bottomButtons];
         [UIView animateWithDuration:0.33 animations:^{
-            _topButtons.alpha = 1;
-            _bottomButtons.alpha = 1;
+            self->_topButtons.alpha = 1;
+            self->_bottomButtons.alpha = 1;
         }];
     } else {
         [self.view bringSubviewToFront:_songsCollectionView];
         [UIView animateWithDuration:0.33 animations:^{
-            _topButtons.alpha = 0;
-            _bottomButtons.alpha = 0;
+            self->_topButtons.alpha = 0;
+            self->_bottomButtons.alpha = 0;
         }];
     }
 }
@@ -623,8 +623,8 @@ static NSString * const SongCellIdentifier = @"SongCell";
     cell.isPlaying = _isPlaying;
     dispatch_async(dispatch_get_main_queue(), ^{
         [cell stopTimer];
-        [cell.accentView fadeOut:_transitionTime];
-        //[_trackLabels setIsPlaying:NO];
+        [cell.accentView fadeOut:self->_transitionTime];
+        //[self->_trackLabels setIsPlaying:NO];
     });
 }
 
@@ -915,7 +915,7 @@ static NSString * const SongCellIdentifier = @"SongCell";
 
     NSMutableDictionary *song = [(NSDictionary *)[_songsList objectAtIndex:_selectedItem] mutableCopy];
     if (_isEditingCC) {
-        [song setValue:[NSNumber numberWithInt:item+1] forKey:@"cc"];
+        [song setValue:[NSNumber numberWithInteger:item+1] forKey:@"cc"];
     } else {
         [song setValue:[NSString stringWithFormat:@"%li", (long)item] forKey:@"barCount"];
     }
@@ -957,7 +957,7 @@ static NSString * const SongCellIdentifier = @"SongCell";
     if (_isEditingCC) {
         BOOL match = NO;
         for (id object in _songsList) {
-            NSInteger songCCVal = ((NSNumber *)[object valueForKey:@"cc"]).intValue - 1;
+            NSInteger songCCVal = ((NSNumber *)[object valueForKey:@"cc"]).integerValue - 1;
             //NSLog(@"songCCVal: %i item: %i", songCCVal, item);
             if (songCCVal == item) {
                 //NSLog(@"MATCH on: %i", item);

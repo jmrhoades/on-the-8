@@ -12,6 +12,7 @@
 @implementation CenterRing
 
 - (void) awakeFromNib {
+    [super awakeFromNib];
     _scrollView.decelerationRate = UIScrollViewDecelerationRateFast;
     
     // Add tap gesture to center ring

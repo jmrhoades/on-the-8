@@ -7,8 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <QuartzCore/QuartzCore.h>
 
-@interface BackgroundGradient : UIView
+@interface BackgroundGradient : UIView <CAAnimationDelegate>
 
 @property (nonatomic) CAGradientLayer *backgroundGradient;
 @property (nonatomic) NSArray *backgroundColors;

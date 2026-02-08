@@ -12,6 +12,7 @@
 @implementation OptionSectionFooterCell
 
 - (void)awakeFromNib {
+    [super awakeFromNib];
     self.backgroundColor = StyleKit.tableBgColor;
     _label.font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:17.f];
     _label.textColor = StyleKit.cellTextColor;

@@ -10,7 +10,7 @@
 #import <UIKit/UIKit.h>
 #import "RingView.h"
 
-@interface CircleProgressView : RingView
+@interface CircleProgressView : RingView <CAAnimationDelegate>
 
 @property (nonatomic) CAShapeLayer *ring;
 @property (nonatomic) float progress;

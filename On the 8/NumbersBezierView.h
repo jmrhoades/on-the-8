@@ -6,9 +6,10 @@
 //  Copyright (c) 2014 Justin Rhoades. All rights reserved.
 //
 
+#import <QuartzCore/QuartzCore.h>
 #import "RingView.h"
 
-@interface NumbersBezierView : RingView
+@interface NumbersBezierView : RingView <CAAnimationDelegate>
 
 @property (nonatomic) CAShapeLayer *maskRing;
 @property (nonatomic) CAShapeLayer *numberA;

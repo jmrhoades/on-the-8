@@ -12,9 +12,10 @@
 @implementation AddSongTableViewCell
 
 - (void)awakeFromNib {
+    [super awakeFromNib];
     self.selectionStyle = UITableViewCellSelectionStyleNone;
     self.backgroundColor = [UIColor clearColor];
-    
+
     _addImageView.image = [StyleKit imageOfPlusCircleIconWithFrame:_addImageView.bounds color:StyleKit.green];
 
     _label.font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:24.f];

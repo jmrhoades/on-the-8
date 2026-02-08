@@ -13,7 +13,8 @@
 @implementation SongViewCell
 
 - (void) awakeFromNib {
-    
+    [super awakeFromNib];
+
     self.backgroundColor = [UIColor blackColor];
     
     //UIFont *labelFont = [UIFont fontWithName:@"Bryant-RegularCondensed" size:28.f];
@@ -131,9 +132,9 @@
 - (void)onCCLabelTap:(UITapGestureRecognizer *)recognizer {
 
     [UIView animateWithDuration:0.2f delay:0.f options:UIViewAnimationOptionCurveEaseInOut animations:^{
-        _titleField.alpha = 0;
-        _keyField.alpha = 0;
-        _ccLabel.alpha = 0;
+        self->_titleField.alpha = 0;
+        self->_keyField.alpha = 0;
+        self->_ccLabel.alpha = 0;
     } completion:nil];
     
     _isEditingCC = YES;
@@ -159,9 +160,9 @@
     _isEditingCC = NO;
     
     [UIView animateWithDuration:0.2f delay:0.0f options:UIViewAnimationOptionCurveEaseInOut animations:^{
-        _titleField.alpha = 1.f;
-        _keyField.alpha = 1.f;
-        _ccLabel.alpha = 1.f;
+        self->_titleField.alpha = 1.f;
+        self->_keyField.alpha = 1.f;
+        self->_ccLabel.alpha = 1.f;
     } completion:nil];
     
     if (_viewController != nil) {
@@ -197,7 +198,6 @@
     }
 
     CGFloat baseSize = [UIScreen mainScreen].bounds.size.width;
-    CGFloat w = baseSize;
     CGFloat margin = 32.f;
     CGFloat cornerMargin = 8.f;
     CGFloat lineWidth = 4.f;
@@ -251,28 +251,28 @@
 
     [UIView animateWithDuration:duration animations:^{
         [self layoutIfNeeded];
-        
-        _centerSquare.transform       = CGAffineTransformMakeScale(ringScaleFactor, ringScaleFactor);
-        _circleProgressView.transform = CGAffineTransformMakeScale(ringScaleFactor, ringScaleFactor);
-        _baseRing.transform           = CGAffineTransformMakeScale(ringScaleFactor, ringScaleFactor);
 
-        _accentView.transform         = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
-        _titleField.transform         = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
-        _titleLabel.transform         = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
-        _keyField.transform           = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
-        _keyLabel.transform           = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
-        _ccLabel.transform            = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
-        _timerLabel.transform         = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
-        _bpmLabel.transform           = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
+        self->_centerSquare.transform       = CGAffineTransformMakeScale(ringScaleFactor, ringScaleFactor);
+        self->_circleProgressView.transform = CGAffineTransformMakeScale(ringScaleFactor, ringScaleFactor);
+        self->_baseRing.transform           = CGAffineTransformMakeScale(ringScaleFactor, ringScaleFactor);
 
-        _ccLabel.alpha = _isFocussed ? 0.0 : 1.0;
-        _timerLabel.alpha = _isFocussed ? 1.0 : 0.0;
-        _bpmLabel.alpha = _isFocussed ? 1.0 : 0.0;
-        _titleField.alpha = _isFocussed ? 0.0 : 1.0;
-        _keyField.alpha = _isFocussed ? 0.0 : 1.0;
-        _titleLabel.alpha = _isFocussed ? 1.0 : 0.0;
-        _keyLabel.alpha = _isFocussed ? 1.0 : 0.0;
-        _barCountLabel.alpha = _isFocussed ? 0.0 : 1.0;
+        self->_accentView.transform         = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
+        self->_titleField.transform         = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
+        self->_titleLabel.transform         = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
+        self->_keyField.transform           = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
+        self->_keyLabel.transform           = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
+        self->_ccLabel.transform            = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
+        self->_timerLabel.transform         = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
+        self->_bpmLabel.transform           = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
+
+        self->_ccLabel.alpha = self->_isFocussed ? 0.0 : 1.0;
+        self->_timerLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
+        self->_bpmLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
+        self->_titleField.alpha = self->_isFocussed ? 0.0 : 1.0;
+        self->_keyField.alpha = self->_isFocussed ? 0.0 : 1.0;
+        self->_titleLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
+        self->_keyLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
+        self->_barCountLabel.alpha = self->_isFocussed ? 0.0 : 1.0;
 
     }];
     
@@ -317,16 +317,16 @@
     _keyLabel.text = _keyField.text;
     
     [UIView animateWithDuration:duration animations:^{
-        
-        _ccLabel.alpha = _isFocussed ? 0.0 : 1.0;
-        _timerLabel.alpha = _isFocussed ? 1.0 : 0.0;
-        _bpmLabel.alpha = _isFocussed ? 1.0 : 0.0;
-        _titleField.alpha = _isFocussed ? 0.0 : 1.0;
-        _keyField.alpha = _isFocussed ? 0.0 : 1.0;
-        _titleLabel.alpha = _isFocussed ? 1.0 : 0.0;
-        _keyLabel.alpha = _isFocussed ? 1.0 : 0.0;
-        _barCountLabel.alpha = _isFocussed ? 0.0 : 1.0;
-        
+
+        self->_ccLabel.alpha = self->_isFocussed ? 0.0 : 1.0;
+        self->_timerLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
+        self->_bpmLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
+        self->_titleField.alpha = self->_isFocussed ? 0.0 : 1.0;
+        self->_keyField.alpha = self->_isFocussed ? 0.0 : 1.0;
+        self->_titleLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
+        self->_keyLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
+        self->_barCountLabel.alpha = self->_isFocussed ? 0.0 : 1.0;
+
     }];
     
     if (_isFocussed) {

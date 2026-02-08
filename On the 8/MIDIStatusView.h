@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <QuartzCore/QuartzCore.h>
 #import "RingView.h"
 
 @import AVFoundation;
@@ -18,7 +19,7 @@
 
 @end
 
-@interface MIDIStatusView : RingView
+@interface MIDIStatusView : RingView <CAAnimationDelegate>
 
 @property (nonatomic) CAShapeLayer     *waitingRing;
 @property (nonatomic) CAGradientLayer  *waitingGradient;

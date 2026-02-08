@@ -14,6 +14,7 @@
 @implementation CircleProgressView
 
 -(void) awakeFromNib {
+    [super awakeFromNib];
     _isSpent = NO;
     _isConnected = YES;
     [self setProgress:0];

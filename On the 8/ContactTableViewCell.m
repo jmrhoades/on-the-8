@@ -12,6 +12,7 @@
 @implementation ContactTableViewCell
 
 - (void)awakeFromNib {
+    [super awakeFromNib];
     self.backgroundColor = StyleKit.cellBgColor;
     
     self.selectedBackgroundView = [UIView new];

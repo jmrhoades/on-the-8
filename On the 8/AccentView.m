@@ -12,6 +12,7 @@
 @implementation AccentView
 
 -(void) awakeFromNib {
+    [super awakeFromNib];
 
     _colors = [NSArray arrayWithObjects:(id)StyleKit.yellow1.CGColor, (id)StyleKit.yellow1.CGColor, nil];
     //_colors = [NSArray arrayWithObjects:(id)StyleKit.gray1.CGColor, (id)StyleKit.gray0.CGColor, nil];

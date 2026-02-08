@@ -122,8 +122,9 @@
 }
 
 -(void)awakeFromNib {
+    [super awakeFromNib];
     //NSLog(@"awakeFromNib");
-    
+
 }
 
 
@@ -218,16 +219,16 @@
     [self resetStatus];
     _isPlaying = YES;
     dispatch_async(dispatch_get_main_queue(), ^{
-        [_timerView startTimer];
-        [_trackLabels setIsPlaying:YES];
+        [self->_timerView startTimer];
+        [self->_trackLabels setIsPlaying:YES];
     });
 }
 
 - (void) midiClockStop {
     //NSLog(@"midiClockStop");
     dispatch_async(dispatch_get_main_queue(), ^{
-        [_timerView stopTimer];
-        [_trackLabels setIsPlaying:NO];
+        [self->_timerView stopTimer];
+        [self->_trackLabels setIsPlaying:NO];
     });
 }
 
@@ -319,23 +320,14 @@
 
 }
 
-- (UIStoryboardSegue *)segueForUnwindingToViewController:(UIViewController *)toViewController
-                                      fromViewController:(UIViewController *)fromViewController
-                                              identifier:(NSString *)identifier {
-    
-    // Check the identifier and return the custom unwind segue if this is an
-    // unwind we're interested in
-    if ([identifier isEqualToString:@"HideSongsSegue"]) {
-        HideSongSegue *segue = [[HideSongSegue alloc] initWithIdentifier:identifier
-                                      source:fromViewController
-                                      destination:toViewController];
-        return segue;
+- (void)unwindForSegue:(UIStoryboardSegue *)unwindSegue towardsViewController:(UIViewController *)subsequentVC {
+    // If this is a HideSongsSegue, let the custom segue perform its animation;
+    // otherwise fall back to the default unwind behaviour.
+    if ([unwindSegue.identifier isEqualToString:@"HideSongsSegue"]) {
+        [unwindSegue perform];
+    } else {
+        [super unwindForSegue:unwindSegue towardsViewController:subsequentVC];
     }
-    
-    // return the default unwind segue otherwise
-    return [super segueForUnwindingToViewController:toViewController
-                                 fromViewController:fromViewController
-                                         identifier:identifier];
 }
 
 - (IBAction)showHelp:(UIButton *)sender {
@@ -369,32 +361,32 @@
     
     [UIView animateWithDuration:0.5 animations:^{
 
-        _numbersLabelView.alpha = 0;
+        self->_numbersLabelView.alpha = 0;
 
     }];
-    
+
     [UIView animateWithDuration:0.5 delay:0
          usingSpringWithDamping:0.9 initialSpringVelocity:10.0f
                         options:0 animations:^{
-                            _trackLabels.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, -80.f, 0.f);
-                            _trackLabels.layer.opacity = 0;
-                            
+                            self->_trackLabels.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, -80.f, 0.f);
+                            self->_trackLabels.layer.opacity = 0;
+
                         } completion:nil];
-    
-    
+
+
     [UIView animateWithDuration:0.5 delay:.1
          usingSpringWithDamping:0.9 initialSpringVelocity:10.0f
                         options:0 animations:^{
-                            
-                            _midiStatusView.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, -80.f, 0.f);
-                            _midiStatusView.layer.opacity = 0;
-                            
-                            _progressView.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, -80.f, 0.f);
-                            _progressView.layer.opacity = 0;
-                            
-                            _baseRing.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, -80.f, 0.f);
-                            _baseRing.layer.opacity = 0;
-                            
+
+                            self->_midiStatusView.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, -80.f, 0.f);
+                            self->_midiStatusView.layer.opacity = 0;
+
+                            self->_progressView.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, -80.f, 0.f);
+                            self->_progressView.layer.opacity = 0;
+
+                            self->_baseRing.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, -80.f, 0.f);
+                            self->_baseRing.layer.opacity = 0;
+
                         } completion:nil];
 
     
@@ -403,27 +395,27 @@
 - (void) showInterface {
     
     [UIView animateWithDuration:0.5 animations:^{
-        _numbersLabelView.alpha = 1;
+        self->_numbersLabelView.alpha = 1;
     }];
-    
+
     [UIView animateWithDuration:0.5 delay:.1
          usingSpringWithDamping:0.9 initialSpringVelocity:10.0f
                         options:0 animations:^{
-                            _trackLabels.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, 0.f, 0.f);
-                            _trackLabels.layer.opacity = 1;
+                            self->_trackLabels.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, 0.f, 0.f);
+                            self->_trackLabels.layer.opacity = 1;
                         } completion:nil];
-    
+
     [UIView animateWithDuration:0.5 delay:0
          usingSpringWithDamping:0.9 initialSpringVelocity:10.0f
                         options:0 animations:^{
-                            _midiStatusView.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, 0.f, 0.f);
-                            _midiStatusView.layer.opacity = 1;
-                            
-                            _progressView.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, 0.f, 0.f);
-                            _progressView.layer.opacity = 1;
-                            
-                            _baseRing.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, 0.f, 0.f);
-                            _baseRing.layer.opacity = 1;
+                            self->_midiStatusView.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, 0.f, 0.f);
+                            self->_midiStatusView.layer.opacity = 1;
+
+                            self->_progressView.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, 0.f, 0.f);
+                            self->_progressView.layer.opacity = 1;
+
+                            self->_baseRing.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, 0.f, 0.f);
+                            self->_baseRing.layer.opacity = 1;
                         } completion:nil];
 }
 
@@ -446,7 +438,7 @@
         [vc didMoveToParentViewController:nil];
         [vc removeFromParentViewController];
         [vc.view removeFromSuperview];
-        _songsTableView = nil;
+        self->_songsTableView = nil;
     }];
 }
 
@@ -455,9 +447,9 @@
     //UIViewController *vc = (UIViewController *)sender;
     
     [UIView animateWithDuration:0.5 animations:^{
-        _songsTableView.view.alpha = 0;
+        self->_songsTableView.view.alpha = 0;
     } completion:^(BOOL finished) {
-        _songsTableView.view.hidden = YES;
+        self->_songsTableView.view.hidden = YES;
     }];
 
     SongDetailTableViewController *viewController = [self.storyboard instantiateViewControllerWithIdentifier:@"SongDetailsTableViewController"];
@@ -499,7 +491,7 @@
 
     [_songsTableView.tableView reloadData];
     [UIView animateWithDuration:0.5 delay:0.25 options:0 animations:^{
-        _songsTableView.view.alpha = 1;
+        self->_songsTableView.view.alpha = 1;
     } completion:^(BOOL finished) {
         //UIViewController *vc = (UIViewController *)sender;
         //[vc didMoveToParentViewController:nil];
@@ -562,19 +554,19 @@
     
     if (state == Ot8StateSetBarCount) {
         [UIView animateWithDuration:0.25f animations:^{
-            _bpmView.alpha = 0;
-            _timerView.alpha = 0;
-            _progressView.alpha = 0;
+            self->_bpmView.alpha = 0;
+            self->_timerView.alpha = 0;
+            self->_progressView.alpha = 0;
         }];
         [_trackLabels setState:state];
     }
     
     if (state == Ot8StateDefault) {
         [UIView animateWithDuration:0.25f animations:^{
-            _progressView.alpha = 1;
-            if (_isPlaying) {
-                _bpmView.alpha = 1;
-                _timerView.alpha = 1;
+            self->_progressView.alpha = 1;
+            if (self->_isPlaying) {
+                self->_bpmView.alpha = 1;
+                self->_timerView.alpha = 1;
             }
         }];
         [_trackLabels setState:state];

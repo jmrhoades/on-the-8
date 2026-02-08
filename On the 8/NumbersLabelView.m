@@ -30,7 +30,8 @@
 @implementation NumbersLabelView
 
 -(void) awakeFromNib {
-    
+    [super awakeFromNib];
+
     _barCountUnit = 8;
     
     _scaleInAnimation = [CABasicAnimation animation];

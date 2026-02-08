@@ -97,10 +97,10 @@ return self;
     
     [UIView transitionWithView:_label duration:.33f options:UIViewAnimationOptionTransitionCrossDissolve+UIViewAnimationOptionCurveEaseOut+UIViewAnimationOptionBeginFromCurrentState
      animations:^{
-     _label.textColor = StyleKit.gray1;
+     self->_label.textColor = StyleKit.gray1;
      } completion:^(BOOL finished)
      {
-     
+
      }];
     float cursorX = 0;
     if (_isRightAligned) {
@@ -110,8 +110,8 @@ return self;
                           delay:0.f
                         options:UIViewAnimationOptionCurveEaseInOut+UIViewAnimationOptionBeginFromCurrentState
                      animations:^{
-                         _cursor.frame = CGRectMake(cursorX, 0, _cursorWidth, CGRectGetHeight(self.bounds));
-                         _label.layer.opacity = 0;
+                         self->_cursor.frame = CGRectMake(cursorX, 0, self->_cursorWidth, CGRectGetHeight(self.bounds));
+                         self->_label.layer.opacity = 0;
                      }
                      completion:^(BOOL finished) {
                          [self reset];
@@ -119,7 +119,7 @@ return self;
                                                delay:0.f
                                              options:UIViewAnimationOptionCurveEaseInOut+UIViewAnimationOptionBeginFromCurrentState
                                           animations:^{
-                                              _label.layer.opacity = 1;
+                                              self->_label.layer.opacity = 1;
                                           }
                                           completion:^(BOOL finished){
                                           }
@@ -177,7 +177,7 @@ return self;
             CGSize size = [_label sizeThatFits:CGSizeMake(self.bounds.size.width, MAXFLOAT)];
             float cursorX = size.width;
             if (_isRightAligned) {
-                CGSize fullSize = [_label.text sizeWithFont:_label.font constrainedToSize:CGSizeMake(self.bounds.size.width, MAXFLOAT)];
+                CGSize fullSize = [_label.text boundingRectWithSize:CGSizeMake(self.bounds.size.width, MAXFLOAT) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName: _label.font} context:nil].size;
                 cursorX = CGRectGetWidth(self.bounds) - fullSize.width + size.width;
             }
             //[self updateCursor];
@@ -185,14 +185,14 @@ return self;
                                   delay:0.f
                                 options:UIViewAnimationOptionCurveEaseOut+UIViewAnimationOptionBeginFromCurrentState
                              animations:^{
-                                 _cursor.frame = CGRectMake(cursorX, 0, _cursorWidth, CGRectGetHeight(self.bounds));
+                                 self->_cursor.frame = CGRectMake(cursorX, 0, self->_cursorWidth, CGRectGetHeight(self.bounds));
                              }
                              completion:^(BOOL finished)
              {
 
-                 [UIView transitionWithView:_label duration:0.5 options:UIViewAnimationOptionTransitionCrossDissolve+UIViewAnimationOptionCurveEaseIn+UIViewAnimationOptionBeginFromCurrentState
+                 [UIView transitionWithView:self->_label duration:0.5 options:UIViewAnimationOptionTransitionCrossDissolve+UIViewAnimationOptionCurveEaseIn+UIViewAnimationOptionBeginFromCurrentState
                                  animations:^{
-                                     _label.textColor = StyleKit.gray1;
+                                     self->_label.textColor = StyleKit.gray1;
                                  } completion:^(BOOL finished)
                   {
                       [self.displayLink  invalidate];
@@ -200,9 +200,9 @@ return self;
                       [self hideCursor];
                       
                       
-                      [UIView transitionWithView:_label duration:0.5 options:UIViewAnimationOptionTransitionCrossDissolve+UIViewAnimationOptionCurveEaseOut+UIViewAnimationOptionBeginFromCurrentState
+                      [UIView transitionWithView:self->_label duration:0.5 options:UIViewAnimationOptionTransitionCrossDissolve+UIViewAnimationOptionCurveEaseOut+UIViewAnimationOptionBeginFromCurrentState
                                       animations:^{
-                                          //_label.textColor = StyleKit.yellow1;
+                                          //self->_label.textColor = StyleKit.yellow1;
                                       } completion:^(BOOL finished)
                        {
             
@@ -231,7 +231,7 @@ return self;
         //CGSize constraint = CGSizeMake(self.bounds.size.width, CGFLOAT_MAX);
         //CGRect rect = [l boundingRectWithSize:constraint options:NSStringDrawingUsesLineFragmentOrigin context:nil];
         //CGSize size = rect.size;
-        CGSize size = [l sizeWithFont:_label.font constrainedToSize:CGSizeMake(self.bounds.size.width, MAXFLOAT)];
+        CGSize size = [l boundingRectWithSize:CGSizeMake(self.bounds.size.width, MAXFLOAT) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName: _label.font} context:nil].size;
         cursorX = size.width;
         if (_isRightAligned) {
             //CGSize fullSize = [self.finalString sizeWithFont:_label.font constrainedToSize:CGSizeMake(self.bounds.size.width, MAXFLOAT)];
@@ -246,16 +246,16 @@ return self;
                           delay:0.f
                         options:UIViewAnimationOptionCurveEaseOut+UIViewAnimationOptionBeginFromCurrentState
                      animations:^{
-                         _cursor.frame = CGRectMake(cursorX, 0, _cursorWidth, CGRectGetHeight(self.bounds));
-                         _cursor.alpha = 1.0f;
+                         self->_cursor.frame = CGRectMake(cursorX, 0, self->_cursorWidth, CGRectGetHeight(self.bounds));
+                         self->_cursor.alpha = 1.0f;
                      }
                      completion:^(BOOL finished){
-                         
+
                          [UIView animateWithDuration:0.5f
                                                delay:0.1f
                                              options:(UIViewAnimationOptionCurveEaseInOut | UIViewAnimationOptionBeginFromCurrentState)
                                           animations:^{
-                                              _cursor.alpha = 0.0f;
+                                              self->_cursor.alpha = 0.0f;
                                           }
                                           completion:^(BOOL finished){}];
                      }
@@ -268,10 +268,10 @@ return self;
                           delay:0.0f
                         options:(UIViewAnimationOptionCurveEaseInOut | UIViewAnimationOptionBeginFromCurrentState)
                      animations:^{
-                         _cursor.alpha = 0.0f;
+                         self->_cursor.alpha = 0.0f;
                      }
                      completion:^(BOOL finished){
-                             _cursor.hidden = YES;
+                             self->_cursor.hidden = YES;
                      }];
 
 }

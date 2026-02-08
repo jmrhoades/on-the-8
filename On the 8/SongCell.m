@@ -39,6 +39,7 @@
 }
 
 - (void) awakeFromNib {
+    [super awakeFromNib];
     NSLog(@"awakeFromNib");
     UIFont *labelFont = [UIFont fontWithName:@"Bryant-RegularCondensed" size:34.f];
     UIColor *labelColor = StyleKit.gray1;

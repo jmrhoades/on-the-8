@@ -152,15 +152,8 @@
 
 - (CGSize)sizeForString:(NSString *)string
 {
-	CGSize size;
-	CGSize highlightedSize;
-#ifdef __IPHONE_7_0
-	size = [string sizeWithAttributes:@{NSFontAttributeName: self.font}];
-	highlightedSize = [string sizeWithAttributes:@{NSFontAttributeName: self.highlightedFont}];
-#else
-	size = [string sizeWithFont:self.font];
-	highlightedSize = [string sizeWithFont:self.highlightedFont];
-#endif
+	CGSize size = [string sizeWithAttributes:@{NSFontAttributeName: self.font}];
+	CGSize highlightedSize = [string sizeWithAttributes:@{NSFontAttributeName: self.highlightedFont}];
 	return CGSizeMake(ceilf(MAX(size.width, highlightedSize.width)), ceilf(MAX(size.height, highlightedSize.height)));
 }
 

@@ -26,6 +26,7 @@
 @implementation BarCountSegmentButton
 
 - (void)awakeFromNib {
+    [super awakeFromNib];
     UIFont *font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:19.f];
     
     _divider = [UIView new];
@@ -64,17 +65,17 @@
 - (void) setSegmentSelected:(BOOL)selected {
     if (selected) {
         [UIView transitionWithView:_countLabel duration:.5f options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
-            _countLabel.textColor = StyleKit.yellow1;
+            self->_countLabel.textColor = StyleKit.yellow1;
         } completion:^(BOOL finished) { }];
         [UIView transitionWithView:_countLabel duration:.5f options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
-            _selectedMarker.alpha = 1;
+            self->_selectedMarker.alpha = 1;
         } completion:^(BOOL finished) { }];
     } else {
         [UIView transitionWithView:_countLabel duration:.5f options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
-            _countLabel.textColor = StyleKit.cellTextFieldColor;
+            self->_countLabel.textColor = StyleKit.cellTextFieldColor;
         } completion:^(BOOL finished) { }];
         [UIView transitionWithView:_countLabel duration:.5f options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
-            _selectedMarker.alpha = 0;
+            self->_selectedMarker.alpha = 0;
         } completion:^(BOOL finished) { }];
     }
 
@@ -111,6 +112,7 @@
 
 
 - (void)awakeFromNib {
+    [super awakeFromNib];
     _barCount4.delegate = self;
     _barCount8.delegate = self;
     _barCount16.delegate = self;

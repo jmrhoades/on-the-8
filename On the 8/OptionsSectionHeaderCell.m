@@ -16,6 +16,7 @@
 @implementation OptionsSectionHeaderCell
 
 - (void)awakeFromNib {
+    [super awakeFromNib];
     self.backgroundColor = StyleKit.tableBgColor;
     _sectionHeaderLabel.font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:15.f];
     _sectionHeaderLabel.textColor = StyleKit.cellTextColor;

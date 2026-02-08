@@ -12,7 +12,8 @@
 @implementation TimerView
 
 - (void)awakeFromNib {
-  
+    [super awakeFromNib];
+
     _counter = 0;
     
 }

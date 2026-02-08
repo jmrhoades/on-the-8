@@ -256,7 +256,7 @@ static PGMidiSession *shared = nil;
         {
             dispatch_async(dispatch_get_main_queue(), ^
                            {
-                               [delegate midiSource:source sentNote:data[1] velocity:data[2]];
+                               [self->delegate midiSource:source sentNote:data[1] velocity:data[2]];
                            });
         }
         
@@ -264,7 +264,7 @@ static PGMidiSession *shared = nil;
         {
             dispatch_async(dispatch_get_main_queue(), ^
                            {
-                               [delegate midiSource:source sentCC:data[1] value:data[2]];
+                               [self->delegate midiSource:source sentCC:data[1] value:data[2]];
                            });
         }
         
@@ -379,7 +379,7 @@ static PGMidiSession *shared = nil;
         //Delete the note from the quantize step map as soon as it's triggered
         dispatch_after(message.triggerTimeStamp, dispatch_get_main_queue(), ^(void)
         {
-            [quantizedNoteStepQueue removeObjectForKey:[message getUniqueKey]];
+            [self->quantizedNoteStepQueue removeObjectForKey:[message getUniqueKey]];
         });
         
         //pop the message from the queue

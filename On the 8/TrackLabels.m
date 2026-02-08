@@ -13,7 +13,8 @@
 @implementation TrackLabels
 
 - (void)awakeFromNib {
-    
+    [super awakeFromNib];
+
     //UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(handleSingleTap:)];
     //[self addGestureRecognizer:tap];
     
@@ -258,16 +259,16 @@
     
     if (state == Ot8StateDefault) {
         [UIView animateWithDuration:.25f animations:^{
-            _trackName.alpha = 1;
-            _trackKey.alpha = 1;
-            //_typeOnView.alpha = 0;
+            self->_trackName.alpha = 1;
+            self->_trackKey.alpha = 1;
+            //self->_typeOnView.alpha = 0;
         }];
     }
     if (state == Ot8StateSetBarCount) {
         [UIView animateWithDuration:1.25f animations:^{
-            _trackName.alpha = 0;
-            _trackKey.alpha = 0;
-            //_typeOnView.alpha = 1;
+            self->_trackName.alpha = 0;
+            self->_trackKey.alpha = 0;
+            //self->_typeOnView.alpha = 1;
         }];
         //[_typeOnView typeOnString:@"Bar Count"];
     }

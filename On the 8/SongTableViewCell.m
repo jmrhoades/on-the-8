@@ -12,8 +12,9 @@
 @implementation SongTableViewCell
 
 - (void)awakeFromNib {
+    [super awakeFromNib];
     self.backgroundColor = [UIColor clearColor];
-    
+
     self.selectionStyle = UITableViewCellSelectionStyleNone;
     _separator.backgroundColor = StyleKit.cellSeparatorColor;
     

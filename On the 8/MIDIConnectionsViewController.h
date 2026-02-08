@@ -7,10 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-
-@protocol PresentedViewControllerDelegate
-- (void) didClose;
-@end
+#import "AboutViewController.h"
 
 @interface MIDIConnectionsViewController : UIViewController
 

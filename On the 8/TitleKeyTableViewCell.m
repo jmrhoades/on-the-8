@@ -12,7 +12,8 @@
 @implementation TitleKeyTableViewCell
 
 - (void)awakeFromNib {
-        
+    [super awakeFromNib];
+
     UIFont *font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:19.f];
     
     self.selectedBackgroundView = [UIView new];

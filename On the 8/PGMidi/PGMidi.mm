@@ -513,6 +513,9 @@ void PGMIDIReadProc(const MIDIPacketList *pktlist, void *readProcRefCon, void *s
             //NSLog(@"kMIDIMsgIOError");
 
             break;
+
+        default:
+            break;
     }
 }
 

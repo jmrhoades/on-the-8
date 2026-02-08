@@ -12,6 +12,7 @@
 @implementation BackgroundGradient
 
 -(void) awakeFromNib {
+    [super awakeFromNib];
     _backgroundColors   = [NSArray arrayWithObjects:(id)StyleKit.gray2.CGColor, (id)StyleKit.gray3.CGColor, nil];
     //_backgroundColors   = [NSArray arrayWithObjects:(id)[UIColor blackColor].CGColor, (id)[UIColor blackColor].CGColor, nil];
     _alertColors        = [NSArray arrayWithObjects:(id)StyleKit.yellow1.CGColor, (id)StyleKit.yellow1.CGColor, nil];
