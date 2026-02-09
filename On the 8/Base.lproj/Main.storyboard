@@ -2143,7 +2143,7 @@ Please get in touch if you encounter issues or have suggestions for the app.
         </scene>
         <scene sceneID="FPt-Ot-hvB">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="ZtQ-ri-Wt9" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="ZtQ-ri-Wt9" customClass="MainNavigationController" sceneMemberID="viewController">
                     <toolbarItems />
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="d9s-ZB-RQg">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44" />

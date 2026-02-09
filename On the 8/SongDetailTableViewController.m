@@ -42,9 +42,6 @@
     // Dispose of any resources that can be recreated.
 }
 
-- (BOOL)prefersStatusBarHidden {
-    return YES;
-}
 
 #pragma mark - Table view data source
 

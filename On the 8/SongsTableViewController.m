@@ -46,9 +46,6 @@ static NSString * const SongCellIdentifier    = @"SongCell";
     // Dispose of any resources that can be recreated.
 }
 
-- (BOOL)prefersStatusBarHidden {
-    return YES;
-}
 
 
 

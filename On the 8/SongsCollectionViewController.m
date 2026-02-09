@@ -46,9 +46,6 @@ static NSString * const reuseIdentifier = @"SongCell";
     // Dispose of any resources that can be recreated.
 }
 
-- (BOOL)prefersStatusBarHidden {
-    return YES;
-}
 
 - (void)didEndScrolling {
     CGPoint center = [self.view convertPoint:self.collectionView.center toView:self.collectionView];

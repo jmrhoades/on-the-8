@@ -50,9 +50,6 @@
 }
 */
 
-- (BOOL)prefersStatusBarHidden {
-    return YES;
-}
 
 - (IBAction)onCloseButtonTap:(id)sender {
     if(self.delegate != nil) {

@@ -45,10 +45,8 @@
 #pragma mark - UISceneSession lifecycle
 
 - (UISceneConfiguration *)application:(UIApplication *)application configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession options:(UISceneConnectionOptions *)options {
-    UISceneConfiguration *configuration = [UISceneConfiguration configurationWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
-    configuration.delegateClass = [SceneDelegate class];
-    configuration.storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    return configuration;
+    // Return the plist-defined "Default Configuration" (scene delegate, storyboard, etc.).
+    return [[UISceneConfiguration alloc] initWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
 }
 
 - (void)application:(UIApplication *)application didDiscardSceneSessions:(NSSet<UISceneSession *> *)sceneSessions {

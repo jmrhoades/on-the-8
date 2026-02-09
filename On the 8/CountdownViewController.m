@@ -25,12 +25,8 @@
     [super viewDidLoad];
     
     _transitionTime = .25f;
-    self.view.backgroundColor = StyleKit.cellBgColor;
-    self.navigationController.view.backgroundColor = StyleKit.cellBgColor;
-    self.edgesForExtendedLayout = UIRectEdgeAll;
-    self.extendedLayoutIncludesOpaqueBars = YES;
-    self.additionalSafeAreaInsets = UIEdgeInsetsZero;
-    self.view.insetsLayoutMarginsFromSafeArea = NO;
+    self.view.backgroundColor = [UIColor blackColor];
+    self.navigationController.view.backgroundColor = [UIColor blackColor];
     
     // Set up PGMIDI Session, listen for notifications
     PGMidiSession *session = [PGMidiSession sharedSession];
@@ -306,10 +302,6 @@
 
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
-}
-
-- (BOOL)prefersStatusBarHidden {
-    return YES;
 }
 
 - (IBAction)unwindToMainView:(UIStoryboardSegue *)segue {

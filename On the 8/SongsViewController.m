@@ -71,11 +71,7 @@ static NSString * const SongCellIdentifier = @"SongCell";
     [super viewDidLoad];
     
     self.view.backgroundColor = StyleKit.cellBgColor;
-    self.navigationController.view.backgroundColor = StyleKit.cellBgColor;
-    self.edgesForExtendedLayout = UIRectEdgeAll;
-    self.extendedLayoutIncludesOpaqueBars = YES;
-    self.additionalSafeAreaInsets = UIEdgeInsetsZero;
-    self.view.insetsLayoutMarginsFromSafeArea = NO;
+    self.navigationController.view.backgroundColor = [UIColor blackColor];
     
     // Set Up Top Buttons
     CGRect buttonFrame = CGRectMake(0, 0, 24.0, 24.0);
@@ -157,7 +153,6 @@ static NSString * const SongCellIdentifier = @"SongCell";
     [self setSongBarCount];
 
 }
-
 
 - (void) startCCEdit {
     
@@ -257,10 +252,6 @@ static NSString * const SongCellIdentifier = @"SongCell";
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
-}
-
-- (BOOL)prefersStatusBarHidden {
-    return YES;
 }
 
 - (void) didClose {

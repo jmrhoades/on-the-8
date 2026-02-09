@@ -73,8 +73,5 @@
     [_webView loadHTMLString:errorHTML baseURL:nil];
 }
 
-- (BOOL)prefersStatusBarHidden {
-    return YES;
-}
 
 @end
