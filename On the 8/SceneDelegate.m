@@ -7,17 +7,21 @@
 
 #import "SceneDelegate.h"
 #import "AppDelegate.h"
+@import SwiftUI;
+#import "On_the_8-Swift.h"
 
 @implementation SceneDelegate
 
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
-    // The window and root view controller are created automatically by UIKit
-    // because UISceneStoryboardFile is set in Info.plist. We just need to
-    // keep the app delegate reference in sync for legacy code.
+    UIWindowScene *windowScene = (UIWindowScene *)scene;
+    self.window = [[UIWindow alloc] initWithWindowScene:windowScene];
 
-    // Force dark interface style so the home indicator and status bar render
-    // as light elements against the app's dark background.
+    // SwiftUI root view with transparent toolbar
+    self.window.rootViewController = [AppRootFactory makeRootViewController];
+
+    // Force dark interface style
     self.window.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
+    [self.window makeKeyAndVisible];
 
     AppDelegate *appDelegate = (AppDelegate *)UIApplication.sharedApplication.delegate;
     appDelegate.window = self.window;

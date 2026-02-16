@@ -18,6 +18,10 @@
 		9CA50DC9A5204162B4A20AB2 /* SongsLegacyBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7248048FB0294091B891EE14 /* SongsLegacyBridge.swift */; };
 		A1B2C3D4E5F60001A0000001 /* AccentColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002A0000001 /* AccentColor.swift */; };
 		A1B2C3D4E5F60001A0000002 /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002A0000002 /* DesignTokens.swift */; };
+		B1C2D3E4F5060001A0000001 /* ToolbarState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000001 /* ToolbarState.swift */; };
+		B1C2D3E4F5060001A0000002 /* SongsHostingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000002 /* SongsHostingView.swift */; };
+		B1C2D3E4F5060001A0000003 /* SongsViewControllerRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000003 /* SongsViewControllerRepresentable.swift */; };
+		B1C2D3E4F5060001A0000004 /* AppRootFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000004 /* AppRootFactory.swift */; };
 		9E134F7D65B948A4A0033DCC /* On_the_8Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = D0385A9719CCC18000E33B6C /* On_the_8Tests.m */; };
 		D001AD031A6573FB005686D9 /* NumbersLabelView.m in Sources */ = {isa = PBXBuildFile; fileRef = D001AD021A6573FB005686D9 /* NumbersLabelView.m */; };
 		D00C3ABA1B7BD2CD001DF657 /* MIDIConnectionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D00C3AB91B7BD2CD001DF657 /* MIDIConnectionsViewController.m */; };
@@ -111,6 +115,10 @@
 		7248048FB0294091B891EE14 /* SongsLegacyBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsLegacyBridge.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60002A0000001 /* AccentColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccentColor.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60002A0000002 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
+		B1C2D3E4F5060002A0000001 /* ToolbarState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarState.swift; sourceTree = "<group>"; };
+		B1C2D3E4F5060002A0000002 /* SongsHostingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsHostingView.swift; sourceTree = "<group>"; };
+		B1C2D3E4F5060002A0000003 /* SongsViewControllerRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsViewControllerRepresentable.swift; sourceTree = "<group>"; };
+		B1C2D3E4F5060002A0000004 /* AppRootFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRootFactory.swift; sourceTree = "<group>"; };
 		80513164351C4EBAA3B7DF43 /* SongRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRecord.swift; sourceTree = "<group>"; };
 		8DC0A0002D580001AABBCCDD /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		8DDFFB912F38EDBC00AB2633 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -288,6 +296,10 @@
 				E0CBF01D2ADA443AB1E6E678 /* SongsDataStore.swift */,
 				CAE2F621EBC34DDF948A8562 /* AppPreferences.swift */,
 				7248048FB0294091B891EE14 /* SongsLegacyBridge.swift */,
+				B1C2D3E4F5060002A0000001 /* ToolbarState.swift */,
+				B1C2D3E4F5060002A0000002 /* SongsHostingView.swift */,
+				B1C2D3E4F5060002A0000003 /* SongsViewControllerRepresentable.swift */,
+				B1C2D3E4F5060002A0000004 /* AppRootFactory.swift */,
 			);
 			path = Modern;
 			sourceTree = "<group>";
@@ -766,6 +778,10 @@
 				9CA50DC9A5204162B4A20AB2 /* SongsLegacyBridge.swift in Sources */,
 				A1B2C3D4E5F60001A0000001 /* AccentColor.swift in Sources */,
 				A1B2C3D4E5F60001A0000002 /* DesignTokens.swift in Sources */,
+				B1C2D3E4F5060001A0000001 /* ToolbarState.swift in Sources */,
+				B1C2D3E4F5060001A0000002 /* SongsHostingView.swift in Sources */,
+				B1C2D3E4F5060001A0000003 /* SongsViewControllerRepresentable.swift in Sources */,
+				B1C2D3E4F5060001A0000004 /* AppRootFactory.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -856,7 +872,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -903,7 +919,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -921,7 +937,7 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				DEVELOPMENT_TEAM = 77HK644LG2;
 				INFOPLIST_FILE = "On the 8/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -943,7 +959,7 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				DEVELOPMENT_TEAM = 77HK644LG2;
 				INFOPLIST_FILE = "On the 8/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

@@ -1,0 +1,105 @@
+import SwiftUI
+
+/// SwiftUI root view. Hosts the UIKit SongsViewController and provides
+/// a bottom toolbar with `.toolbarBackground(.hidden)` to eliminate
+/// the iOS 26 Liquid Glass gradient that UIToolbar cannot suppress.
+///
+/// Text-only modes (focused, waiting) use a custom bottom overlay to
+/// avoid iOS 26 glass pill styling on toolbar items. The toolbar is
+/// only used in list mode where buttons benefit from glass pills.
+struct SongsHostingView: View {
+    @StateObject private var toolbarState = ToolbarState()
+
+    private var showToolbar: Bool {
+        toolbarState.isToolbarVisible && toolbarState.mode == .list
+    }
+
+    private var showOverlay: Bool {
+        toolbarState.isToolbarVisible && toolbarState.mode != .list
+    }
+
+    var body: some View {
+        NavigationStack {
+            SongsViewControllerRepresentable(toolbarState: toolbarState)
+                .ignoresSafeArea()
+                .overlay(alignment: .bottom) {
+                    if showOverlay {
+                        bottomOverlay
+                            .padding(.bottom, 8)
+                    }
+                }
+                .toolbar {
+                    ToolbarItemGroup(placement: .bottomBar) {
+                        if showToolbar {
+                            listToolbar
+                        }
+                    }
+                }
+                .toolbarBackground(.hidden, for: .bottomBar)
+                .toolbar(
+                    showToolbar ? .visible : .hidden,
+                    for: .bottomBar
+                )
+                .navigationBarHidden(true)
+        }
+        .preferredColorScheme(.dark)
+    }
+
+    // MARK: - Bottom overlay for text-only modes
+
+    @ViewBuilder
+    private var bottomOverlay: some View {
+        switch toolbarState.mode {
+        case .focused:
+            focusedOverlay
+        case .waiting:
+            waitingOverlay
+        default:
+            EmptyView()
+        }
+    }
+
+    // MARK: - Focused: timer + BPM
+
+    private var focusedOverlay: some View {
+        HStack {
+            Text(toolbarState.timerText)
+                .font(.system(.body, design: .monospaced))
+                .foregroundStyle(Color(uiColor: toolbarState.timerColor))
+            Spacer()
+            Text(toolbarState.bpmText)
+                .font(.system(.body, design: .monospaced))
+                .foregroundStyle(Color(uiColor: toolbarState.bpmColor))
+        }
+        .padding(.horizontal, 20)
+    }
+
+    // MARK: - Waiting: connection message
+
+    private var waitingOverlay: some View {
+        Text("Waiting for connection")
+            .font(.system(size: 15))
+            .foregroundStyle(Color(uiColor: DesignTokens.gray2))
+    }
+
+    // MARK: - List: action buttons (in toolbar with glass pills)
+
+    private var listToolbar: some View {
+        Group {
+            Button { toolbarState.onInfoTap?() } label: {
+                Image(systemName: "questionmark.circle")
+            }
+            Spacer()
+            Button { toolbarState.onDeleteTap?() } label: {
+                Image(systemName: "trash")
+            }
+            .disabled(!toolbarState.deleteEnabled)
+            Button { toolbarState.onMIDITap?() } label: {
+                Image(systemName: "antenna.radiowaves.left.and.right")
+            }
+            Button { toolbarState.onAddTap?() } label: {
+                Image(systemName: "plus")
+            }
+        }
+    }
+}

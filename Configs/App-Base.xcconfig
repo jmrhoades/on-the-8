@@ -4,3 +4,4 @@ INFOPLIST_FILE = On the 8/Info.plist
 LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @loader_path/Frameworks
 PRODUCT_BUNDLE_IDENTIFIER = com.anythinghonest.$(PRODUCT_NAME:rfc1034identifier)
 SWIFT_VERSION = 5.0
+SWIFT_OBJC_BRIDGING_HEADER = On the 8/On the 8-Bridging-Header.h

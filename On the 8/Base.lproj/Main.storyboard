@@ -17,7 +17,7 @@
     <scenes>
         <scene sceneID="gTU-9M-gt3">
             <objects>
-                <viewController title="Songs" id="4O2-aY-tu1" userLabel="Songs View Controller" customClass="SongsViewController" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="SongsViewController" title="Songs" id="4O2-aY-tu1" userLabel="Songs View Controller" customClass="SongsViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="GIu-ac-JD2">
                         <rect key="frame" x="0.0" y="0.0" width="600" height="600" />
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES" />
@@ -481,7 +481,7 @@
         </scene>
         <scene sceneID="X6q-x0-lpW">
             <objects>
-                <viewController id="ETz-1l-Otr" customClass="AboutViewController" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="AboutViewController" id="ETz-1l-Otr" customClass="AboutViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Gub-fA-F34">
                         <rect key="frame" x="0.0" y="0.0" width="600" height="600" />
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES" />

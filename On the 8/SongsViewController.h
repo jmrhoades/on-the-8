@@ -14,7 +14,11 @@
 #import "AboutViewController.h"
 #import "MIDIConnectionsViewController.h"
 
+@class ToolbarState;
+
 @interface SongsViewController : UIViewController <UIScrollViewDelegate, UICollectionViewDataSource, UICollectionViewDelegate, UITextFieldDelegate, AKPickerViewDataSource, AKPickerViewDelegate, PGMidiSourceDelegate, PresentedViewControllerDelegate>
+
+@property (strong, nonatomic) ToolbarState *toolbarState;
 
 - (void) midiClockStart;
 - (void) midiClockStop;
