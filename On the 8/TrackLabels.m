@@ -60,58 +60,33 @@
     }
     
     CGSize margins = [CountdownViewController getCornerLabelMargins];
-    float marginX = margins.width;
-    float marginY = margins.height;
+    UIEdgeInsets safeInsets = self.safeAreaInsets;
+    float marginLeft = margins.width + safeInsets.left;
+    float marginRight = margins.width + safeInsets.right;
+    float marginY = margins.height + safeInsets.top;
     float labelHeight =  29.f;
     float keyLabelWidth =  80.f;
-    
+
     // iPhone 4, 5 & 6
     _labelFontSize = 36.f;
-    
+
     // iPhone 6+
     if (baseSize > 400) {
         _labelFontSize = 40.f;
     }
-    
+
     // iPad
     if (baseSize > 700) {
         _labelFontSize = 62.f;
         keyLabelWidth =  160.f;
     }
-    
+
     _labelFont = [CountdownViewController getCornerLabelFont];
     labelHeight = _labelFont.pointSize;
-    float nameLabelWidth = pWidth - marginX - keyLabelWidth - marginX - marginX;
-    
-    /*
-    if (isLandscape) {
-        if (pWidth > 567.f) {
-            nameLabelWidth = 200.f;
-        }
-        if (pWidth > 666.f) {
-            nameLabelWidth = 220.f;
-        }
-        if (pWidth > 1023.f) {
-            nameLabelWidth = 340.f;
-        }
-    } else {
-        nameLabelWidth = 200.f;
-        if (pWidth > 374.f) {
-            nameLabelWidth = 255.f;
-        }
-        if (pWidth > 413.f) {
-            nameLabelWidth = 274.f;
-        }
-        if (pWidth > 767.f) {
-            nameLabelWidth = 548.f;
-        }
-    }
-    */
-    
+    float nameLabelWidth = pWidth - marginLeft - keyLabelWidth - marginRight - margins.width;
 
-    //_labelFont = [UIFont fontWithName:@"Bryant-RegularCondensed" size:_labelFontSize];
-    CGRect topLeftLabelFrame = CGRectMake(marginX, marginY, nameLabelWidth, labelHeight);
-    CGRect topRightLabelFrame = CGRectMake(pWidth - marginX - keyLabelWidth, marginY, keyLabelWidth, labelHeight);
+    CGRect topLeftLabelFrame = CGRectMake(marginLeft, marginY, nameLabelWidth, labelHeight);
+    CGRect topRightLabelFrame = CGRectMake(pWidth - marginRight - keyLabelWidth, marginY, keyLabelWidth, labelHeight);
     
     /*
     if (_trackName == nil) {

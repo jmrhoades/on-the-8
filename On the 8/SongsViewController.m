@@ -382,9 +382,17 @@ static NSString * const SongCellIdentifier = @"SongCell";
 }
 
 - (void) updateCornerButtons {
-    // Buttons live behind the collection view so they are naturally
-    // revealed/hidden as the cells scale down/up during the transition.
     [self.view sendSubviewToBack:_backgroundImageView];
+
+    if (_isFocussed) {
+        // Focused mode: collection view in front, buttons hidden behind it
+        [self.view bringSubviewToFront:_songsCollectionView];
+    } else {
+        // Panel mode: bring buttons in front so they are tappable
+        [self.view bringSubviewToFront:_topButtons];
+        [self.view bringSubviewToFront:_bottomButtons];
+    }
+
     [UIView animateWithDuration:0.33 animations:^{
         self->_topButtons.alpha = self->_isFocussed ? 0 : 1;
         self->_bottomButtons.alpha = self->_isFocussed ? 0 : 1;

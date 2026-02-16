@@ -190,20 +190,35 @@
 */
 
 - (void)applyLayoutAttributes:(UICollectionViewLayoutAttributes *)layoutAttributes {
-   
-    //NSLog(@"CELL: applyLayoutAttributes %f %f", layoutAttributes.size.width, layoutAttributes.size.height);
-    
-    //NSLog(@"CELL: applyLayoutAttributes _isFocussed: %i", _isFocussed);
-    
+
     CGFloat cellWidth = layoutAttributes.size.width;
     CGFloat cellHeight = layoutAttributes.size.height;
 
     _accentViewWidth.constant = cellWidth;
     _accentViewHeight.constant = cellHeight;
 
-    CGFloat baseSize = [UIScreen mainScreen].bounds.size.width;
+    CGFloat w = [UIScreen mainScreen].bounds.size.width;
+    CGFloat h = [UIScreen mainScreen].bounds.size.height;
+    CGFloat baseSize = w;
+    if (w > h) { baseSize = h; }
+
+    // Recalculate corner label positions with safe area insets when focused
+    CGFloat cornerMargin = (baseSize > 700) ? 16.f : 8.f;
+    cornerMargin += self.layer.cornerRadius * 0.3f;
+    UIEdgeInsets safe = _isFocussed ? self.safeAreaInsets : UIEdgeInsetsZero;
+
+    _titleFieldX.constant = -_titleFieldWidth.constant/2 + cornerMargin + safe.left;
+    _titleFieldY.constant = -_titleFieldHeight.constant/2 + cornerMargin + safe.top;
+    _keyFieldX.constant   = -_keyFieldWidth.constant/2 + cornerMargin + safe.right;
+    _keyFieldY.constant   = -_keyFieldHeight.constant/2 + cornerMargin + safe.top;
+    _ccLabelX.constant    = -_ccLabelWidth.constant/2 + cornerMargin + safe.left;
+    _ccLabelY.constant    = -_ccLabelHeight.constant/2 + cornerMargin + safe.bottom;
+    _timerLabelX.constant = -_timerLabelWidth.constant/2 + cornerMargin + safe.left;
+    _timerLabelY.constant = -_timerLabelHeight.constant/2 + cornerMargin + safe.bottom;
+    _bpmLabelX.constant   = -_bpmLabelWidth.constant/2 + cornerMargin + safe.right;
+    _bpmLabelY.constant   = -_bpmLabelHeight.constant/2 + cornerMargin + safe.bottom;
+
     CGFloat margin = 32.f;
-    if ([UIScreen mainScreen].bounds.size.width > [UIScreen mainScreen].bounds.size.height) { baseSize = [UIScreen mainScreen].bounds.size.height;}
     // iPad
     if (baseSize > 700) {
         margin = 80.f;

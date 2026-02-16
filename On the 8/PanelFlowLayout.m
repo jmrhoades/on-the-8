@@ -53,7 +53,6 @@
 
 - (void)prepareForCollectionViewUpdates:(NSArray *)updateItems
 {
-    NSLog(@"%@ prepare for updated", self);
     [super prepareForCollectionViewUpdates:updateItems];
     NSMutableArray *indexPaths = [NSMutableArray array];
     for (UICollectionViewUpdateItem *updateItem in updateItems) {
@@ -69,7 +68,6 @@
                 [indexPaths addObject:updateItem.indexPathAfterUpdate];
                 break;
             default:
-                NSLog(@"unhandled case: %@", updateItem);
                 break;
         }
     }
@@ -79,7 +77,6 @@
 
 - (void)finalizeCollectionViewUpdates
 {
-    NSLog(@"%@ finalize updates", self);
     [super finalizeCollectionViewUpdates];
     self.indexPathsToAnimate = nil;
 }

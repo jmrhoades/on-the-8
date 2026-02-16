@@ -23,10 +23,13 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
+
     _transitionTime = .25f;
     self.view.backgroundColor = [UIColor blackColor];
     self.navigationController.view.backgroundColor = [UIColor blackColor];
+
+    // Replace storyboard edge constraints on buttons with safe-area constraints
+    [self pinButtonsToSafeArea];
     
     // Set up PGMIDI Session, listen for notifications
     PGMidiSession *session = [PGMidiSession sharedSession];
@@ -298,6 +301,37 @@
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
+}
+
+- (void)pinButtonsToSafeArea {
+    UILayoutGuide *safe = self.view.safeAreaLayoutGuide;
+
+    // Remove existing top/trailing constraints on helpButton and settingsButton
+    for (NSLayoutConstraint *c in self.view.constraints) {
+        BOOL involvesHelp = (c.firstItem == _helpButton || c.secondItem == _helpButton);
+        BOOL involvesSettings = (c.firstItem == _settingsButton || c.secondItem == _settingsButton);
+        if (!involvesHelp && !involvesSettings) continue;
+
+        BOOL isTopOrTrailing = (c.firstAttribute == NSLayoutAttributeTop ||
+                                c.firstAttribute == NSLayoutAttributeTrailing ||
+                                c.secondAttribute == NSLayoutAttributeTop ||
+                                c.secondAttribute == NSLayoutAttributeTrailing);
+        if (isTopOrTrailing) {
+            c.active = NO;
+        }
+    }
+
+    // Pin helpButton to safe area top-trailing
+    [NSLayoutConstraint activateConstraints:@[
+        [_helpButton.topAnchor constraintEqualToAnchor:safe.topAnchor],
+        [_helpButton.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor]
+    ]];
+
+    // Pin settingsButton to safe area top-trailing with 10pt inset
+    [NSLayoutConstraint activateConstraints:@[
+        [_settingsButton.topAnchor constraintEqualToAnchor:safe.topAnchor constant:10],
+        [_settingsButton.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor constant:-10]
+    ]];
 }
 
 - (void)didReceiveMemoryWarning {

@@ -33,7 +33,8 @@
     float pHeight = CGRectGetHeight(self.layer.bounds);
     float labelHeight = fontSize;
     CGSize margins = [CountdownViewController getCornerLabelMargins];
-    CGRect bottomRightLabelFrame = CGRectMake(margins.width, pHeight - labelHeight - margins.height, pWidth - (margins.width*2), labelHeight);
+    UIEdgeInsets safeInsets = self.safeAreaInsets;
+    CGRect bottomRightLabelFrame = CGRectMake(margins.width, pHeight - labelHeight - margins.height - safeInsets.bottom, pWidth - margins.width - (margins.width + safeInsets.right), labelHeight);
     
     _bpmLabel.font = labelFont;
     _bpmLabel.frame = bottomRightLabelFrame;

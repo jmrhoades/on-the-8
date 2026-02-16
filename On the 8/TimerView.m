@@ -60,7 +60,8 @@
     float pHeight = CGRectGetHeight(self.layer.bounds);
     float timerLabelHeight = _labelFont.pointSize;
     CGSize margins = [CountdownViewController getCornerLabelMargins];
-    CGRect bottomLeftLabelFrame = CGRectMake(margins.width, pHeight - timerLabelHeight - margins.height, pWidth, timerLabelHeight);
+    UIEdgeInsets safeInsets = self.safeAreaInsets;
+    CGRect bottomLeftLabelFrame = CGRectMake(margins.width + safeInsets.left, pHeight - timerLabelHeight - margins.height - safeInsets.bottom, pWidth, timerLabelHeight);
     
     if (_trackTime == nil) {
         _trackTime = [UILabel new];

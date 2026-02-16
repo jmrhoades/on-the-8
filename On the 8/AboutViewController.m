@@ -124,8 +124,15 @@
 }
 
 - (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)navigationAction decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
+    NSURL *url = navigationAction.request.URL;
     if (navigationAction.navigationType == WKNavigationTypeLinkActivated) {
-        [[UIApplication sharedApplication] openURL:navigationAction.request.URL options:@{} completionHandler:nil];
+        // Allow local file URLs and fragment-only anchors to navigate within the web view
+        if (url.isFileURL || (url.fragment && [url.path isEqualToString:webView.URL.path])) {
+            decisionHandler(WKNavigationActionPolicyAllow);
+            return;
+        }
+        // Open external links in Safari
+        [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
         decisionHandler(WKNavigationActionPolicyCancel);
         return;
     }
