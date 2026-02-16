@@ -8,6 +8,7 @@
 
 #import <CoreAudioKit/CoreAudioKit.h>
 #import "MIDIConnectionsViewController.h"
+#import "SongsViewController.h"
 #import "On_the_8-Swift.h"
 
 @interface MIDIConnectionsViewController ()

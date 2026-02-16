@@ -22,6 +22,7 @@
 		B1C2D3E4F5060001A0000002 /* SongsHostingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000002 /* SongsHostingView.swift */; };
 		B1C2D3E4F5060001A0000003 /* SongsViewControllerRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000003 /* SongsViewControllerRepresentable.swift */; };
 		B1C2D3E4F5060001A0000004 /* AppRootFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000004 /* AppRootFactory.swift */; };
+		B1C2D3E4F5060001A0000005 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000005 /* AboutView.swift */; };
 		9E134F7D65B948A4A0033DCC /* On_the_8Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = D0385A9719CCC18000E33B6C /* On_the_8Tests.m */; };
 		D001AD031A6573FB005686D9 /* NumbersLabelView.m in Sources */ = {isa = PBXBuildFile; fileRef = D001AD021A6573FB005686D9 /* NumbersLabelView.m */; };
 		D00C3ABA1B7BD2CD001DF657 /* MIDIConnectionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D00C3AB91B7BD2CD001DF657 /* MIDIConnectionsViewController.m */; };
@@ -58,7 +59,7 @@
 		D05ACB941A9F9BF000480201 /* SongCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D05ACB931A9F9BF000480201 /* SongCell.m */; };
 		D05BB0721A68D7D9006C4434 /* TypeOnView.m in Sources */ = {isa = PBXBuildFile; fileRef = D05BB0711A68D7D9006C4434 /* TypeOnView.m */; };
 		D05D4DE519EE2C2100E2AB4A /* CircleProgressView.m in Sources */ = {isa = PBXBuildFile; fileRef = D05D4DE419EE2C2100E2AB4A /* CircleProgressView.m */; };
-		D0613AD61A645285006DB64D /* ContactTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D0613AD51A645285006DB64D /* ContactTableViewCell.m */; };
+
 		D0613AD91A6471C9006DB64D /* OptionSectionFooterCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D0613AD81A6471C9006DB64D /* OptionSectionFooterCell.m */; };
 		D071C0291B82613F0098F198 /* info_view.html in Resources */ = {isa = PBXBuildFile; fileRef = D071C0271B82613F0098F198 /* info_view.html */; };
 		D09231671A81F54800BCF6C8 /* BarCountPickerView.m in Sources */ = {isa = PBXBuildFile; fileRef = D09231661A81F54800BCF6C8 /* BarCountPickerView.m */; };
@@ -68,7 +69,7 @@
 		D0AA84B719FE1D190093612D /* Bryant-RegularCondensed.otf in Resources */ = {isa = PBXBuildFile; fileRef = D0AA84B619FE1D190093612D /* Bryant-RegularCondensed.otf */; };
 		D0AA84BB19FE1EB10093612D /* BryantPro-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = D0AA84BA19FE1EB10093612D /* BryantPro-Medium.otf */; };
 		D0AA84BF19FE1F150093612D /* TrackLabels.m in Sources */ = {isa = PBXBuildFile; fileRef = D0AA84BE19FE1F150093612D /* TrackLabels.m */; };
-		D0D0BFC11AEAA3810098999E /* AboutViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D0D0BFC01AEAA3810098999E /* AboutViewController.m */; };
+
 		D0E1BAF61A773E8D00D5C4B4 /* SongsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D0E1BAF51A773E8D00D5C4B4 /* SongsTableViewController.m */; };
 		D0E1BAFA1A77586A00D5C4B4 /* ShowSongsSegue.m in Sources */ = {isa = PBXBuildFile; fileRef = D0E1BAF91A77586A00D5C4B4 /* ShowSongsSegue.m */; };
 		D0E1BAFD1A775D7300D5C4B4 /* AddSongTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D0E1BAFC1A775D7300D5C4B4 /* AddSongTableViewCell.m */; };
@@ -78,7 +79,7 @@
 		D0E1D8BC1A639C190013E535 /* OptionsSectionHeaderCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D0E1D8BB1A639C190013E535 /* OptionsSectionHeaderCell.m */; };
 		D0E1D8BF1A63AECB0013E535 /* BarCountTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D0E1D8BE1A63AECB0013E535 /* BarCountTableViewCell.m */; };
 		D0E1D8C21A63B2920013E535 /* OptionsSingleTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D0E1D8C11A63B2920013E535 /* OptionsSingleTableViewCell.m */; };
-		D0E1D8C61A6425C70013E535 /* AboutTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D0E1D8C51A6425C70013E535 /* AboutTableViewController.m */; };
+
 		D0E363F41A3FF17E001C5F1F /* searching03.caf in Resources */ = {isa = PBXBuildFile; fileRef = D0E363F31A3FF17E001C5F1F /* searching03.caf */; };
 		D0E363F61A3FF18A001C5F1F /* connected02.caf in Resources */ = {isa = PBXBuildFile; fileRef = D0E363F51A3FF18A001C5F1F /* connected02.caf */; };
 		D0E363F91A4012FE001C5F1F /* TimerView.m in Sources */ = {isa = PBXBuildFile; fileRef = D0E363F81A4012FE001C5F1F /* TimerView.m */; };
@@ -119,6 +120,7 @@
 		B1C2D3E4F5060002A0000002 /* SongsHostingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsHostingView.swift; sourceTree = "<group>"; };
 		B1C2D3E4F5060002A0000003 /* SongsViewControllerRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsViewControllerRepresentable.swift; sourceTree = "<group>"; };
 		B1C2D3E4F5060002A0000004 /* AppRootFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRootFactory.swift; sourceTree = "<group>"; };
+		B1C2D3E4F5060002A0000005 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		80513164351C4EBAA3B7DF43 /* SongRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRecord.swift; sourceTree = "<group>"; };
 		8DC0A0002D580001AABBCCDD /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		8DDFFB912F38EDBC00AB2633 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -194,8 +196,7 @@
 		D05BB0711A68D7D9006C4434 /* TypeOnView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TypeOnView.m; sourceTree = "<group>"; };
 		D05D4DE319EE2C2100E2AB4A /* CircleProgressView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CircleProgressView.h; sourceTree = "<group>"; };
 		D05D4DE419EE2C2100E2AB4A /* CircleProgressView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CircleProgressView.m; sourceTree = "<group>"; };
-		D0613AD41A645285006DB64D /* ContactTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ContactTableViewCell.h; sourceTree = "<group>"; };
-		D0613AD51A645285006DB64D /* ContactTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ContactTableViewCell.m; sourceTree = "<group>"; };
+
 		D0613AD71A6471C9006DB64D /* OptionSectionFooterCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OptionSectionFooterCell.h; sourceTree = "<group>"; };
 		D0613AD81A6471C9006DB64D /* OptionSectionFooterCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OptionSectionFooterCell.m; sourceTree = "<group>"; };
 		D071C0271B82613F0098F198 /* info_view.html */ = {isa = PBXFileReference; explicitFileType = text.html; fileEncoding = 4; name = info_view.html; path = assets/info_view.html; sourceTree = SOURCE_ROOT; };
@@ -210,8 +211,7 @@
 		D0AA84BA19FE1EB10093612D /* BryantPro-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "BryantPro-Medium.otf"; sourceTree = "<group>"; };
 		D0AA84BD19FE1F150093612D /* TrackLabels.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TrackLabels.h; sourceTree = "<group>"; };
 		D0AA84BE19FE1F150093612D /* TrackLabels.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TrackLabels.m; sourceTree = "<group>"; };
-		D0D0BFBF1AEAA3810098999E /* AboutViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AboutViewController.h; path = "on the 8/AboutViewController.h"; sourceTree = SOURCE_ROOT; };
-		D0D0BFC01AEAA3810098999E /* AboutViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AboutViewController.m; path = "on the 8/AboutViewController.m"; sourceTree = SOURCE_ROOT; };
+
 		D0E1BAF41A773E8D00D5C4B4 /* SongsTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SongsTableViewController.h; sourceTree = "<group>"; };
 		D0E1BAF51A773E8D00D5C4B4 /* SongsTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SongsTableViewController.m; sourceTree = "<group>"; };
 		D0E1BAF81A77586A00D5C4B4 /* ShowSongsSegue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ShowSongsSegue.h; sourceTree = "<group>"; };
@@ -230,8 +230,7 @@
 		D0E1D8BE1A63AECB0013E535 /* BarCountTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BarCountTableViewCell.m; sourceTree = "<group>"; };
 		D0E1D8C01A63B2920013E535 /* OptionsSingleTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OptionsSingleTableViewCell.h; sourceTree = "<group>"; };
 		D0E1D8C11A63B2920013E535 /* OptionsSingleTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OptionsSingleTableViewCell.m; sourceTree = "<group>"; };
-		D0E1D8C41A6425C70013E535 /* AboutTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutTableViewController.h; sourceTree = "<group>"; };
-		D0E1D8C51A6425C70013E535 /* AboutTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AboutTableViewController.m; sourceTree = "<group>"; };
+
 		D0E363F31A3FF17E001C5F1F /* searching03.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = searching03.caf; sourceTree = "<group>"; };
 		D0E363F51A3FF18A001C5F1F /* connected02.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = connected02.caf; sourceTree = "<group>"; };
 		D0E363F71A4012FE001C5F1F /* TimerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TimerView.h; sourceTree = "<group>"; };
@@ -300,6 +299,7 @@
 				B1C2D3E4F5060002A0000002 /* SongsHostingView.swift */,
 				B1C2D3E4F5060002A0000003 /* SongsViewControllerRepresentable.swift */,
 				B1C2D3E4F5060002A0000004 /* AppRootFactory.swift */,
+				B1C2D3E4F5060002A0000005 /* AboutView.swift */,
 			);
 			path = Modern;
 			sourceTree = "<group>";
@@ -526,8 +526,6 @@
 				D0514A5C1B82A1FB006935F7 /* info_view_scripts.js */,
 				D0514A5D1B82A1FB006935F7 /* info_view_styles.css */,
 				D071C0271B82613F0098F198 /* info_view.html */,
-				D0D0BFBF1AEAA3810098999E /* AboutViewController.h */,
-				D0D0BFC01AEAA3810098999E /* AboutViewController.m */,
 			);
 			name = "About View Controller";
 			sourceTree = "<group>";
@@ -556,10 +554,6 @@
 		D0E1D8C31A6425950013E535 /* About Table View */ = {
 			isa = PBXGroup;
 			children = (
-				D0E1D8C41A6425C70013E535 /* AboutTableViewController.h */,
-				D0E1D8C51A6425C70013E535 /* AboutTableViewController.m */,
-				D0613AD41A645285006DB64D /* ContactTableViewCell.h */,
-				D0613AD51A645285006DB64D /* ContactTableViewCell.m */,
 			);
 			name = "About Table View";
 			sourceTree = "<group>";
@@ -730,7 +724,6 @@
 				D0E363F91A4012FE001C5F1F /* TimerView.m in Sources */,
 				D0E1BAFD1A775D7300D5C4B4 /* AddSongTableViewCell.m in Sources */,
 				D01008211AA25540002F3F7C /* SongsViewController.m in Sources */,
-				D0613AD61A645285006DB64D /* ContactTableViewCell.m in Sources */,
 				D0F151CB1A92A6E700D69D82 /* SongsListView.m in Sources */,
 				D0E1BB001A775D9900D5C4B4 /* CloseSongTableViewCell.m in Sources */,
 				D05ACB911A9F9A6700480201 /* PanelFlowLayout.m in Sources */,
@@ -740,13 +733,11 @@
 				D0613AD91A6471C9006DB64D /* OptionSectionFooterCell.m in Sources */,
 				D092316A1A82166600BCF6C8 /* CenterRing.m in Sources */,
 				D0E1BB031A775DB500D5C4B4 /* SongTableViewCell.m in Sources */,
-				D0D0BFC11AEAA3810098999E /* AboutViewController.m in Sources */,
 				D0E1D8C21A63B2920013E535 /* OptionsSingleTableViewCell.m in Sources */,
 				D03ED1461A7A009100EE207A /* SongDetailTableViewController.m in Sources */,
 				D015EB791A3CEAE70093EC01 /* BaseRing.m in Sources */,
 				D00C3ABA1B7BD2CD001DF657 /* MIDIConnectionsViewController.m in Sources */,
 				D03573B81A00A0F000B8B0CF /* MIDIStatusView.m in Sources */,
-				D0E1D8C61A6425C70013E535 /* AboutTableViewController.m in Sources */,
 				D0AA84BF19FE1F150093612D /* TrackLabels.m in Sources */,
 				D0367D1D1A7F146000B8B63C /* ActionTableViewCell.m in Sources */,
 				D0E1BAF61A773E8D00D5C4B4 /* SongsTableViewController.m in Sources */,
@@ -782,6 +773,7 @@
 				B1C2D3E4F5060001A0000002 /* SongsHostingView.swift in Sources */,
 				B1C2D3E4F5060001A0000003 /* SongsViewControllerRepresentable.swift in Sources */,
 				B1C2D3E4F5060001A0000004 /* AppRootFactory.swift in Sources */,
+				B1C2D3E4F5060001A0000005 /* AboutView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

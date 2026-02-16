@@ -7,10 +7,11 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "AboutViewController.h"
+
+@protocol PresentedViewControllerDelegate;
 
 @interface MIDIConnectionsViewController : UIViewController
 
-@property (nonatomic, weak) id delegate;
+@property (nonatomic, weak) id<PresentedViewControllerDelegate> delegate;
 
 @end

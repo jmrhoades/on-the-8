@@ -35,7 +35,6 @@ public final class ToolbarState: NSObject, ObservableObject {
 
     // MARK: - Action callbacks (set by ObjC VC, called from SwiftUI)
 
-    public var onInfoTap: (() -> Void)?
     public var onDeleteTap: (() -> Void)?
     public var onMIDITap: (() -> Void)?
     public var onAddTap: (() -> Void)?

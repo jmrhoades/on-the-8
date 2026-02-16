@@ -11,8 +11,11 @@
 #import "PGMidiMessage.h"
 #import "PGMidiSession.h"
 #import "PGMidi.h"
-#import "AboutViewController.h"
 #import "MIDIConnectionsViewController.h"
+
+@protocol PresentedViewControllerDelegate
+- (void) didClose;
+@end
 
 @class ToolbarState;
 

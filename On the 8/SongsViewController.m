@@ -76,9 +76,6 @@ static NSString * const SongCellIdentifier = @"SongCell";
 
     // Wire SwiftUI toolbar action callbacks
     __weak typeof(self) weakSelf = self;
-    _toolbarState.onInfoTap = ^{
-        [weakSelf onInfoTap:nil];
-    };
     _toolbarState.onDeleteTap = ^{
         [weakSelf onDeleteSongTap:nil];
     };
@@ -241,15 +238,6 @@ static NSString * const SongCellIdentifier = @"SongCell";
     [self dismissViewControllerAnimated:YES completion:NULL];
 }
 
-- (void)onInfoTap:(id)sender {
-    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    AboutViewController *aboutVC = [storyboard instantiateViewControllerWithIdentifier:@"AboutViewController"];
-    aboutVC.delegate = self;
-    aboutVC.modalPresentationStyle = UIModalPresentationFullScreen;
-    [self presentViewController:aboutVC animated:YES completion:nil];
-}
-
-// Segues removed — About is now presented modally from onInfoTap.
 
 - (IBAction)onBluetoothStatusBtn:(id)sender {
     // Present Bluetooth MIDI in a navigation controller for its nav bar

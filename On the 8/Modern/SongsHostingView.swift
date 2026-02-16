@@ -9,6 +9,7 @@ import SwiftUI
 /// only used in list mode where buttons benefit from glass pills.
 struct SongsHostingView: View {
     @StateObject private var toolbarState = ToolbarState()
+    @State private var showAbout = false
 
     private var showToolbar: Bool {
         toolbarState.isToolbarVisible && toolbarState.mode == .list
@@ -41,6 +42,9 @@ struct SongsHostingView: View {
                     for: .bottomBar
                 )
                 .navigationBarHidden(true)
+                .sheet(isPresented: $showAbout) {
+                    AboutView()
+                }
         }
         .preferredColorScheme(.dark)
     }
@@ -86,7 +90,7 @@ struct SongsHostingView: View {
 
     private var listToolbar: some View {
         Group {
-            Button { toolbarState.onInfoTap?() } label: {
+            Button { showAbout = true } label: {
                 Image(systemName: "questionmark.circle")
             }
             Spacer()
