@@ -7,7 +7,7 @@
 //
 
 #import "BPMView.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 #import "CountdownViewController.h"
 
 
@@ -22,7 +22,7 @@
         _bpmLabel = [UILabel new];
         [self addSubview:_bpmLabel];
         _bpmLabel.textAlignment = NSTextAlignmentRight;
-        _bpmLabel.textColor = StyleKit.gray1;
+        _bpmLabel.textColor = DesignTokens.gray1;
         _bpmLabel.text = @"";
         _bpmLabel.userInteractionEnabled = NO;
     }

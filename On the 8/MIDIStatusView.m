@@ -6,7 +6,7 @@
 //  Copyright (c) 2014 Justin Rhoades. All rights reserved.
 //
 
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 #import "RingView.h"
 #import "MIDIStatusView.h"
 
@@ -224,7 +224,8 @@
     if (_midiConnectorBg == nil) {
         _midiConnectorBg = [UIImageView new];
         [self addSubview:_midiConnectorBg];
-        _midiConnectorBg.image = [StyleKit imageOfMConnectorWithFrame:_connectorFrame color:StyleKit.gray1];
+        _midiConnectorBg.image = [[UIImage imageNamed:@"midi-connector"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        _midiConnectorBg.tintColor = DesignTokens.gray1;
         [_midiConnectorBg sizeToFit];
         _midiConnectorBg.layer.opacity = 0;
         
@@ -253,7 +254,8 @@
     if (_midiConnector == nil) {
         _midiConnector = [UIImageView new];
         [self addSubview:_midiConnector];
-        _midiConnector.image = [StyleKit imageOfMIDIConnectorWithFrame:_connectorFrame];
+        _midiConnector.image = [[UIImage imageNamed:@"midi-connector"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        _midiConnector.tintColor = DesignTokens.red;
         [_midiConnector sizeToFit];
         _midiConnector.layer.opacity = 0;
         

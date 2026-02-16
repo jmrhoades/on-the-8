@@ -9,7 +9,6 @@
 #import "CountdownViewController.h"
 #import "BarCountPickerView.h"
 #import "AKPickerView.h"
-#import "StyleKit.h"
 #import "On_the_8-Swift.h"
 
 
@@ -60,7 +59,7 @@
     _typeOnView.frame = topLeftLabelFrame;
     _typeOnView.label.font = labelFont;
     _typeOnView.label.text = @"Bar Count";
-    _typeOnView.label.textColor = StyleKit.yellow1;
+    _typeOnView.label.textColor = DesignTokens.yellow1;
 
 }
 
@@ -97,8 +96,8 @@
 }
 
 - (void)pickerView:(AKPickerView *)pickerView configureLabel:(UILabel *const)label forItem:(NSInteger)item {
-    label.textColor = StyleKit.gray1;
-    label.highlightedTextColor = StyleKit.yellow1;
+    label.textColor = DesignTokens.gray1;
+    label.highlightedTextColor = DesignTokens.yellow1;
 }
 
 /*

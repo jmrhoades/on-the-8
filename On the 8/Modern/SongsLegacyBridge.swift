@@ -8,6 +8,7 @@ public final class SongRecordBridge: NSObject {
     public var controlChange: Int
     public var bpm: String
     public var barCount: String
+    public var accentColorName: String
     public let createdAt: Date
     public var updatedAt: Date
 
@@ -18,18 +19,21 @@ public final class SongRecordBridge: NSObject {
         controlChange = record.controlChange
         bpm = record.bpm
         barCount = record.barCount
+        accentColorName = record.accentColor.rawValue
         createdAt = record.createdAt
         updatedAt = record.updatedAt
     }
 
     public func toSongRecord() -> SongRecord {
         let uuid = UUID(uuidString: identifier) ?? UUID()
+        let accent = AccentColor(rawValue: accentColorName) ?? .defaultAccent
         return SongRecord(id: uuid,
                           title: title,
                           key: key,
                           controlChange: controlChange,
                           bpm: bpm,
                           barCount: barCount,
+                          accentColor: accent,
                           createdAt: createdAt,
                           updatedAt: updatedAt)
     }

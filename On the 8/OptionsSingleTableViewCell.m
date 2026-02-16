@@ -7,23 +7,25 @@
 //
 
 #import "OptionsSingleTableViewCell.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @implementation OptionsSingleTableViewCell
 
 - (void)awakeFromNib {
     [super awakeFromNib];
-    self.backgroundColor = StyleKit.cellBgColor;
+    self.backgroundColor = DesignTokens.cellBgColor;
 
     self.selectedBackgroundView = [UIView new];
-    self.selectedBackgroundView.backgroundColor = StyleKit.yellow1;
+    self.selectedBackgroundView.backgroundColor = DesignTokens.yellow1;
     
-    _topSeparator.backgroundColor = StyleKit.cellSeparatorColor;
-    _bottomSeparator.backgroundColor = StyleKit.cellSeparatorColor;
+    _topSeparator.backgroundColor = DesignTokens.cellSeparatorColor;
+    _bottomSeparator.backgroundColor = DesignTokens.cellSeparatorColor;
     UIFont *font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:19.f];
     _label.font = font;
-    _label.textColor = StyleKit.cellTextFieldColor;
-    _chevron.image = [StyleKit imageOfChevronWithColor:StyleKit.cellTextColor];
+    _label.textColor = DesignTokens.cellTextFieldColor;
+    UIImageSymbolConfiguration *config = [UIImageSymbolConfiguration configurationWithPointSize:12 weight:UIImageSymbolWeightMedium];
+    _chevron.image = [UIImage systemImageNamed:@"chevron.right" withConfiguration:config];
+    _chevron.tintColor = DesignTokens.cellTextColor;
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

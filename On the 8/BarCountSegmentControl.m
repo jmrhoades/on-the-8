@@ -7,7 +7,7 @@
 //
 
 #import "BarCountSegmentControl.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 
 
@@ -31,18 +31,18 @@
     
     _divider = [UIView new];
     [self addSubview:_divider];
-    _divider.backgroundColor = StyleKit.cellSegmentColor;
+    _divider.backgroundColor = DesignTokens.cellSegmentColor;
     
     _selectedMarker = [UIView new];
     [self addSubview:_selectedMarker];
-    _selectedMarker.backgroundColor = StyleKit.yellow1;
+    _selectedMarker.backgroundColor = DesignTokens.yellow1;
     _selectedMarker.alpha = 0;
    
     _countLabel = [UILabel new];
     _countLabel.userInteractionEnabled = NO;
     _countLabel.font = font;
     _countLabel.textAlignment = NSTextAlignmentCenter;
-    _countLabel.textColor = StyleKit.cellTextFieldColor;
+    _countLabel.textColor = DesignTokens.cellTextFieldColor;
     [self addSubview:_countLabel];
     _countLabel.text = [NSString stringWithFormat:@"%ld", (long)self.tag];
     
@@ -65,14 +65,14 @@
 - (void) setSegmentSelected:(BOOL)selected {
     if (selected) {
         [UIView transitionWithView:_countLabel duration:.5f options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
-            self->_countLabel.textColor = StyleKit.yellow1;
+            self->_countLabel.textColor = DesignTokens.yellow1;
         } completion:^(BOOL finished) { }];
         [UIView transitionWithView:_countLabel duration:.5f options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
             self->_selectedMarker.alpha = 1;
         } completion:^(BOOL finished) { }];
     } else {
         [UIView transitionWithView:_countLabel duration:.5f options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
-            self->_countLabel.textColor = StyleKit.cellTextFieldColor;
+            self->_countLabel.textColor = DesignTokens.cellTextFieldColor;
         } completion:^(BOOL finished) { }];
         [UIView transitionWithView:_countLabel duration:.5f options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
             self->_selectedMarker.alpha = 0;
@@ -128,7 +128,7 @@
         _bgFrame = [CAShapeLayer new];
         [self.layer addSublayer:_bgFrame];
         _bgFrame.borderWidth = 1.0;
-        _bgFrame.borderColor = StyleKit.cellSegmentColor.CGColor;
+        _bgFrame.borderColor = DesignTokens.cellSegmentColor.CGColor;
         _bgFrame.cornerRadius = 4.0;
     }
     _bgFrame.frame = self.bounds;

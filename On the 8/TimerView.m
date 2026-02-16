@@ -5,7 +5,7 @@
 //  Created by Justin Rhoades on 12/15/14.
 //  Copyright (c) 2014 Justin Rhoades. All rights reserved.
 //
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 #import "CountdownViewController.h"
 #import "TimerView.h"
 
@@ -67,7 +67,7 @@
         _trackTime = [UILabel new];
         [self addSubview:_trackTime];
         _trackTime.textAlignment = NSTextAlignmentLeft;
-        _trackTime.textColor = StyleKit.gray1;
+        _trackTime.textColor = DesignTokens.gray1;
         _trackTime.text = @"00:00";
         _trackTime.userInteractionEnabled = YES;
         UITapGestureRecognizer *resetTimerTap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(resetTimerTapped:)];
@@ -86,7 +86,7 @@
 
 - (void) stopTimer {
     [_updateElapsedTimeTimer invalidate];
-    _trackTime.textColor = StyleKit.gray1;
+    _trackTime.textColor = DesignTokens.gray1;
 }
 
 - (void) resetTimer {
@@ -102,16 +102,16 @@
     //[formatter setDateFormat:@"HH:mm:ss"];
     [formatter setDateFormat:@"mm:ss"];
     NSString * strdate = [formatter stringFromDate:date];
-    _trackTime.textColor = StyleKit.yellow1;
+    _trackTime.textColor = DesignTokens.yellow1;
     //_trackTime.text = strdate;
     
     NSMutableAttributedString *string = [[NSMutableAttributedString alloc] initWithString:strdate];
     NSRange selectedRange = NSMakeRange(2, 1);
  
-    UIColor *color = StyleKit.gray1;
+    UIColor *color = DesignTokens.gray1;
     int oddOrEven = _counter%2;
     if (oddOrEven == 1) {
-        color = StyleKit.yellow1;
+        color = DesignTokens.yellow1;
     }
     
     [string beginEditing];

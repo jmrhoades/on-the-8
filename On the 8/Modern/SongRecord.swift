@@ -7,6 +7,7 @@ public struct SongRecord: Codable, Equatable, Identifiable {
     public var controlChange: Int
     public var bpm: String
     public var barCount: String
+    public var accentColor: AccentColor
     public var createdAt: Date
     public var updatedAt: Date
 
@@ -16,6 +17,7 @@ public struct SongRecord: Codable, Equatable, Identifiable {
                 controlChange: Int,
                 bpm: String,
                 barCount: String,
+                accentColor: AccentColor = .defaultAccent,
                 createdAt: Date = Date(),
                 updatedAt: Date = Date()) {
         self.id = id
@@ -24,6 +26,7 @@ public struct SongRecord: Codable, Equatable, Identifiable {
         self.controlChange = controlChange
         self.bpm = bpm
         self.barCount = barCount
+        self.accentColor = accentColor
         self.createdAt = createdAt
         self.updatedAt = updatedAt
     }
@@ -63,6 +66,12 @@ extension SongRecord {
         } else {
             barCount = "1"
         }
+        if let colorString = legacyDictionary["accentColor"] as? String,
+           let color = AccentColor(rawValue: colorString) {
+            accentColor = color
+        } else {
+            accentColor = .defaultAccent
+        }
         if let createdTimestamp = legacyDictionary["createdAt"] as? TimeInterval {
             createdAt = Date(timeIntervalSince1970: createdTimestamp)
         } else {
@@ -82,7 +91,8 @@ extension SongRecord {
             "cc": NSNumber(value: controlChange),
             "bpm": bpm,
             "barCount": barCount,
-            "bar": barCount
+            "bar": barCount,
+            "accentColor": accentColor.rawValue
         ]
         dictionary["id"] = id.uuidString
         dictionary["createdAt"] = createdAt.timeIntervalSince1970

@@ -7,7 +7,7 @@
 //
 
 #import "OptionsSectionHeaderCell.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @interface OptionsSectionHeaderCell ()
 
@@ -17,10 +17,10 @@
 
 - (void)awakeFromNib {
     [super awakeFromNib];
-    self.backgroundColor = StyleKit.tableBgColor;
+    self.backgroundColor = DesignTokens.tableBgColor;
     _sectionHeaderLabel.font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:15.f];
-    _sectionHeaderLabel.textColor = StyleKit.cellTextColor;
-    _separator.backgroundColor = StyleKit.cellSeparatorColor;
+    _sectionHeaderLabel.textColor = DesignTokens.cellTextColor;
+    _separator.backgroundColor = DesignTokens.cellSeparatorColor;
     _separator.backgroundColor = [UIColor clearColor];
 }
 

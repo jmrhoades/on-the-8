@@ -7,10 +7,8 @@
 //
 
 #import "SongDetailTableViewController.h"
-#import "StyleKit.h"
 #import "SongDetailTextFieldTableViewCell.h"
 #import "AddSongTableViewCell.h"
-#import "StyleKit.h"
 #import "CountdownViewController.h"
 #import "SongDetailPickerTableViewCell.h"
 #import "ActionTableViewCell.h"
@@ -84,7 +82,9 @@
     }
     if (indexPath.row == 4) {
         ActionTableViewCell *saveButton = (ActionTableViewCell *)cell;
-        saveButton.icon.image = [StyleKit imageOfSaveCircleIconWithFrame:saveButton.icon.bounds color:StyleKit.green];
+        UIImageSymbolConfiguration *config = [UIImageSymbolConfiguration configurationWithPointSize:16 weight:UIImageSymbolWeightMedium];
+        saveButton.icon.image = [UIImage systemImageNamed:@"checkmark.circle.fill" withConfiguration:config];
+        saveButton.icon.tintColor = DesignTokens.green;
     }
     
     if (![self.shownIndexes containsObject:indexPath]) {
@@ -257,8 +257,8 @@
 }
 
 - (void)pickerView:(AKPickerView *)pickerView configureLabel:(UILabel *const)label forItem:(NSInteger)item {
-	label.textColor = StyleKit.gray1;
-	label.highlightedTextColor = StyleKit.yellow1;
+	label.textColor = DesignTokens.gray1;
+	label.highlightedTextColor = DesignTokens.yellow1;
 }
 
 /*

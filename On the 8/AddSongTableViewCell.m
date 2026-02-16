@@ -7,7 +7,7 @@
 //
 
 #import "AddSongTableViewCell.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @implementation AddSongTableViewCell
 
@@ -16,12 +16,14 @@
     self.selectionStyle = UITableViewCellSelectionStyleNone;
     self.backgroundColor = [UIColor clearColor];
 
-    _addImageView.image = [StyleKit imageOfPlusCircleIconWithFrame:_addImageView.bounds color:StyleKit.green];
+    UIImageSymbolConfiguration *config = [UIImageSymbolConfiguration configurationWithPointSize:16 weight:UIImageSymbolWeightMedium];
+    _addImageView.image = [UIImage systemImageNamed:@"plus.circle" withConfiguration:config];
+    _addImageView.tintColor = DesignTokens.green;
 
     _label.font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:24.f];
-    _label.textColor = StyleKit.green;
+    _label.textColor = DesignTokens.green;
     
-    _separator.backgroundColor = StyleKit.cellSeparatorColor;
+    _separator.backgroundColor = DesignTokens.cellSeparatorColor;
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

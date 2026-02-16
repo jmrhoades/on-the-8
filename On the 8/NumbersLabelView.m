@@ -7,7 +7,7 @@
 //
 
 #import "NumbersLabelView.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 #import "CountdownViewController.h"
 
 @interface NumbersLabelView ()
@@ -119,7 +119,7 @@
     if (_numberA == nil) {
         _numberA = [UILabel new];
         _numberA.textAlignment = NSTextAlignmentCenter;
-        _numberA.textColor = StyleKit.gray1;
+        _numberA.textColor = DesignTokens.gray1;
         [self addSubview:_numberA];
     }
     _numberA.font = _labelFont;
@@ -128,7 +128,7 @@
     if (_numberB == nil) {
         _numberB = [UILabel new];
         _numberB.textAlignment = NSTextAlignmentCenter;
-        _numberB.textColor = StyleKit.gray1;
+        _numberB.textColor = DesignTokens.gray1;
         [self addSubview:_numberB];
     }
     _numberB.font = _labelFont;
@@ -143,12 +143,12 @@
     _fadeInAnimation.duration = duration;
     _fadeOutAnimation.duration = duration;
     
-    UIColor *fillColor = StyleKit.yellow1;
+    UIColor *fillColor = DesignTokens.yellow1;
     if (number == _barCountUnit) {
-        fillColor = StyleKit.yellow1;
+        fillColor = DesignTokens.yellow1;
     }
     if (number == 0) {
-        fillColor = StyleKit.gray1;
+        fillColor = DesignTokens.gray1;
     }
     
     int oddOrEven = number%2;

@@ -7,7 +7,7 @@
 //
 
 #import "SongViewCell.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 #import "CountdownViewController.h"
 
 @implementation SongViewCell
@@ -28,9 +28,9 @@
     UIFont *fieldFont = [UIFont fontWithName:labelFont.fontName size:labelFont.pointSize*1.0f];
     UIFont *ccFont = [UIFont fontWithName:labelFont.fontName size:labelFont.pointSize*0.75f];
 
-    UIColor *fieldColor = StyleKit.cellTextFieldColor;
-    fieldColor = StyleKit.yellow1;
-    UIColor *labelColor = StyleKit.gray1;
+    UIColor *fieldColor = DesignTokens.cellTextFieldColor;
+    fieldColor = DesignTokens.yellow1;
+    UIColor *labelColor = DesignTokens.gray1;
 
     CGFloat w = [UIScreen mainScreen].bounds.size.width;
     CGFloat h = [UIScreen mainScreen].bounds.size.height;
@@ -121,7 +121,7 @@
     
     _ccEditingLabel.alpha = 0;
     _ccEditingLabel.font = _ccLabel.font;
-    _ccEditingLabel.textColor = StyleKit.gray2;
+    _ccEditingLabel.textColor = DesignTokens.gray2;
     NSMutableAttributedString *attributedString = [[NSMutableAttributedString alloc] initWithString:@"CC1 VALUE"];
     [attributedString addAttribute:NSKernAttributeName value:@(1.2) range:NSMakeRange(0, attributedString.length)];
     _ccEditingLabel.attributedText = attributedString;
@@ -362,18 +362,18 @@
     }
     
     if (_isPlaying) {
-        _timerLabel.textColor = StyleKit.yellow1;
-        _keyLabel.textColor = StyleKit.yellow1;
-        _titleLabel.textColor = StyleKit.yellow1;
-        _bpmLabel.textColor = StyleKit.yellow1;
+        _timerLabel.textColor = DesignTokens.yellow1;
+        _keyLabel.textColor = DesignTokens.yellow1;
+        _titleLabel.textColor = DesignTokens.yellow1;
+        _bpmLabel.textColor = DesignTokens.yellow1;
         
         [self startTimer];
         [_numbersView showNumber:1 withDuration:0];
     } else {
-        _timerLabel.textColor = StyleKit.gray1;
-        _keyLabel.textColor = StyleKit.gray1;
-        _titleLabel.textColor = StyleKit.gray1;
-        _bpmLabel.textColor = StyleKit.gray1;
+        _timerLabel.textColor = DesignTokens.gray1;
+        _keyLabel.textColor = DesignTokens.gray1;
+        _titleLabel.textColor = DesignTokens.gray1;
+        _bpmLabel.textColor = DesignTokens.gray1;
         
         [self stopTimer];
         [_numbersView showNumber:0 withDuration:0];
@@ -385,7 +385,7 @@
     
     NSMutableAttributedString *string = [[NSMutableAttributedString alloc] initWithString:ccValue];
     NSRange selectedRange = NSMakeRange(0, 4);
-    UIColor *color = StyleKit.gray1;
+    UIColor *color = DesignTokens.gray1;
     [string beginEditing];
     [string addAttribute:NSForegroundColorAttributeName value:color range:selectedRange];
     [string endEditing];
@@ -481,10 +481,10 @@
     }
     _updateElapsedTimeTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(updateTimer) userInfo:nil repeats:YES];
     
-    _timerLabel.textColor = StyleKit.yellow1;
-    _keyLabel.textColor = StyleKit.yellow1;
-    _titleLabel.textColor = StyleKit.yellow1;
-    _bpmLabel.textColor = StyleKit.yellow1;
+    _timerLabel.textColor = DesignTokens.yellow1;
+    _keyLabel.textColor = DesignTokens.yellow1;
+    _titleLabel.textColor = DesignTokens.yellow1;
+    _bpmLabel.textColor = DesignTokens.yellow1;
     
 }
 
@@ -494,10 +494,10 @@
     [_updateElapsedTimeTimer invalidate];
     _updateElapsedTimeTimer = nil;
     
-    _timerLabel.textColor = StyleKit.gray1;
-    _keyLabel.textColor = StyleKit.gray1;
-    _titleLabel.textColor = StyleKit.gray1;
-    _bpmLabel.textColor = StyleKit.gray1;
+    _timerLabel.textColor = DesignTokens.gray1;
+    _keyLabel.textColor = DesignTokens.gray1;
+    _titleLabel.textColor = DesignTokens.gray1;
+    _bpmLabel.textColor = DesignTokens.gray1;
 }
 
 - (void) resetTimer {
@@ -513,17 +513,17 @@
     //[formatter setDateFormat:@"HH:mm:ss"];
     [formatter setDateFormat:@"mm:ss"];
     NSString * strdate = [formatter stringFromDate:date];
-    _timerLabel.textColor = StyleKit.yellow1;
+    _timerLabel.textColor = DesignTokens.yellow1;
     _timerLabel.text = strdate;
     
     /*
     NSMutableAttributedString *string = [[NSMutableAttributedString alloc] initWithString:strdate];
     NSRange selectedRange = NSMakeRange(2, 1);
     
-    UIColor *color = StyleKit.gray1;
+    UIColor *color = DesignTokens.gray1;
     int oddOrEven = _counter%2;
     if (oddOrEven == 1) {
-        color = StyleKit.yellow1;
+        color = DesignTokens.yellow1;
     }
     [string beginEditing];
     [string addAttribute:NSForegroundColorAttributeName value:color range:selectedRange];

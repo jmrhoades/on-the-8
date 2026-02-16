@@ -7,7 +7,7 @@
 //
 
 #import "SlantedGradientView.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 
 @implementation SlantedGradientView

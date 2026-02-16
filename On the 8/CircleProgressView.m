@@ -8,7 +8,7 @@
 
 #import "CircleProgressView.h"
 #import "RingView.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 
 @implementation CircleProgressView
@@ -30,7 +30,7 @@
         [self.layer addSublayer:_backgroundRing];
         _backgroundRing.fillColor = nil;
         _backgroundRing.lineWidth = self.lineWidth;
-        _backgroundRing.strokeColor = StyleKit.gray1.CGColor;
+        _backgroundRing.strokeColor = DesignTokens.gray1.CGColor;
         _backgroundRing.lineCap = kCALineCapRound;
     }
     self.ringBounds = self.bounds;
@@ -43,7 +43,7 @@
         [self.layer addSublayer:_backgroundPickerRing];
         _backgroundPickerRing.fillColor = nil;
         _backgroundPickerRing.lineWidth = self.lineWidth;
-        _backgroundPickerRing.strokeColor = StyleKit.yellow1.CGColor;
+        _backgroundPickerRing.strokeColor = DesignTokens.yellow1.CGColor;
     }
     _backgroundPickerRing.path = _backgroundRing.path;
     _backgroundPickerRing.frame = self.bounds;
@@ -62,7 +62,7 @@
         _ring.fillColor = nil;
         _ring.lineWidth = self.lineWidth+1;
         _ring.transform = CATransform3DRotate(_ring.transform, -M_PI/2, 0, 0, 1);
-        _ring.strokeColor = StyleKit.yellow1.CGColor;
+        _ring.strokeColor = DesignTokens.yellow1.CGColor;
         _ring.lineCap = kCALineCapRound;
     }
     UIBezierPath *path = [UIBezierPath bezierPathWithOvalInRect:CGRectInset(self.bounds, self.lineWidth/2, self.lineWidth/2)];

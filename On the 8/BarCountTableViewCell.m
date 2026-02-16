@@ -7,15 +7,15 @@
 //
 
 #import "BarCountTableViewCell.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @implementation BarCountTableViewCell
 
 - (void)awakeFromNib {
     [super awakeFromNib];
     self.selectionStyle = UITableViewCellSelectionStyleNone;
-    self.backgroundColor = StyleKit.cellBgColor;
-    _separator.backgroundColor = StyleKit.cellSeparatorColor;
+    self.backgroundColor = DesignTokens.cellBgColor;
+    _separator.backgroundColor = DesignTokens.cellSeparatorColor;
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

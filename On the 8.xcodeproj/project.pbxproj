@@ -16,8 +16,9 @@
 		8DDFFB922F38EDBC00AB2633 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8DDFFB912F38EDBC00AB2633 /* LaunchScreen.storyboard */; };
 		951E60193C5248DEA629F051 /* SongsDataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0CBF01D2ADA443AB1E6E678 /* SongsDataStore.swift */; };
 		9CA50DC9A5204162B4A20AB2 /* SongsLegacyBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7248048FB0294091B891EE14 /* SongsLegacyBridge.swift */; };
+		A1B2C3D4E5F60001A0000001 /* AccentColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002A0000001 /* AccentColor.swift */; };
+		A1B2C3D4E5F60001A0000002 /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002A0000002 /* DesignTokens.swift */; };
 		9E134F7D65B948A4A0033DCC /* On_the_8Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = D0385A9719CCC18000E33B6C /* On_the_8Tests.m */; };
-		D001AD001A64AF0E005686D9 /* Song.m in Sources */ = {isa = PBXBuildFile; fileRef = D001ACFF1A64AF0E005686D9 /* Song.m */; };
 		D001AD031A6573FB005686D9 /* NumbersLabelView.m in Sources */ = {isa = PBXBuildFile; fileRef = D001AD021A6573FB005686D9 /* NumbersLabelView.m */; };
 		D00C3ABA1B7BD2CD001DF657 /* MIDIConnectionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D00C3AB91B7BD2CD001DF657 /* MIDIConnectionsViewController.m */; };
 		D01008211AA25540002F3F7C /* SongsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D01008201AA25540002F3F7C /* SongsViewController.m */; };
@@ -56,7 +57,6 @@
 		D0613AD61A645285006DB64D /* ContactTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D0613AD51A645285006DB64D /* ContactTableViewCell.m */; };
 		D0613AD91A6471C9006DB64D /* OptionSectionFooterCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D0613AD81A6471C9006DB64D /* OptionSectionFooterCell.m */; };
 		D071C0291B82613F0098F198 /* info_view.html in Resources */ = {isa = PBXBuildFile; fileRef = D071C0271B82613F0098F198 /* info_view.html */; };
-		D081DEF11A1C1EC900497DCE /* StyleKit.m in Sources */ = {isa = PBXBuildFile; fileRef = D081DEF01A1C1EC900497DCE /* StyleKit.m */; };
 		D09231671A81F54800BCF6C8 /* BarCountPickerView.m in Sources */ = {isa = PBXBuildFile; fileRef = D09231661A81F54800BCF6C8 /* BarCountPickerView.m */; };
 		D092316A1A82166600BCF6C8 /* CenterRing.m in Sources */ = {isa = PBXBuildFile; fileRef = D09231691A82166600BCF6C8 /* CenterRing.m */; };
 		D0A5DA821A67700C007AA7C0 /* AccentView.m in Sources */ = {isa = PBXBuildFile; fileRef = D0A5DA811A67700C007AA7C0 /* AccentView.m */; };
@@ -109,6 +109,8 @@
 		658284F58F4C4A91A7923E37 /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
 		697BA98659E846E4B5CCF784 /* "On the 8Tests".xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "\"On the 8Tests\".xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7248048FB0294091B891EE14 /* SongsLegacyBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsLegacyBridge.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002A0000001 /* AccentColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccentColor.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002A0000002 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
 		80513164351C4EBAA3B7DF43 /* SongRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRecord.swift; sourceTree = "<group>"; };
 		8DC0A0002D580001AABBCCDD /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		8DDFFB912F38EDBC00AB2633 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -116,8 +118,6 @@
 		975FA95E4A244FC69411E2A4 /* SongRecordBridgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRecordBridgeTests.swift; sourceTree = "<group>"; };
 		C7606E76025E4C339BF40954 /* App-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "App-Debug.xcconfig"; sourceTree = "<group>"; };
 		CAE2F621EBC34DDF948A8562 /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
-		D001ACFE1A64AF0E005686D9 /* Song.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Song.h; sourceTree = "<group>"; };
-		D001ACFF1A64AF0E005686D9 /* Song.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Song.m; sourceTree = "<group>"; };
 		D001AD011A6573FB005686D9 /* NumbersLabelView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NumbersLabelView.h; sourceTree = "<group>"; };
 		D001AD021A6573FB005686D9 /* NumbersLabelView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NumbersLabelView.m; sourceTree = "<group>"; };
 		D00C3AB81B7BD2CD001DF657 /* MIDIConnectionsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MIDIConnectionsViewController.h; path = "on the 8/MIDIConnectionsViewController.h"; sourceTree = SOURCE_ROOT; };
@@ -154,7 +154,6 @@
 		D0385A8819CCC18000E33B6C /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		D0385A9619CCC18000E33B6C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		D0385A9719CCC18000E33B6C /* On_the_8Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = On_the_8Tests.m; sourceTree = "<group>"; };
-		D0385AA219CCC36900E33B6C /* iOSVersionDetection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iOSVersionDetection.h; sourceTree = "<group>"; };
 		D0385AA319CCC36900E33B6C /* PGArc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PGArc.h; sourceTree = "<group>"; };
 		D0385AA419CCC36900E33B6C /* PGMidi.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PGMidi.h; sourceTree = "<group>"; };
 		D0385AA519CCC36900E33B6C /* PGMidi.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = PGMidi.mm; sourceTree = "<group>"; };
@@ -192,8 +191,6 @@
 		D0613AD71A6471C9006DB64D /* OptionSectionFooterCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OptionSectionFooterCell.h; sourceTree = "<group>"; };
 		D0613AD81A6471C9006DB64D /* OptionSectionFooterCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OptionSectionFooterCell.m; sourceTree = "<group>"; };
 		D071C0271B82613F0098F198 /* info_view.html */ = {isa = PBXFileReference; explicitFileType = text.html; fileEncoding = 4; name = info_view.html; path = assets/info_view.html; sourceTree = SOURCE_ROOT; };
-		D081DEEF1A1C1EC900497DCE /* StyleKit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StyleKit.h; sourceTree = "<group>"; };
-		D081DEF01A1C1EC900497DCE /* StyleKit.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StyleKit.m; sourceTree = "<group>"; };
 		D09231651A81F54800BCF6C8 /* BarCountPickerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BarCountPickerView.h; path = "on the 8/BarCountPickerView.h"; sourceTree = SOURCE_ROOT; };
 		D09231661A81F54800BCF6C8 /* BarCountPickerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BarCountPickerView.m; path = "on the 8/BarCountPickerView.m"; sourceTree = SOURCE_ROOT; };
 		D09231681A82166600BCF6C8 /* CenterRing.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = CenterRing.h; path = "on the 8/CenterRing.h"; sourceTree = SOURCE_ROOT; };
@@ -285,6 +282,8 @@
 		95330042A51146169BA4F4EE /* Modern */ = {
 			isa = PBXGroup;
 			children = (
+				A1B2C3D4E5F60002A0000001 /* AccentColor.swift */,
+				A1B2C3D4E5F60002A0000002 /* DesignTokens.swift */,
 				80513164351C4EBAA3B7DF43 /* SongRecord.swift */,
 				E0CBF01D2ADA443AB1E6E678 /* SongsDataStore.swift */,
 				CAE2F621EBC34DDF948A8562 /* AppPreferences.swift */,
@@ -366,8 +365,6 @@
 				D0367D131A7EB44300B8B63C /* 3rd Party */,
 				D0E363E81A3FDF2C001C5F1F /* Sounds */,
 				D0AA84B919FE1D500093612D /* Fonts */,
-				D001ACFE1A64AF0E005686D9 /* Song.h */,
-				D001ACFF1A64AF0E005686D9 /* Song.m */,
 				D0385A7F19CCC18000E33B6C /* AppDelegate.h */,
 				D0385A8019CCC18000E33B6C /* AppDelegate.m */,
 				658284F58F4C4A91A7923E37 /* SceneDelegate.h */,
@@ -410,8 +407,6 @@
 				D0EFD7A41A75EC05004D8E1D /* BPMView.m */,
 				D02E31E61A4539DA00FD40B4 /* MIDIHelpViewController.h */,
 				D02E31E71A4539DA00FD40B4 /* MIDIHelpViewController.m */,
-				D081DEEF1A1C1EC900497DCE /* StyleKit.h */,
-				D081DEF01A1C1EC900497DCE /* StyleKit.m */,
 				D03ED1431A7A006200EE207A /* Song Detail Table View */,
 				D0E1BAF71A773E9700D5C4B4 /* Songs Table View */,
 				D0E1D8C31A6425950013E535 /* About Table View */,
@@ -450,7 +445,6 @@
 		D0385AA119CCC36900E33B6C /* PGMidi */ = {
 			isa = PBXGroup;
 			children = (
-				D0385AA219CCC36900E33B6C /* iOSVersionDetection.h */,
 				D0385AA319CCC36900E33B6C /* PGArc.h */,
 				D0385AA419CCC36900E33B6C /* PGMidi.h */,
 				D0385AA519CCC36900E33B6C /* PGMidi.mm */,
@@ -724,7 +718,6 @@
 				D0E363F91A4012FE001C5F1F /* TimerView.m in Sources */,
 				D0E1BAFD1A775D7300D5C4B4 /* AddSongTableViewCell.m in Sources */,
 				D01008211AA25540002F3F7C /* SongsViewController.m in Sources */,
-				D081DEF11A1C1EC900497DCE /* StyleKit.m in Sources */,
 				D0613AD61A645285006DB64D /* ContactTableViewCell.m in Sources */,
 				D0F151CB1A92A6E700D69D82 /* SongsListView.m in Sources */,
 				D0E1BB001A775D9900D5C4B4 /* CloseSongTableViewCell.m in Sources */,
@@ -742,7 +735,6 @@
 				D00C3ABA1B7BD2CD001DF657 /* MIDIConnectionsViewController.m in Sources */,
 				D03573B81A00A0F000B8B0CF /* MIDIStatusView.m in Sources */,
 				D0E1D8C61A6425C70013E535 /* AboutTableViewController.m in Sources */,
-				D001AD001A64AF0E005686D9 /* Song.m in Sources */,
 				D0AA84BF19FE1F150093612D /* TrackLabels.m in Sources */,
 				D0367D1D1A7F146000B8B63C /* ActionTableViewCell.m in Sources */,
 				D0E1BAF61A773E8D00D5C4B4 /* SongsTableViewController.m in Sources */,
@@ -772,6 +764,8 @@
 				D0E1D8B91A63346A0013E535 /* BarCountSegmentControl.m in Sources */,
 				951E60193C5248DEA629F051 /* SongsDataStore.swift in Sources */,
 				9CA50DC9A5204162B4A20AB2 /* SongsLegacyBridge.swift in Sources */,
+				A1B2C3D4E5F60001A0000001 /* AccentColor.swift in Sources */,
+				A1B2C3D4E5F60001A0000002 /* DesignTokens.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -7,7 +7,6 @@
 //
 
 #import "OptionsTableViewController.h"
-#import "StyleKit.h"
 #import "TitleKeyTableViewCell.h"
 #import "BarCountSegmentControl.h"
 #import "OptionsSectionHeaderCell.h"
@@ -39,11 +38,11 @@ static NSString * const OptionsSingleCellIdentifier = @"OptionsSingleCell";
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.view.backgroundColor = StyleKit.tableBgColor;
+    self.view.backgroundColor = DesignTokens.tableBgColor;
     
-    _tableFooterView.backgroundColor = StyleKit.tableBgColor;
+    _tableFooterView.backgroundColor = DesignTokens.tableBgColor;
     self.tableView.tableFooterView = _tableFooterView;
-    _njLogo.image = [StyleKit imageOfNJLogoWithFrame:CGRectMake(0, 0, 100.0, 20.0)];
+    _njLogo.image = nil;
     _njLogo.userInteractionEnabled = YES;
     UITapGestureRecognizer *njLinkTap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(njLinkTapped:)];
     [_njLogo addGestureRecognizer:njLinkTap];
@@ -116,20 +115,20 @@ static NSString * const OptionsSingleCellIdentifier = @"OptionsSingleCell";
     if (indexPath.section == 1) {
         TitleKeyTableViewCell *titleKeyCell = (TitleKeyTableViewCell *)cell;
         if (indexPath.row%2 == 0) {
-            titleKeyCell.backgroundColor = StyleKit.cellBgAltColor;
+            titleKeyCell.backgroundColor = DesignTokens.cellBgAltColor;
         } else {
-            titleKeyCell.backgroundColor = StyleKit.cellBgColor;
+            titleKeyCell.backgroundColor = DesignTokens.cellBgColor;
         }
         if (indexPath.row == 0) {
             titleKeyCell.selectionStyle = UITableViewCellSelectionStyleNone;
             titleKeyCell.ccValueLabel.text = @"CC1";
-            titleKeyCell.ccValueLabel.textColor = StyleKit.cellTextColor;
+            titleKeyCell.ccValueLabel.textColor = DesignTokens.cellTextColor;
             titleKeyCell.keyTextField.text = @"Key";
             titleKeyCell.keyTextField.enabled = NO;
-            titleKeyCell.keyTextField.textColor = StyleKit.cellTextColor;
+            titleKeyCell.keyTextField.textColor = DesignTokens.cellTextColor;
             titleKeyCell.songTitleTextField.text = @"Title";
             titleKeyCell.songTitleTextField.enabled = NO;
-            titleKeyCell.songTitleTextField.textColor = StyleKit.cellTextColor;
+            titleKeyCell.songTitleTextField.textColor = DesignTokens.cellTextColor;
         } else {
             NSDictionary *song = _songArray[indexPath.row];
             titleKeyCell.selectionStyle = UITableViewCellSelectionStyleDefault;
@@ -139,13 +138,13 @@ static NSString * const OptionsSingleCellIdentifier = @"OptionsSingleCell";
             } else {
                 titleKeyCell.ccValueLabel.text = [NSString stringWithFormat:@"%ld", (long)indexPath.row];
             }
-            titleKeyCell.ccValueLabel.textColor = StyleKit.yellow1;
+            titleKeyCell.ccValueLabel.textColor = DesignTokens.yellow1;
             titleKeyCell.songTitleTextField.enabled = YES;
-            titleKeyCell.songTitleTextField.textColor = StyleKit.cellTextFieldColor;
+            titleKeyCell.songTitleTextField.textColor = DesignTokens.cellTextFieldColor;
             titleKeyCell.songTitleTextField.text = song[@"title"];
             titleKeyCell.songTitleTextField.tag = indexPath.row;
             titleKeyCell.keyTextField.enabled = YES;
-            titleKeyCell.keyTextField.textColor = StyleKit.cellTextFieldColor;
+            titleKeyCell.keyTextField.textColor = DesignTokens.cellTextFieldColor;
             titleKeyCell.keyTextField.text = song[@"key"];
             titleKeyCell.keyTextField.tag = indexPath.row;
         }

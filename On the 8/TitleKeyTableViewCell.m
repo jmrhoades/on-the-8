@@ -7,7 +7,7 @@
 //
 
 #import "TitleKeyTableViewCell.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @implementation TitleKeyTableViewCell
 
@@ -17,23 +17,23 @@
     UIFont *font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:19.f];
     
     self.selectedBackgroundView = [UIView new];
-    self.selectedBackgroundView.backgroundColor = StyleKit.yellow1;
+    self.selectedBackgroundView.backgroundColor = DesignTokens.yellow1;
     
     // Labels
     _ccValueLabel.font = font;
-    _ccValueLabel.textColor = StyleKit.cellTextFieldColor;
+    _ccValueLabel.textColor = DesignTokens.cellTextFieldColor;
     
     // Text Fields
     _songTitleTextField.font = font;
-    _songTitleTextField.textColor = StyleKit.cellTextFieldColor;
+    _songTitleTextField.textColor = DesignTokens.cellTextFieldColor;
     
     _keyTextField.font = font;
-    _keyTextField.textColor = StyleKit.cellTextFieldColor;
+    _keyTextField.textColor = DesignTokens.cellTextFieldColor;
 
     // Separators
-    _ccValueSeparator.backgroundColor = StyleKit.cellSeparatorColor;
-    _keySeparator.backgroundColor = StyleKit.cellSeparatorColor;
-    _bottomSeparator.backgroundColor = StyleKit.cellSeparatorColor;
+    _ccValueSeparator.backgroundColor = DesignTokens.cellSeparatorColor;
+    _keySeparator.backgroundColor = DesignTokens.cellSeparatorColor;
+    _bottomSeparator.backgroundColor = DesignTokens.cellSeparatorColor;
 }
 
 /*

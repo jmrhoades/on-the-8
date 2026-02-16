@@ -7,16 +7,16 @@
 //
 
 #import "OptionSectionFooterCell.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @implementation OptionSectionFooterCell
 
 - (void)awakeFromNib {
     [super awakeFromNib];
-    self.backgroundColor = StyleKit.tableBgColor;
+    self.backgroundColor = DesignTokens.tableBgColor;
     _label.font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:17.f];
-    _label.textColor = StyleKit.cellTextColor;
-    _separator.backgroundColor = StyleKit.tableBgColor;
+    _label.textColor = DesignTokens.cellTextColor;
+    _separator.backgroundColor = DesignTokens.tableBgColor;
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

@@ -7,7 +7,7 @@
 //
 
 #import "SongDetailTextFieldTableViewCell.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @implementation SongDetailTextFieldTableViewCell
 
@@ -17,11 +17,11 @@
     self.selectionStyle = UITableViewCellSelectionStyleNone;
 
     _label.font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:15.f];
-    _label.textColor = StyleKit.cellTextColor;
-    _separator.backgroundColor = StyleKit.cellSeparatorColor;
+    _label.textColor = DesignTokens.cellTextColor;
+    _separator.backgroundColor = DesignTokens.cellSeparatorColor;
     
     _field.font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:24.f];
-    _field.textColor = StyleKit.yellow1;
+    _field.textColor = DesignTokens.yellow1;
 
 }
 
@@ -38,7 +38,7 @@
 - (void) setActive {
     /*
     [UIView animateWithDuration:0.5 animations:^{
-        _separator.backgroundColor = StyleKit.yellow1;
+        _separator.backgroundColor = DesignTokens.yellow1;
     }];
     */
 }
@@ -46,7 +46,7 @@
 - (void) setNormal {
     /*
     [UIView animateWithDuration:0.5 animations:^{
-        _separator.backgroundColor = StyleKit.cellSeparatorColor;
+        _separator.backgroundColor = DesignTokens.cellSeparatorColor;
     }];
     */
 }

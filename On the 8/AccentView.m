@@ -7,15 +7,15 @@
 //
 
 #import "AccentView.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @implementation AccentView
 
 -(void) awakeFromNib {
     [super awakeFromNib];
 
-    _colors = [NSArray arrayWithObjects:(id)StyleKit.yellow1.CGColor, (id)StyleKit.yellow1.CGColor, nil];
-    //_colors = [NSArray arrayWithObjects:(id)StyleKit.gray1.CGColor, (id)StyleKit.gray0.CGColor, nil];
+    _colors = [NSArray arrayWithObjects:(id)DesignTokens.yellow1.CGColor, (id)DesignTokens.yellow1.CGColor, nil];
+    //_colors = [NSArray arrayWithObjects:(id)DesignTokens.gray1.CGColor, (id)DesignTokens.gray0.CGColor, nil];
 
     NSNumber *stopOne   = [NSNumber numberWithFloat:0.0];
     NSNumber *stopTwo   = [NSNumber numberWithFloat:1.0];

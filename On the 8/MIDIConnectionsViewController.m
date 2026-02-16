@@ -8,7 +8,7 @@
 
 #import <CoreAudioKit/CoreAudioKit.h>
 #import "MIDIConnectionsViewController.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @interface MIDIConnectionsViewController ()
 @property (weak, nonatomic) IBOutlet UIButton *closeButton;
@@ -22,13 +22,12 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    // Set Up Close Button
-    CGRect buttonFrame = CGRectMake(0, 0, 24.0, 24.0);
-    
-    UIImage *imageNormal = [StyleKit imageOfCloseIconWithFrame:buttonFrame color:StyleKit.gray1];
-    UIImage *imageHighlighted = [StyleKit imageOfCloseIconWithFrame:buttonFrame color:StyleKit.yellow1];
-    [_closeButton setImage:imageNormal forState:UIControlStateNormal];
-    [_closeButton setImage:imageHighlighted forState:UIControlStateHighlighted];
+    // Set Up Close Button (SF Symbol)
+    UIImageSymbolConfiguration *closeConfig = [UIImageSymbolConfiguration configurationWithPointSize:16 weight:UIImageSymbolWeightMedium];
+    UIImage *closeNormal = [[UIImage systemImageNamed:@"xmark" withConfiguration:closeConfig] imageWithTintColor:DesignTokens.gray1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    UIImage *closeHighlighted = [[UIImage systemImageNamed:@"xmark" withConfiguration:closeConfig] imageWithTintColor:DesignTokens.yellow1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    [_closeButton setImage:closeNormal forState:UIControlStateNormal];
+    [_closeButton setImage:closeHighlighted forState:UIControlStateHighlighted];
     
     _localPeripheralViewController = [CABTMIDILocalPeripheralViewController new];
     [self addChildViewController:_localPeripheralViewController];

@@ -8,7 +8,7 @@
 
 #import "SongsListView.h"
 #import "CountdownViewController.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @implementation SongsListView
 
@@ -34,7 +34,7 @@
     _typeOnView.frame = topLeftLabelFrame;
     _typeOnView.label.font = labelFont;
     _typeOnView.label.text = @"Songs";
-    _typeOnView.label.textColor = StyleKit.gray1;
+    _typeOnView.label.textColor = DesignTokens.gray1;
     
     SongsCollectionViewLayout *layout = [SongsCollectionViewLayout new];
     if (_collectionView == nil) {
@@ -213,26 +213,26 @@
 
 - (void)initialize {
     self.layer.doubleSided = NO;
-    self.backgroundColor = StyleKit.cellBgColor;
+    self.backgroundColor = DesignTokens.cellBgColor;
     _titles = @[@"4", @"8", @"16", @"24", @"32", @"40", @"48", @"56", @"64"];
     
     UIFont *titleFont =   [UIFont fontWithName:@"Bryant-RegularCondensed" size:34.f];
     UIFont *controlFont = [UIFont fontWithName:@"Bryant-RegularCondensed" size:24.f];
     UIFont *labelFont =   [UIFont fontWithName:@"Bryant-RegularCondensed" size:14.f];
-    UIColor *labelColor = StyleKit.gray1;
+    UIColor *labelColor = DesignTokens.gray1;
     
     if (_titleField == nil) {
         _titleField = [UITextField new];
         [self.contentView addSubview:_titleField];
         _titleField.backgroundColor = [UIColor clearColor];
         _titleField.font = titleFont;
-        _titleField.textColor = StyleKit.cellTextFieldColor;
+        _titleField.textColor = DesignTokens.cellTextFieldColor;
         _titleField.keyboardAppearance = UIKeyboardAppearanceDark;
         _titleField.autocapitalizationType = UITextAutocapitalizationTypeWords;
         _titleField.autocorrectionType = UITextAutocorrectionTypeNo;
         _titleField.spellCheckingType = UITextSpellCheckingTypeNo;
         _titleField.delegate = self;
-        _titleField.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Untitled" attributes:@{NSForegroundColorAttributeName: StyleKit.cellTextFieldColor}];
+        _titleField.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Untitled" attributes:@{NSForegroundColorAttributeName: DesignTokens.cellTextFieldColor}];
         //_titleField.text = @"Untitled";
     }
     
@@ -274,7 +274,7 @@
         [self.contentView addSubview:_ccValueLabel];
         _ccValueLabel.backgroundColor = [UIColor clearColor];
         _ccValueLabel.font = controlFont;
-        _ccValueLabel.textColor = StyleKit.yellow1;
+        _ccValueLabel.textColor = DesignTokens.yellow1;
         _ccValueLabel.textAlignment = NSTextAlignmentCenter;
         _ccValueLabel.text = @"1";
     }
@@ -284,7 +284,7 @@
         [self.contentView addSubview:_keyField];
         _keyField.backgroundColor = [UIColor clearColor];
         _keyField.font = controlFont;
-        _keyField.textColor = StyleKit.cellTextFieldColor;
+        _keyField.textColor = DesignTokens.cellTextFieldColor;
         _keyField.keyboardAppearance = UIKeyboardAppearanceDark;
         _keyField.autocapitalizationType = UITextAutocapitalizationTypeWords;
         _keyField.autocorrectionType = UITextAutocorrectionTypeNo;
@@ -292,7 +292,7 @@
         _keyField.textAlignment = NSTextAlignmentCenter;
         _keyField.spellCheckingType = UITextSpellCheckingTypeNo;
         _keyField.delegate = self;
-        _keyField.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"F#" attributes:@{NSForegroundColorAttributeName: StyleKit.cellTextFieldColor}];
+        _keyField.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"F#" attributes:@{NSForegroundColorAttributeName: DesignTokens.cellTextFieldColor}];
         //_keyField.text = @"F#";
     }
 
@@ -314,19 +314,19 @@
     if (_separator1 == nil) {
         _separator1 = [UIView new];
         [self.contentView addSubview:_separator1];
-        _separator1.backgroundColor = StyleKit.cellSeparatorColor;
+        _separator1.backgroundColor = DesignTokens.cellSeparatorColor;
     }
     
     if (_separator2 == nil) {
         _separator2 = [UIView new];
         [self.contentView addSubview:_separator2];
-        _separator2.backgroundColor = StyleKit.cellSeparatorColor;
+        _separator2.backgroundColor = DesignTokens.cellSeparatorColor;
     }
     
     if (_separator3 == nil) {
         _separator3 = [UIView new];
         [self.contentView addSubview:_separator3];
-        _separator3.backgroundColor = StyleKit.cellSeparatorColor;
+        _separator3.backgroundColor = DesignTokens.cellSeparatorColor;
     }
     
     if (_square1 == nil) {
@@ -408,8 +408,8 @@
 }
 
 - (void)pickerView:(AKPickerView *)pickerView configureLabel:(UILabel *const)label forItem:(NSInteger)item {
-    label.textColor = StyleKit.gray2;
-    label.highlightedTextColor = StyleKit.cellTextFieldColor;
+    label.textColor = DesignTokens.gray2;
+    label.highlightedTextColor = DesignTokens.cellTextFieldColor;
 }
 
 #pragma mark - UITextFieldDelegate

@@ -6,7 +6,7 @@
 //  Copyright (c) 2015 Justin Rhoades. All rights reserved.
 //
 
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 #import "SongTableViewCell.h"
 
 @implementation SongTableViewCell
@@ -16,20 +16,20 @@
     self.backgroundColor = [UIColor clearColor];
 
     self.selectionStyle = UITableViewCellSelectionStyleNone;
-    _separator.backgroundColor = StyleKit.cellSeparatorColor;
+    _separator.backgroundColor = DesignTokens.cellSeparatorColor;
     
     _titleValueLabel.font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:24.f];
-    _titleValueLabel.textColor = StyleKit.gray0;
+    _titleValueLabel.textColor = DesignTokens.gray0;
     
     _ccHeaderLabel.font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:15.f];
-    _ccHeaderLabel.textColor = StyleKit.cellTextColor;
+    _ccHeaderLabel.textColor = DesignTokens.cellTextColor;
     _keyHeaderLabel.font = _ccHeaderLabel.font;
     _keyHeaderLabel.textColor = _ccHeaderLabel.textColor;
     _barHeaderLabel.font = _ccHeaderLabel.font;
     _barHeaderLabel.textColor = _ccHeaderLabel.textColor;
     
     _ccValueLabel.font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:19.f];
-    _ccValueLabel.textColor = StyleKit.gray0;
+    _ccValueLabel.textColor = DesignTokens.gray0;
     _keyValueLabel.font = _ccValueLabel.font;
     _keyValueLabel.textColor = _ccValueLabel.textColor;
     _barValueLabel.font = _ccValueLabel.font;

@@ -6,7 +6,7 @@
 //  Copyright (c) 2015 Justin Rhoades. All rights reserved.
 //
 
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 #import "ActionTableViewCell.h"
 
 @implementation ActionTableViewCell
@@ -15,7 +15,7 @@
     [super awakeFromNib];
     self.selectionStyle = UITableViewCellSelectionStyleNone;
     self.backgroundColor = [UIColor clearColor];
-    _separator.backgroundColor = StyleKit.cellSeparatorColor;
+    _separator.backgroundColor = DesignTokens.cellSeparatorColor;
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

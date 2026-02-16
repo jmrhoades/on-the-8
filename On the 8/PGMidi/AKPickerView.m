@@ -7,7 +7,7 @@
 //
 
 #import "AKPickerView.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 #import <Availability.h>
 
@@ -448,7 +448,7 @@
 {
 	[super setSelected:selected];
     
-    UIColor *c = selected ? StyleKit.yellow1 : StyleKit.gray1;
+    UIColor *c = selected ? DesignTokens.yellow1 : DesignTokens.gray1;
     //[UIView transitionWithView:self.label duration:0.33 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
         self.label.textColor = c;
     //} completion:^(BOOL finished) {}];

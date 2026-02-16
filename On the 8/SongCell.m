@@ -7,7 +7,7 @@
 //
 
 #import "SongCell.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 
 @interface SongCell()
@@ -42,7 +42,7 @@
     [super awakeFromNib];
     NSLog(@"awakeFromNib");
     UIFont *labelFont = [UIFont fontWithName:@"Bryant-RegularCondensed" size:34.f];
-    UIColor *labelColor = StyleKit.gray1;
+    UIColor *labelColor = DesignTokens.gray1;
     
     _titleLabel.font = labelFont;
     _titleLabel.textColor = labelColor;

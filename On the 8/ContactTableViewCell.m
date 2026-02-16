@@ -7,21 +7,21 @@
 //
 
 #import "ContactTableViewCell.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @implementation ContactTableViewCell
 
 - (void)awakeFromNib {
     [super awakeFromNib];
-    self.backgroundColor = StyleKit.cellBgColor;
+    self.backgroundColor = DesignTokens.cellBgColor;
     
     self.selectedBackgroundView = [UIView new];
-    self.selectedBackgroundView.backgroundColor = StyleKit.yellow1;
+    self.selectedBackgroundView.backgroundColor = DesignTokens.yellow1;
     
-    _separator.backgroundColor = StyleKit.cellSeparatorColor;
+    _separator.backgroundColor = DesignTokens.cellSeparatorColor;
     UIFont *font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:19.f];
     _label.font = font;
-    _label.textColor = StyleKit.cellTextFieldColor;
+    _label.textColor = DesignTokens.cellTextFieldColor;
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

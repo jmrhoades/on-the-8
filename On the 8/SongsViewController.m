@@ -9,7 +9,6 @@
 #import <CoreAudioKit/CoreAudioKit.h>
 
 #import "SongsViewController.h"
-#import "StyleKit.h"
 #import "SongViewCell.h"
 #import "PanelFlowLayout.h"
 #import "On_the_8-Swift.h"
@@ -70,33 +69,32 @@ static NSString * const SongCellIdentifier = @"SongCell";
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.view.backgroundColor = StyleKit.cellBgColor;
+    self.view.backgroundColor = DesignTokens.cellBgColor;
     self.navigationController.view.backgroundColor = [UIColor blackColor];
     
-    // Set Up Top Buttons
-    CGRect buttonFrame = CGRectMake(0, 0, 24.0, 24.0);
-    
-    UIImage *deleteImageNormal = [StyleKit imageOfDeleteIconWithFrame:buttonFrame color:StyleKit.gray1];
-    UIImage *deleteImageHighlighted = [StyleKit imageOfDeleteIconWithFrame:buttonFrame color:StyleKit.red];
-    [_deleteButton setImage:deleteImageNormal forState:UIControlStateNormal];
-    [_deleteButton setImage:deleteImageHighlighted forState:UIControlStateHighlighted];
-    
-    UIImage *addImageNormal = [StyleKit imageOfPlusIconWithFrame:buttonFrame color:StyleKit.yellow1];
-    UIImage *addImageHighlighted = [StyleKit imageOfPlusIconWithFrame:buttonFrame color:StyleKit.gray1];
-    [_addButton setImage:addImageNormal forState:UIControlStateNormal];
-    [_addButton setImage:addImageHighlighted forState:UIControlStateHighlighted];
-    
-    // Set Up Bottom Buttons
-    UIImage *infoImageNormal = [StyleKit imageOfHelpIconWithFrame:buttonFrame color:StyleKit.gray1];
-    UIImage *infoImageHighlighted = [StyleKit imageOfHelpFilledIconWithFrame:buttonFrame color:StyleKit.gray1];
-    [_infoButton setImage:infoImageNormal forState:UIControlStateNormal];
-    [_infoButton setImage:infoImageHighlighted forState:UIControlStateHighlighted];
-    
-    //UIImage *midiImageNormal = [StyleKit imageOfMidiConnectorButtonWithFrame:buttonFrame color:StyleKit.gray1];
-    UIImage *midiImageNormal = [StyleKit imageOfBluetoothStatusWithFrame:buttonFrame color:StyleKit.gray2];
-    UIImage *midiImageHighlighted = [StyleKit imageOfBluetoothStatusWithFrame:buttonFrame color:StyleKit.yellow1];
-    [_MIDIButton setImage:midiImageNormal forState:UIControlStateNormal];
-    [_MIDIButton setImage:midiImageHighlighted forState:UIControlStateHighlighted];
+    // Set Up Top Buttons (SF Symbols)
+    UIImageSymbolConfiguration *btnConfig = [UIImageSymbolConfiguration configurationWithPointSize:16 weight:UIImageSymbolWeightMedium];
+
+    UIImage *deleteNormal = [[UIImage systemImageNamed:@"trash" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.gray1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    UIImage *deleteHighlighted = [[UIImage systemImageNamed:@"trash" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.red renderingMode:UIImageRenderingModeAlwaysOriginal];
+    [_deleteButton setImage:deleteNormal forState:UIControlStateNormal];
+    [_deleteButton setImage:deleteHighlighted forState:UIControlStateHighlighted];
+
+    UIImage *addNormal = [[UIImage systemImageNamed:@"plus" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.yellow1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    UIImage *addHighlighted = [[UIImage systemImageNamed:@"plus" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.gray1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    [_addButton setImage:addNormal forState:UIControlStateNormal];
+    [_addButton setImage:addHighlighted forState:UIControlStateHighlighted];
+
+    // Set Up Bottom Buttons (SF Symbols)
+    UIImage *infoNormal = [[UIImage systemImageNamed:@"questionmark.circle" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.gray1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    UIImage *infoHighlighted = [[UIImage systemImageNamed:@"questionmark.circle.fill" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.gray1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    [_infoButton setImage:infoNormal forState:UIControlStateNormal];
+    [_infoButton setImage:infoHighlighted forState:UIControlStateHighlighted];
+
+    UIImage *midiNormal = [[UIImage systemImageNamed:@"antenna.radiowaves.left.and.right" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.gray2 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    UIImage *midiHighlighted = [[UIImage systemImageNamed:@"antenna.radiowaves.left.and.right" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.yellow1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    [_MIDIButton setImage:midiNormal forState:UIControlStateNormal];
+    [_MIDIButton setImage:midiHighlighted forState:UIControlStateHighlighted];
     
     // Get saved song list
     self.dataStore = [SongsDataStore shared];
@@ -109,7 +107,9 @@ static NSString * const SongCellIdentifier = @"SongCell";
     _songsCollectionView.decelerationRate = UIScrollViewDecelerationRateFast;
     
     // Background Image
-    _backgroundImageView.image = [StyleKit imageOfSongsBgSymbolWithFrame:_backgroundImageView.bounds color:[UIColor colorWithWhite:1.0 alpha:0.1]];
+    UIImageSymbolConfiguration *bgConfig = [UIImageSymbolConfiguration configurationWithPointSize:120 weight:UIImageSymbolWeightUltraLight];
+    _backgroundImageView.image = [[UIImage systemImageNamed:@"music.note" withConfiguration:bgConfig] imageWithTintColor:[UIColor colorWithWhite:1.0 alpha:0.1] renderingMode:UIImageRenderingModeAlwaysOriginal];
+    _backgroundImageView.contentMode = UIViewContentModeCenter;
     _backgroundImageView.alpha = 1;
 
     // Place buttons behind the collection view so they are revealed
@@ -931,16 +931,16 @@ static NSString * const SongCellIdentifier = @"SongCell";
             if (objCCVal == iNum) {
                 match = YES;
                 NSLog(@"MATCH!!!");
-                label.textColor = StyleKit.gray3;
-                label.highlightedTextColor = StyleKit.gray3;
+                label.textColor = DesignTokens.gray3;
+                label.highlightedTextColor = DesignTokens.gray3;
             } else {
-                label.textColor = StyleKit.gray1;
-                label.highlightedTextColor = StyleKit.yellow1;
+                label.textColor = DesignTokens.gray1;
+                label.highlightedTextColor = DesignTokens.yellow1;
             }
         }
     } else {
-        label.textColor = StyleKit.gray1;
-        label.highlightedTextColor = StyleKit.yellow1;
+        label.textColor = DesignTokens.gray1;
+        label.highlightedTextColor = DesignTokens.yellow1;
     }
     */
 }

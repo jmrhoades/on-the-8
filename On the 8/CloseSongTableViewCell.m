@@ -6,7 +6,7 @@
 //  Copyright (c) 2015 Justin Rhoades. All rights reserved.
 //
 
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 #import "CloseSongTableViewCell.h"
 
 @implementation CloseSongTableViewCell
@@ -15,7 +15,9 @@
     [super awakeFromNib];
     self.selectionStyle = UITableViewCellSelectionStyleNone;
     self.backgroundColor = [UIColor clearColor];
-    _closeImageView.image = [StyleKit imageOfCloseIconWithFrame:_closeImageView.bounds color:StyleKit.gray1];
+    UIImageSymbolConfiguration *config = [UIImageSymbolConfiguration configurationWithPointSize:16 weight:UIImageSymbolWeightMedium];
+    _closeImageView.image = [UIImage systemImageNamed:@"xmark" withConfiguration:config];
+    _closeImageView.tintColor = DesignTokens.gray1;
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

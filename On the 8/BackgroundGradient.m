@@ -7,15 +7,15 @@
 //
 
 #import "BackgroundGradient.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @implementation BackgroundGradient
 
 -(void) awakeFromNib {
     [super awakeFromNib];
-    _backgroundColors   = [NSArray arrayWithObjects:(id)StyleKit.gray2.CGColor, (id)StyleKit.gray3.CGColor, nil];
+    _backgroundColors   = [NSArray arrayWithObjects:(id)DesignTokens.gray2.CGColor, (id)DesignTokens.gray3.CGColor, nil];
     //_backgroundColors   = [NSArray arrayWithObjects:(id)[UIColor blackColor].CGColor, (id)[UIColor blackColor].CGColor, nil];
-    _alertColors        = [NSArray arrayWithObjects:(id)StyleKit.yellow1.CGColor, (id)StyleKit.yellow1.CGColor, nil];
+    _alertColors        = [NSArray arrayWithObjects:(id)DesignTokens.yellow1.CGColor, (id)DesignTokens.yellow1.CGColor, nil];
     
     NSNumber *stopOne   = [NSNumber numberWithFloat:0.0];
     NSNumber *stopTwo   = [NSNumber numberWithFloat:1.0];

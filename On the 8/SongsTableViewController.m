@@ -7,7 +7,6 @@
 //
 
 #import "SongsTableViewController.h"
-#import "StyleKit.h"
 #import "CloseSongTableViewCell.h"
 #import "AddSongTableViewCell.h"
 #import "CountdownViewController.h"
@@ -106,7 +105,9 @@ static NSString * const SongCellIdentifier    = @"SongCell";
 
     if (indexPath.row == numRows-2) {
         ActionTableViewCell *actionCell = (ActionTableViewCell *)cell;
-        actionCell.icon.image = [StyleKit imageOfAddSongIconWithFrame:actionCell.icon.bounds color:StyleKit.green];
+        UIImageSymbolConfiguration *config = [UIImageSymbolConfiguration configurationWithPointSize:16 weight:UIImageSymbolWeightMedium];
+        actionCell.icon.image = [UIImage systemImageNamed:@"plus.circle.fill" withConfiguration:config];
+        actionCell.icon.tintColor = DesignTokens.green;
     } else if (indexPath.row == numRows-1) {
 
     } else {

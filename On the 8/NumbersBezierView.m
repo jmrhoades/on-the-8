@@ -7,7 +7,7 @@
 //
 
 #import "NumbersBezierView.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @implementation NumbersBezierView
 
@@ -21,7 +21,7 @@
         [self.layer addSublayer:_maskRing];
         UIBezierPath *path = [UIBezierPath bezierPathWithOvalInRect:CGRectInset(self.ringBounds, self.lineWidth/2, self.lineWidth/2)];
         _maskRing.path = path.CGPath;
-        _maskRing.fillColor = StyleKit.red.CGColor;
+        _maskRing.fillColor = DesignTokens.red.CGColor;
         _maskRing.lineWidth = self.lineWidth;
     }
     _maskRing.frame = self.ringFrame;
@@ -37,7 +37,7 @@
         [self.layer addSublayer:_numberA];
         //_numberA.path = numberFrameBezier.CGPath;
         //_numberA.path = [self getPathForNum:0].CGPath;
-        _numberA.fillColor = StyleKit.gray1.CGColor;
+        _numberA.fillColor = DesignTokens.gray1.CGColor;
     }
     //_numberA.frame = CGRectOffset(_numberFrame, 0, self.baseSize);
     _numberA.frame = _numberFrame;
@@ -48,7 +48,7 @@
         [self.layer addSublayer:_numberB];
         //_numberB.path = numberFrameBezier.CGPath;
         //_numberB.path = [self getPathForNum:1].CGPath;
-        _numberB.fillColor = StyleKit.gray1.CGColor;
+        _numberB.fillColor = DesignTokens.gray1.CGColor;
     }
     //_numberB.frame = CGRectOffset(_numberFrame, 0, self.baseSize);
     _numberB.frame = _numberFrame;
@@ -142,9 +142,9 @@
     _fadeInAnimation.duration = duration;
     _fadeOutAnimation.duration = duration;
     
-    UIColor *fillColor = StyleKit.gray1;
+    UIColor *fillColor = DesignTokens.gray1;
     if (number == 8) {
-        fillColor = StyleKit.yellow1;
+        fillColor = DesignTokens.yellow1;
     }
     
     //float centerY = self.center.y;

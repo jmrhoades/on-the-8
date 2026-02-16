@@ -7,7 +7,7 @@
 //
 
 #import "AboutTableViewController.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 #import "OptionsSectionHeaderCell.h"
 #import "ContactTableViewCell.h"
 
@@ -29,11 +29,11 @@ static NSString * const SectionHeaderCellIdentifier = @"SectionHeaderCell";
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.view.backgroundColor = StyleKit.tableBgColor;
+    self.view.backgroundColor = DesignTokens.tableBgColor;
     
-    _tableFooterView.backgroundColor = StyleKit.tableBgColor;
+    _tableFooterView.backgroundColor = DesignTokens.tableBgColor;
     self.tableView.tableFooterView = _tableFooterView;
-    _njLogo.image = [StyleKit imageOfNJLogoWithFrame:CGRectMake(0, 0, 100.0, 20.0)];
+    _njLogo.image = nil;
     _njLogo.userInteractionEnabled = YES;
     UITapGestureRecognizer *njLinkTap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(njLinkTapped:)];
     [_njLogo addGestureRecognizer:njLinkTap];
@@ -76,12 +76,12 @@ static NSString * const SectionHeaderCellIdentifier = @"SectionHeaderCell";
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.row == 0) {
-        cell.backgroundColor = StyleKit.tableBgColor;
+        cell.backgroundColor = DesignTokens.tableBgColor;
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
         //_aboutIcon.image = [StyleKit imageOfAboutIcon];
         UIFont *font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:19.f];
         _aboutLabel.font = font;
-        _aboutLabel.textColor = StyleKit.cellTextColor;
+        _aboutLabel.textColor = DesignTokens.cellTextColor;
         
         NSMutableParagraphStyle *paragraphStyle = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
         [paragraphStyle setLineSpacing:2.0];
@@ -96,11 +96,14 @@ static NSString * const SectionHeaderCellIdentifier = @"SectionHeaderCell";
     }
     if (indexPath.row == 2) {
         ContactTableViewCell *emailCell = (ContactTableViewCell *)cell;
-        emailCell.image.image = [StyleKit imageOfEmailWithColor:StyleKit.cellAssetColor];
+        UIImageSymbolConfiguration *emailConfig = [UIImageSymbolConfiguration configurationWithPointSize:16 weight:UIImageSymbolWeightMedium];
+        emailCell.image.image = [UIImage systemImageNamed:@"envelope" withConfiguration:emailConfig];
+        emailCell.image.tintColor = DesignTokens.cellAssetColor;
     }
     if (indexPath.row == 3) {
         ContactTableViewCell *twitterCell = (ContactTableViewCell *)cell;
-        twitterCell.image.image = [StyleKit imageOfTwitterWithColor:StyleKit.cellAssetColor];
+        twitterCell.image.image = [[UIImage systemImageNamed:@"link"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        twitterCell.image.tintColor = DesignTokens.cellAssetColor;
     }
 
 

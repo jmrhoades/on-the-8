@@ -7,7 +7,7 @@
 //
 
 #import "TypeOnView.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @interface TypeOnView()
 
@@ -44,12 +44,12 @@
     if (self) {
         _label = [UILabel new];
         [self addSubview:_label];
-        _label.textColor = StyleKit.gray1;
+        _label.textColor = DesignTokens.gray1;
         
         _cursorWidth = 2.0;
         _cursor = [UILabel new];
         [self addSubview:_cursor];
-        _cursor.backgroundColor = StyleKit.yellow1;
+        _cursor.backgroundColor = DesignTokens.yellow1;
         _cursor.frame = CGRectMake(0, 0, _cursorWidth, self.bounds.size.height);
         _cursor.autoresizingMask = UIViewAutoresizingFlexibleHeight;
         _cursor.layer.cornerRadius = 2.0;
@@ -97,7 +97,7 @@ return self;
     
     [UIView transitionWithView:_label duration:.33f options:UIViewAnimationOptionTransitionCrossDissolve+UIViewAnimationOptionCurveEaseOut+UIViewAnimationOptionBeginFromCurrentState
      animations:^{
-     self->_label.textColor = StyleKit.gray1;
+     self->_label.textColor = DesignTokens.gray1;
      } completion:^(BOOL finished)
      {
 
@@ -192,7 +192,7 @@ return self;
 
                  [UIView transitionWithView:self->_label duration:0.5 options:UIViewAnimationOptionTransitionCrossDissolve+UIViewAnimationOptionCurveEaseIn+UIViewAnimationOptionBeginFromCurrentState
                                  animations:^{
-                                     self->_label.textColor = StyleKit.gray1;
+                                     self->_label.textColor = DesignTokens.gray1;
                                  } completion:^(BOOL finished)
                   {
                       [self.displayLink  invalidate];
@@ -202,7 +202,7 @@ return self;
                       
                       [UIView transitionWithView:self->_label duration:0.5 options:UIViewAnimationOptionTransitionCrossDissolve+UIViewAnimationOptionCurveEaseOut+UIViewAnimationOptionBeginFromCurrentState
                                       animations:^{
-                                          //self->_label.textColor = StyleKit.yellow1;
+                                          //self->_label.textColor = DesignTokens.yellow1;
                                       } completion:^(BOOL finished)
                        {
             
@@ -279,7 +279,7 @@ return self;
 - (void) setTitle:(NSString *)title {
     if ([title length] > 0) {
         NSMutableAttributedString *attString=[[NSMutableAttributedString alloc] initWithString:title];
-        [attString addAttribute:NSForegroundColorAttributeName value:StyleKit.gray1 range:NSMakeRange(self.charCount,[title length] - self.charCount)];
+        [attString addAttribute:NSForegroundColorAttributeName value:DesignTokens.gray1 range:NSMakeRange(self.charCount,[title length] - self.charCount)];
         _label.attributedText = attString;
     } else {
         _label.text = title;
@@ -303,7 +303,7 @@ return self;
     self.words = @[string];
     //[self wipeOff];
     //_label.layer.opacity = 1.f;
-    //_label.textColor = StyleKit.yellow1;
+    //_label.textColor = DesignTokens.yellow1;
     
     if (_isRightAligned) {
         //CGSize fullSize = [string sizeWithFont:_label.font constrainedToSize:CGSizeMake(self.bounds.size.width, MAXFLOAT)];

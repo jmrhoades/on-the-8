@@ -7,7 +7,7 @@
 //
 
 #import "AboutViewController.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @interface AboutViewController ()
 @property (weak, nonatomic) IBOutlet UIButton *closeButton;
@@ -21,13 +21,12 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    // Set Up Close Button
-    CGRect buttonFrame = CGRectMake(0, 0, 24.0, 24.0);
-
-    UIImage *imageNormal = [StyleKit imageOfCloseIconWithFrame:buttonFrame color:StyleKit.gray0];
-    UIImage *imageHighlighted = [StyleKit imageOfCloseIconWithFrame:buttonFrame color:StyleKit.yellow1];
-    [_closeButton setImage:imageNormal forState:UIControlStateNormal];
-    [_closeButton setImage:imageHighlighted forState:UIControlStateHighlighted];
+    // Set Up Close Button (SF Symbol)
+    UIImageSymbolConfiguration *closeConfig = [UIImageSymbolConfiguration configurationWithPointSize:16 weight:UIImageSymbolWeightMedium];
+    UIImage *closeNormal = [[UIImage systemImageNamed:@"xmark" withConfiguration:closeConfig] imageWithTintColor:DesignTokens.gray0 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    UIImage *closeHighlighted = [[UIImage systemImageNamed:@"xmark" withConfiguration:closeConfig] imageWithTintColor:DesignTokens.yellow1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    [_closeButton setImage:closeNormal forState:UIControlStateNormal];
+    [_closeButton setImage:closeHighlighted forState:UIControlStateHighlighted];
 
     // Reposition close button to clear Dynamic Island / notch with comfortable padding
     // Remove storyboard top and leading constraints on the close button
@@ -63,7 +62,7 @@
     NSMutableAttributedString *string = [[NSMutableAttributedString alloc] initWithString:_contactLabel.text attributes:attributes];
     NSRange range = [_contactLabel.text rangeOfString:@"Justin Rhoades"];
     if (range.location != NSNotFound) {
-        UIColor *color = StyleKit.yellow1;
+        UIColor *color = DesignTokens.yellow1;
         [string beginEditing];
         [string addAttribute:NSForegroundColorAttributeName value:color range:range];
         [string endEditing];

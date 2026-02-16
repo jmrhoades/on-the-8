@@ -10,7 +10,7 @@
 #import "SongCell.h"
 #import "PanelFlowLayout.h"
 #import "ZoomedInFlowLayout.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 
 @interface SongsCollectionViewController ()
 
@@ -111,7 +111,7 @@ static NSString * const reuseIdentifier = @"SongCell";
     
     cell.titleLabel.text = [NSString stringWithFormat:@"%li", (long)indexPath.row];
     
-    cell.backgroundColor = StyleKit.cellBgColor;
+    cell.backgroundColor = DesignTokens.cellBgColor;
     
     /*
     if (indexPath.row == 0) {

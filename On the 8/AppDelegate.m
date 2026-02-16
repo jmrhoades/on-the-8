@@ -7,8 +7,6 @@
 //
 
 #import "AppDelegate.h"
-#import "StyleKit.h"
-#import "Song.h"
 #import "SceneDelegate.h"
 #import "On_the_8-Swift.h"
 
@@ -22,11 +20,11 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     UIFont *font = [UIFont fontWithName:@"Bryant-RegularCondensed" size:21.f];
     [[UINavigationBar appearance] setTitleTextAttributes:@{ NSFontAttributeName : font,
-                                                           NSForegroundColorAttributeName : StyleKit.navBarTitleColor }];
-    [[UINavigationBar appearance] setBarTintColor:StyleKit.navBarBgColor];
+                                                           NSForegroundColorAttributeName : DesignTokens.navBarTitleColor }];
+    [[UINavigationBar appearance] setBarTintColor:DesignTokens.navBarBgColor];
 
     NSDictionary *textAttributes = @{ NSFontAttributeName : font,
-                                      NSForegroundColorAttributeName : StyleKit.yellow1 };
+                                      NSForegroundColorAttributeName : DesignTokens.yellow1 };
     [[UIBarButtonItem appearance] setTitleTextAttributes:textAttributes forState:UIControlStateNormal];
     [[UIBarButtonItem appearance] setBackButtonTitlePositionAdjustment:UIOffsetMake(-1000, -1000)
                                                          forBarMetrics:UIBarMetricsDefault];

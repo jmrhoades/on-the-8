@@ -7,7 +7,7 @@
 //
 
 #import "BaseRing.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 #import "RingView.h"
 
 @implementation BaseRing
@@ -22,7 +22,7 @@
         _backgroundRing.fillColor = nil;
         _backgroundRing.lineWidth = self.lineWidth;
         _backgroundRing.transform = CATransform3DRotate(_backgroundRing.transform, -M_PI/2, 0, 0, 1);
-        _backgroundRing.strokeColor = StyleKit.gray1.CGColor;
+        _backgroundRing.strokeColor = DesignTokens.gray1.CGColor;
         _backgroundRing.lineCap = kCALineCapRound;
     }
     self.ringBounds = self.bounds;

@@ -7,7 +7,7 @@
 //
 
 #import "TrackLabels.h"
-#import "StyleKit.h"
+#import "On_the_8-Swift.h"
 #import "CountdownViewController.h"
 
 @implementation TrackLabels
@@ -18,7 +18,9 @@
     //UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(handleSingleTap:)];
     //[self addGestureRecognizer:tap];
     
-    _songsListImageView.image = [StyleKit imageOfSongsListIconWithFrame:_songsListImageView.bounds color:StyleKit.gray0];
+    UIImageSymbolConfiguration *config = [UIImageSymbolConfiguration configurationWithPointSize:16 weight:UIImageSymbolWeightMedium];
+    _songsListImageView.image = [UIImage systemImageNamed:@"list.bullet" withConfiguration:config];
+    _songsListImageView.tintColor = DesignTokens.gray0;
     _songsListImageView.hidden = YES;
     
     //UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(handleSingleTap:)];
@@ -41,7 +43,7 @@
 -(void)didLongPress:(UILongPressGestureRecognizer *)gesture
 {
     if (gesture.state == UIGestureRecognizerStateBegan){
-        _songsListImageView.image = [StyleKit imageOfSongsListIconWithFrame:_songsListImageView.bounds color:StyleKit.yellow1];
+        _songsListImageView.tintColor = DesignTokens.yellow1;
     }
 }
 
@@ -92,14 +94,14 @@
     if (_trackName == nil) {
         _trackName = [TypeOnView new];
         [self addSubview:_trackName];
-        _trackName.label.textColor = StyleKit.yellow1;
+        _trackName.label.textColor = DesignTokens.yellow1;
     }
     _trackName.frame = topLeftLabelFrame;
     
     if (_trackKey == nil) {
         _trackKey = [TypeOnView new];
         [self addSubview:_trackKey];
-        _trackKey.label.textColor = StyleKit.yellow1;
+        _trackKey.label.textColor = DesignTokens.yellow1;
         [_trackKey setRightAlignment];
     }
     _trackKey.frame = topRightLabelFrame;
@@ -112,14 +114,14 @@
     if (_trackName == nil) {
         _trackName = [UILabel new];
         [self addSubview:_trackName];
-        _trackName.textColor = StyleKit.yellow1;
+        _trackName.textColor = DesignTokens.yellow1;
     }
     _trackName.frame = topLeftLabelFrame;
     
     if (_trackKey == nil) {
         _trackKey = [UILabel new];
         [self addSubview:_trackKey];
-        _trackKey.textColor = StyleKit.gray1;
+        _trackKey.textColor = DesignTokens.gray1;
         _trackKey.textAlignment = NSTextAlignmentRight;
     }
     _trackKey.frame = topRightLabelFrame;
@@ -129,7 +131,7 @@
         _typeOnView = [TypeOnView new];
         _typeOnView.alpha = 0;
         [self addSubview:_typeOnView];
-        _typeOnView.label.textColor = StyleKit.yellow1;
+        _typeOnView.label.textColor = DesignTokens.yellow1;
     }
     _typeOnView.frame = topLeftLabelFrame;
     */
@@ -187,11 +189,11 @@
 
 - (void) setIsPlaying:(BOOL)isPlaying {
     if (isPlaying) {
-        _trackName.textColor = StyleKit.yellow1;
-        _trackKey.textColor = StyleKit.yellow1;
+        _trackName.textColor = DesignTokens.yellow1;
+        _trackKey.textColor = DesignTokens.yellow1;
     } else {
-        _trackName.textColor = StyleKit.gray1;
-        _trackKey.textColor = StyleKit.gray1;
+        _trackName.textColor = DesignTokens.gray1;
+        _trackKey.textColor = DesignTokens.gray1;
     }
 }
 
@@ -219,12 +221,12 @@
 }
 
 - (void) setButtonsActive {
-    _songsListImageView.image = [StyleKit imageOfSongsListIconWithFrame:_songsListImageView.bounds color:StyleKit.yellow1];
+    _songsListImageView.tintColor = DesignTokens.yellow1;
 
 }
 
 - (void) setButtonsNormal {
-    _songsListImageView.image = [StyleKit imageOfSongsListIconWithFrame:_songsListImageView.bounds color:StyleKit.gray0];
+    _songsListImageView.tintColor = DesignTokens.gray0;
 
 }
 

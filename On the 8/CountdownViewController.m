@@ -9,7 +9,6 @@
 #import "CountdownViewController.h"
 #import "MIDIStatusView.h"
 #import "MIDIHelpViewController.h"
-#import "StyleKit.h"
 #import "HideSongSegue.h"
 #import "SongsTableViewController.h"
 #import "SongDetailTableViewController.h"
@@ -51,21 +50,21 @@
     [[PGMidiSession sharedSession] performBlockOnMainThread:^{ [self onNewBar]; } quantizedToInterval:1 repeat:YES];
     //[[PGMidiSession sharedSession] performBlockOnMainThread:^{ [self onNewBeat]; } quantizedToInterval:.25 repeat:YES];
     
-    // Help button
-    CGRect helpFrame = CGRectMake(0, 0, 44.f, 44.f);
-    UIImage *helpImageNormal = [StyleKit imageOfHelpIconOutlineWithFrame:helpFrame color:StyleKit.gray1];
-    UIImage *helpImageHighlighted = [StyleKit imageOfHelpIconFilledWithFrame:helpFrame color:StyleKit.red];
-    [_helpButton setImage:helpImageNormal forState:UIControlStateNormal];
-    [_helpButton setImage:helpImageHighlighted forState:UIControlStateHighlighted];
+    // Help button (SF Symbol)
+    UIImageSymbolConfiguration *helpConfig = [UIImageSymbolConfiguration configurationWithPointSize:24 weight:UIImageSymbolWeightMedium];
+    UIImage *helpNormal = [[UIImage systemImageNamed:@"questionmark.circle" withConfiguration:helpConfig] imageWithTintColor:DesignTokens.gray1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    UIImage *helpHighlighted = [[UIImage systemImageNamed:@"questionmark.circle.fill" withConfiguration:helpConfig] imageWithTintColor:DesignTokens.red renderingMode:UIImageRenderingModeAlwaysOriginal];
+    [_helpButton setImage:helpNormal forState:UIControlStateNormal];
+    [_helpButton setImage:helpHighlighted forState:UIControlStateHighlighted];
     _helpButton.layer.opacity = 0;
     _timeSinceMIDIConnection = CACurrentMediaTime();
-    
-    // Settings button
-    CGRect settingsFrame = _settingsButton.bounds;
-    UIImage *settingsImageNormal = [StyleKit imageOfSongsListIconWithFrame:settingsFrame color:StyleKit.gray1];
-    UIImage *settingsImageHighlighted = [StyleKit imageOfSongsListIconWithFrame:settingsFrame color:StyleKit.yellow1];
-    [_settingsButton setImage:settingsImageNormal forState:UIControlStateNormal];
-    [_settingsButton setImage:settingsImageHighlighted forState:UIControlStateHighlighted];
+
+    // Settings button (SF Symbol)
+    UIImageSymbolConfiguration *settingsConfig = [UIImageSymbolConfiguration configurationWithPointSize:24 weight:UIImageSymbolWeightMedium];
+    UIImage *settingsNormal = [[UIImage systemImageNamed:@"list.bullet" withConfiguration:settingsConfig] imageWithTintColor:DesignTokens.gray1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    UIImage *settingsHighlighted = [[UIImage systemImageNamed:@"list.bullet" withConfiguration:settingsConfig] imageWithTintColor:DesignTokens.yellow1 renderingMode:UIImageRenderingModeAlwaysOriginal];
+    [_settingsButton setImage:settingsNormal forState:UIControlStateNormal];
+    [_settingsButton setImage:settingsHighlighted forState:UIControlStateHighlighted];
 
     // Timer
     [_timerView hideTimer:NO];
