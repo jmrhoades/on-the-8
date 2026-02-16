@@ -394,11 +394,11 @@
                                 </subviews>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite" />
                                 <constraints>
-                                    <constraint firstItem="C3Q-ai-I3x" firstAttribute="leading" secondItem="dBt-l7-xnj" secondAttribute="leading" id="7nl-SP-ckf" />
+                                    <constraint firstItem="C3Q-ai-I3x" firstAttribute="leading" secondItem="dBt-l7-xnj" secondAttribute="leading" constant="16" id="7nl-SP-ckf" />
                                     <constraint firstItem="kio-6s-PpM" firstAttribute="top" secondItem="dBt-l7-xnj" secondAttribute="top" id="Lxm-fo-vBO" />
                                     <constraint firstAttribute="height" constant="48" id="YTd-Cr-cRz" />
                                     <constraint firstItem="C3Q-ai-I3x" firstAttribute="top" secondItem="dBt-l7-xnj" secondAttribute="top" id="izj-5d-A4g" />
-                                    <constraint firstAttribute="trailing" secondItem="kio-6s-PpM" secondAttribute="trailing" id="ryt-Hl-2lQ" />
+                                    <constraint firstAttribute="trailing" secondItem="kio-6s-PpM" secondAttribute="trailing" constant="16" id="ryt-Hl-2lQ" />
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1wc-cd-B3d" userLabel="Bottom Buttons">
@@ -437,8 +437,8 @@
                                 <constraints>
                                     <constraint firstAttribute="height" constant="48" id="2Fj-jp-kYN" />
                                     <constraint firstAttribute="bottom" secondItem="8gP-0j-mC7" secondAttribute="bottom" id="86H-w3-yF3" />
-                                    <constraint firstItem="NWW-H5-gyw" firstAttribute="leading" secondItem="1wc-cd-B3d" secondAttribute="leading" id="VpV-hA-Rxl" />
-                                    <constraint firstAttribute="trailing" secondItem="8gP-0j-mC7" secondAttribute="trailing" id="gpr-zI-YoL" />
+                                    <constraint firstItem="NWW-H5-gyw" firstAttribute="leading" secondItem="1wc-cd-B3d" secondAttribute="leading" constant="16" id="VpV-hA-Rxl" />
+                                    <constraint firstAttribute="trailing" secondItem="8gP-0j-mC7" secondAttribute="trailing" constant="16" id="gpr-zI-YoL" />
                                     <constraint firstAttribute="bottom" secondItem="NWW-H5-gyw" secondAttribute="bottom" id="qqr-4j-hNt" />
                                 </constraints>
                             </view>

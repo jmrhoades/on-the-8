@@ -15,7 +15,7 @@
 - (void) awakeFromNib {
     [super awakeFromNib];
 
-    self.backgroundColor = [UIColor blackColor];
+    self.backgroundColor = [UIColor secondarySystemBackgroundColor];
 
     // Continuous ("squircle") rounded corners matching the device screen shape.
     // The radius is set once here; as the cell resizes the clipping scales naturally.
@@ -270,8 +270,8 @@
         self->_bpmLabel.transform           = CGAffineTransformMakeScale(scaleFactor, scaleFactor);
 
         self->_ccLabel.alpha = self->_isFocussed ? 0.0 : 1.0;
-        self->_timerLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
-        self->_bpmLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
+        self->_timerLabel.alpha = 0.0;  // toolbar shows timer when focused
+        self->_bpmLabel.alpha = 0.0;    // toolbar shows BPM when focused
         self->_titleField.alpha = self->_isFocussed ? 0.0 : 1.0;
         self->_keyField.alpha = self->_isFocussed ? 0.0 : 1.0;
         self->_titleLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
@@ -279,30 +279,30 @@
         self->_barCountLabel.alpha = self->_isFocussed ? 0.0 : 1.0;
 
     }];
-    
+
     if (_isFocussed) {
-        
+
         CGPoint contentOffset = CGPointMake(0, 0);
         [_barCountScrollView setContentOffset:contentOffset animated:YES];
         [_numbersScrollView setContentOffset:contentOffset animated:NO];
         [_circleProgressView setVisible:YES animated:YES];
         if (_isMIDIConnected) {
-            
+
             [_circleProgressView setMIDIConnectedNoAnimation];
             if (_numbersView.activeNumber == nil) {
                 [_numbersView showNumber:0 withDuration:0];
             }
             contentOffset = CGPointMake(_numbersScrollView.bounds.size.width, 0);
             [_numbersScrollView setContentOffset:contentOffset animated:NO];
-            
+
         } else {
             [_midiStatusView setWaitingForMIDI];
             [_circleProgressView setWaitingForMIDI];
         }
         _barCountScrollView.userInteractionEnabled = NO;
-        
+
     } else {
-        
+
         CGPoint contentOffset = CGPointMake(0, _barCountScrollView.bounds.size.height);
         [_barCountScrollView setContentOffset:contentOffset animated:YES];
         [_circleProgressView setVisible:NO animated:YES];
@@ -323,8 +323,8 @@
     [UIView animateWithDuration:duration animations:^{
 
         self->_ccLabel.alpha = self->_isFocussed ? 0.0 : 1.0;
-        self->_timerLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
-        self->_bpmLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
+        self->_timerLabel.alpha = 0.0;  // toolbar shows timer when focused
+        self->_bpmLabel.alpha = 0.0;    // toolbar shows BPM when focused
         self->_titleField.alpha = self->_isFocussed ? 0.0 : 1.0;
         self->_keyField.alpha = self->_isFocussed ? 0.0 : 1.0;
         self->_titleLabel.alpha = self->_isFocussed ? 1.0 : 0.0;
@@ -474,18 +474,20 @@
     _startTime = CACurrentMediaTime();
     _timerLabel.text = @"00:00";
     [self updateTimer];
-    
+
     if (_updateElapsedTimeTimer != nil) {
         [_updateElapsedTimeTimer invalidate];
         _updateElapsedTimeTimer = nil;
     }
     _updateElapsedTimeTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(updateTimer) userInfo:nil repeats:YES];
-    
+
     _timerLabel.textColor = DesignTokens.yellow1;
     _keyLabel.textColor = DesignTokens.yellow1;
     _titleLabel.textColor = DesignTokens.yellow1;
     _bpmLabel.textColor = DesignTokens.yellow1;
-    
+
+    [_viewController updateToolbarTimerText:@"00:00" color:DesignTokens.yellow1];
+    [_viewController updateToolbarBPMColor:DesignTokens.yellow1];
 }
 
 - (void) stopTimer {
@@ -493,16 +495,20 @@
 
     [_updateElapsedTimeTimer invalidate];
     _updateElapsedTimeTimer = nil;
-    
+
     _timerLabel.textColor = DesignTokens.gray1;
     _keyLabel.textColor = DesignTokens.gray1;
     _titleLabel.textColor = DesignTokens.gray1;
     _bpmLabel.textColor = DesignTokens.gray1;
+
+    [_viewController updateToolbarTimerText:nil color:DesignTokens.gray1];
+    [_viewController updateToolbarBPMColor:DesignTokens.gray1];
 }
 
 - (void) resetTimer {
     _startTime = CACurrentMediaTime();
     _timerLabel.text = @"00:00";
+    [_viewController updateToolbarTimerText:@"00:00" color:nil];
 }
 
 - (void) updateTimer {
@@ -515,7 +521,8 @@
     NSString * strdate = [formatter stringFromDate:date];
     _timerLabel.textColor = DesignTokens.yellow1;
     _timerLabel.text = strdate;
-    
+    [_viewController updateToolbarTimerText:strdate color:DesignTokens.yellow1];
+
     /*
     NSMutableAttributedString *string = [[NSMutableAttributedString alloc] initWithString:strdate];
     NSRange selectedRange = NSMakeRange(2, 1);

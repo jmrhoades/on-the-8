@@ -58,6 +58,14 @@ static NSString * const SongCellIdentifier = @"SongCell";
 
 @property (strong, nonatomic) CABTMIDILocalPeripheralViewController *localPeripheralViewController;
 
+@property (strong, nonatomic) UIBarButtonItem *deleteBarButton;
+
+@property (strong, nonatomic) NSArray *listToolbarItems;
+@property (strong, nonatomic) NSArray *focusedToolbarItems;
+@property (strong, nonatomic) NSArray *waitingToolbarItems;
+
+@property (strong, nonatomic) UILabel *toolbarTimerLabel;
+@property (strong, nonatomic) UILabel *toolbarBPMLabel;
 
 - (IBAction)onDeleteSongTap:(id)sender;
 - (IBAction)onAddSongTap:(id)sender;
@@ -69,33 +77,77 @@ static NSString * const SongCellIdentifier = @"SongCell";
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.view.backgroundColor = DesignTokens.cellBgColor;
-    self.navigationController.view.backgroundColor = [UIColor blackColor];
-    
-    // Set Up Top Buttons (SF Symbols)
-    UIImageSymbolConfiguration *btnConfig = [UIImageSymbolConfiguration configurationWithPointSize:16 weight:UIImageSymbolWeightMedium];
+    self.view.backgroundColor = [UIColor systemBackgroundColor];
+    self.navigationController.view.backgroundColor = [UIColor systemBackgroundColor];
 
-    UIImage *deleteNormal = [[UIImage systemImageNamed:@"trash" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.gray1 renderingMode:UIImageRenderingModeAlwaysOriginal];
-    UIImage *deleteHighlighted = [[UIImage systemImageNamed:@"trash" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.red renderingMode:UIImageRenderingModeAlwaysOriginal];
-    [_deleteButton setImage:deleteNormal forState:UIControlStateNormal];
-    [_deleteButton setImage:deleteHighlighted forState:UIControlStateHighlighted];
+    // Hide legacy storyboard button containers
+    _topButtons.hidden = YES;
+    _bottomButtons.hidden = YES;
 
-    UIImage *addNormal = [[UIImage systemImageNamed:@"plus" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.yellow1 renderingMode:UIImageRenderingModeAlwaysOriginal];
-    UIImage *addHighlighted = [[UIImage systemImageNamed:@"plus" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.gray1 renderingMode:UIImageRenderingModeAlwaysOriginal];
-    [_addButton setImage:addNormal forState:UIControlStateNormal];
-    [_addButton setImage:addHighlighted forState:UIControlStateHighlighted];
+    // Toolbar items — three sets that morph via Liquid Glass
+    UIColor *labelTint = DesignTokens.gray1;
+    UIFont *toolbarFont = [UIFont monospacedDigitSystemFontOfSize:17 weight:UIFontWeightRegular];
 
-    // Set Up Bottom Buttons (SF Symbols)
-    UIImage *infoNormal = [[UIImage systemImageNamed:@"questionmark.circle" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.gray1 renderingMode:UIImageRenderingModeAlwaysOriginal];
-    UIImage *infoHighlighted = [[UIImage systemImageNamed:@"questionmark.circle.fill" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.gray1 renderingMode:UIImageRenderingModeAlwaysOriginal];
-    [_infoButton setImage:infoNormal forState:UIControlStateNormal];
-    [_infoButton setImage:infoHighlighted forState:UIControlStateHighlighted];
+    UIBarButtonItem *infoItem = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"questionmark.circle"]
+                                                                style:UIBarButtonItemStylePlain
+                                                               target:self
+                                                               action:@selector(onInfoTap:)];
+    UIBarButtonItem *flexSpace = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace
+                                                                              target:nil
+                                                                              action:nil];
+    _deleteBarButton = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"trash"]
+                                                        style:UIBarButtonItemStylePlain
+                                                       target:self
+                                                       action:@selector(onDeleteSongTap:)];
+    UIBarButtonItem *midiItem = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"antenna.radiowaves.left.and.right"]
+                                                                style:UIBarButtonItemStylePlain
+                                                               target:self
+                                                               action:@selector(onBluetoothStatusBtn:)];
+    UIBarButtonItem *addItem = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"plus"]
+                                                               style:UIBarButtonItemStylePlain
+                                                              target:self
+                                                              action:@selector(onAddSongTap:)];
 
-    UIImage *midiNormal = [[UIImage systemImageNamed:@"antenna.radiowaves.left.and.right" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.gray2 renderingMode:UIImageRenderingModeAlwaysOriginal];
-    UIImage *midiHighlighted = [[UIImage systemImageNamed:@"antenna.radiowaves.left.and.right" withConfiguration:btnConfig] imageWithTintColor:DesignTokens.yellow1 renderingMode:UIImageRenderingModeAlwaysOriginal];
-    [_MIDIButton setImage:midiNormal forState:UIControlStateNormal];
-    [_MIDIButton setImage:midiHighlighted forState:UIControlStateHighlighted];
-    
+    // Label items — hidesSharedBackground removes the Liquid Glass pill
+    _toolbarTimerLabel = [[UILabel alloc] init];
+    _toolbarTimerLabel.font = toolbarFont;
+    _toolbarTimerLabel.textColor = labelTint;
+    _toolbarTimerLabel.text = @"00:00";
+    UIBarButtonItem *timerItem = [[UIBarButtonItem alloc] initWithCustomView:_toolbarTimerLabel];
+    timerItem.hidesSharedBackground = YES;
+
+    _toolbarBPMLabel = [[UILabel alloc] init];
+    _toolbarBPMLabel.font = toolbarFont;
+    _toolbarBPMLabel.textColor = labelTint;
+    _toolbarBPMLabel.text = @"";
+    UIBarButtonItem *bpmItem = [[UIBarButtonItem alloc] initWithCustomView:_toolbarBPMLabel];
+    bpmItem.hidesSharedBackground = YES;
+
+    UILabel *waitingLabel = [[UILabel alloc] init];
+    waitingLabel.font = [UIFont systemFontOfSize:15 weight:UIFontWeightRegular];
+    waitingLabel.textColor = DesignTokens.gray2;
+    waitingLabel.text = @"Waiting for connection";
+    UIBarButtonItem *waitingItem = [[UIBarButtonItem alloc] initWithCustomView:waitingLabel];
+    waitingItem.hidesSharedBackground = YES;
+
+    _listToolbarItems = @[infoItem, flexSpace, _deleteBarButton, midiItem, addItem];
+    _waitingToolbarItems = @[infoItem, flexSpace, waitingItem];
+    _focusedToolbarItems = @[timerItem, flexSpace, bpmItem];
+
+    self.toolbarItems = _listToolbarItems;
+    [self.navigationController setToolbarHidden:NO animated:NO];
+
+    // Remove the toolbar's own glass background/blur
+    UIToolbarAppearance *tbAppearance = [[UIToolbarAppearance alloc] init];
+    [tbAppearance configureWithTransparentBackground];
+    tbAppearance.backgroundEffect = nil;
+    tbAppearance.backgroundColor = nil;
+    tbAppearance.shadowColor = nil;
+    self.navigationController.toolbar.standardAppearance = tbAppearance;
+    self.navigationController.toolbar.compactAppearance = tbAppearance;
+    self.navigationController.toolbar.scrollEdgeAppearance = tbAppearance;
+    self.navigationController.toolbar.compactScrollEdgeAppearance = tbAppearance;
+
     // Get saved song list
     self.dataStore = [SongsDataStore shared];
     _songsList = [self.dataStore legacySongsList];
@@ -112,10 +164,6 @@ static NSString * const SongCellIdentifier = @"SongCell";
     _backgroundImageView.contentMode = UIViewContentModeCenter;
     _backgroundImageView.alpha = 1;
 
-    // Place buttons behind the collection view so they are revealed
-    // naturally as cells scale down, rather than fading in on top.
-    [self.view bringSubviewToFront:_songsCollectionView];
-    
     // Bar Count Options
     _barCountPickerTitles = @[@"4", @"8", @"16", @"24", @"32", @"40", @"48", @"56", @"64"];
     
@@ -160,8 +208,7 @@ static NSString * const SongCellIdentifier = @"SongCell";
     SongViewCell *cell = (SongViewCell *)[_songsCollectionView cellForItemAtIndexPath:indexPath];
     
     [UIView animateWithDuration:0.2f delay:0.0f options:UIViewAnimationOptionCurveEaseInOut animations:^{
-        self->_topButtons.alpha = 0;
-        self->_bottomButtons.alpha = 0;
+        self.navigationController.toolbar.alpha = 0;
         cell.barCountPicker.alpha = 0;
         cell.barCountLabel.alpha = 0;
 
@@ -208,8 +255,7 @@ static NSString * const SongCellIdentifier = @"SongCell";
     SongViewCell *cell = (SongViewCell *)[_songsCollectionView cellForItemAtIndexPath:indexPath];
     
     [UIView animateWithDuration:0.2f delay:0.0f options:UIViewAnimationOptionCurveEaseInOut animations:^{
-        self->_topButtons.alpha = 1.0f;
-        self->_bottomButtons.alpha = 1.0f;
+        self.navigationController.toolbar.alpha = 1;
         cell.barCountPicker.alpha = 0.0f;
         cell.ccEditingLabel.alpha = 0.0f;
         NSUInteger l = self->_songsList.count;
@@ -258,6 +304,10 @@ static NSString * const SongCellIdentifier = @"SongCell";
     [self dismissViewControllerAnimated:YES completion:NULL];
 }
 
+- (void)onInfoTap:(id)sender {
+    [self performSegueWithIdentifier:@"SegueToAbout" sender:sender];
+}
+
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     //NSLog(@"Segue ID: %@", segue.identifier);
     
@@ -277,6 +327,7 @@ static NSString * const SongCellIdentifier = @"SongCell";
     [self.navigationController pushViewController:_localPeripheralViewController animated:YES];
     _isBluetoothConnectionsVisible = YES;
 }
+
 
 
 - (void) initMIDI {
@@ -366,37 +417,24 @@ static NSString * const SongCellIdentifier = @"SongCell";
 }
 
 - (void) updateButtonStates {
-    CGFloat deleteButtonAlpha = 1.0;
-    CGFloat bgImageAlpha = 0.0;
-    if (_songsList.count > 0) {
-        [_deleteButton setEnabled:YES];
-    } else {
-        [_deleteButton setEnabled:NO];
-        deleteButtonAlpha = 0;
-        bgImageAlpha = 1.0;
-    }
+    BOOL hasSongs = _songsList.count > 0;
+    _deleteBarButton.enabled = hasSongs;
     [UIView animateWithDuration:0.33 animations:^{
-        self->_deleteButton.alpha = deleteButtonAlpha;
-        self->_backgroundImageView.alpha = bgImageAlpha;
+        self->_backgroundImageView.alpha = hasSongs ? 0.0 : 1.0;
     }];
 }
 
 - (void) updateCornerButtons {
     [self.view sendSubviewToBack:_backgroundImageView];
-
     if (_isFocussed) {
-        // Focused mode: collection view in front, buttons hidden behind it
-        [self.view bringSubviewToFront:_songsCollectionView];
+        if (_isMIDIConnected) {
+            [self setToolbarItems:_focusedToolbarItems animated:YES];
+        } else {
+            [self setToolbarItems:_waitingToolbarItems animated:YES];
+        }
     } else {
-        // Panel mode: bring buttons in front so they are tappable
-        [self.view bringSubviewToFront:_topButtons];
-        [self.view bringSubviewToFront:_bottomButtons];
+        [self setToolbarItems:_listToolbarItems animated:YES];
     }
-
-    [UIView animateWithDuration:0.33 animations:^{
-        self->_topButtons.alpha = self->_isFocussed ? 0 : 1;
-        self->_bottomButtons.alpha = self->_isFocussed ? 0 : 1;
-    }];
 }
 
 - (NSNumber *) getFirstAvailableCC {
@@ -456,6 +494,10 @@ static NSString * const SongCellIdentifier = @"SongCell";
         hasChangedState = YES;
     }
     _isMIDIConnected = isConnected;
+
+    if (hasChangedState) {
+        [self updateCornerButtons];
+    }
     
     NSIndexPath *indexPath = [NSIndexPath indexPathForItem:_selectedItem inSection:0];
     SongViewCell *cell = (SongViewCell *)[_songsCollectionView cellForItemAtIndexPath:indexPath];
@@ -533,6 +575,8 @@ static NSString * const SongCellIdentifier = @"SongCell";
 
 - (void) viewWillAppear:(BOOL)animated {
     self.navigationController.navigationBarHidden = YES;
+    self.navigationController.toolbar.alpha = 1;
+    [self updateCornerButtons];
     _isBluetoothConnectionsVisible = NO;
 }
 
@@ -573,8 +617,10 @@ static NSString * const SongCellIdentifier = @"SongCell";
         int roundedBPM = round(bpm);
         NSIndexPath *indexPath = [NSIndexPath indexPathForItem:_selectedItem inSection:0];
         SongViewCell *cell = (SongViewCell *)[_songsCollectionView cellForItemAtIndexPath:indexPath];
-        cell.bpmLabel.text = [NSString stringWithFormat:@"%i", roundedBPM];
-        
+        NSString *bpmText = [NSString stringWithFormat:@"%i", roundedBPM];
+        cell.bpmLabel.text = bpmText;
+        _toolbarBPMLabel.text = bpmText;
+
         _transitionTime = 60/bpm;
         if (_transitionTime < 0.3) {
             _transitionTime = 0.3;
@@ -989,11 +1035,27 @@ static NSString * const SongCellIdentifier = @"SongCell";
 - (IBAction)onAddSongTap:(id)sender {
     //NSLog(@"onAddSongTap");
     [self createNewSong];
-    
+
     [_songsCollectionView insertItemsAtIndexPaths:@[[NSIndexPath indexPathForItem:_selectedItem inSection:0]]];
     [self scrollToItem:_selectedItem animated:YES];
     [self updateButtonStates];
     [_songsCollectionView selectItemAtIndexPath:[NSIndexPath indexPathForItem:_selectedItem inSection:0] animated:YES scrollPosition:UICollectionViewScrollPositionNone];
+}
+
+
+#pragma mark - Toolbar Label Sync
+
+- (void)updateToolbarTimerText:(NSString *)text color:(UIColor *)color {
+    if (text) {
+        _toolbarTimerLabel.text = text;
+    }
+    if (color) {
+        _toolbarTimerLabel.textColor = color;
+    }
+}
+
+- (void)updateToolbarBPMColor:(UIColor *)color {
+    _toolbarBPMLabel.textColor = color;
 }
 
 

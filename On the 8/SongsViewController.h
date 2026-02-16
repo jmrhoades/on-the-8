@@ -28,4 +28,7 @@
 - (void) startCCEdit;
 - (void) endCCEdit;
 
+- (void) updateToolbarTimerText:(NSString *)text color:(UIColor *)color;
+- (void) updateToolbarBPMColor:(UIColor *)color;
+
 @end
