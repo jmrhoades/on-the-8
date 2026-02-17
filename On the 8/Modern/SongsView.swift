@@ -136,6 +136,9 @@ struct SongsView: View {
                     },
                     onEditingChanged: { editing in
                         isEditingField = editing
+                    },
+                    onAccentColorChanged: { color in
+                        store.updateSongAccentColor(id: song.id, color: color)
                     }
                 )
                     .frame(width: isSelected ? availW : listW,

@@ -62,6 +62,13 @@ final class SongsObservableStore: ObservableObject {
         persist()
     }
 
+    func updateSongAccentColor(id: UUID, color: AccentColor) {
+        guard let index = songs.firstIndex(where: { $0.id == id }) else { return }
+        songs[index].accentColor = color
+        songs[index].updatedAt = Date()
+        persist()
+    }
+
     func indexForControlChange(_ value: Int) -> Int? {
         songs.firstIndex { $0.controlChange == value }
     }

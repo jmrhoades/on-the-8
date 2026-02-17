@@ -16,6 +16,7 @@ struct SongCardView: View {
     @ObservedObject var clock: MIDIClockState
     var onFieldCommit: ((_ title: String?, _ key: String?) -> Void)?
     var onEditingChanged: ((Bool) -> Void)?
+    var onAccentColorChanged: ((AccentColor) -> Void)?
 
     @State private var editTitle = ""
     @State private var editKey = ""
@@ -141,7 +142,7 @@ struct SongCardView: View {
     private var bottomToolbar: some View {
         HStack {
             ZStack(alignment: .leading) {
-                Text("CC1: \(song.controlChange)")
+                Text("CC \(song.controlChange)")
                     .font(Self.labelFont)
                     .foregroundStyle(accentColor)
                     .opacity(isFocused ? 0 : 1)
@@ -157,11 +158,7 @@ struct SongCardView: View {
             Spacer()
 
             ZStack(alignment: .trailing) {
-                let barIdx = Int(song.barCount) ?? 0
-                let barVal = SongsObservableStore.barCountValue(forIndex: barIdx)
-                Text("\(barVal)")
-                    .font(Self.labelFont)
-                    .foregroundStyle(Color(uiColor: .quaternaryLabel))
+                accentColorPicker
                     .opacity(isFocused ? 0 : 1)
 
                 Text(clock.bpm > 0 ? "\(clock.bpm)" : "")
@@ -175,6 +172,27 @@ struct SongCardView: View {
         .padding(.horizontal, 24)
         .frame(maxWidth: .infinity)
         .frame(height: 96)
+    }
+
+    // MARK: - Accent Color Picker
+
+    private var accentColorPicker: some View {
+        Menu {
+            ForEach(AccentColor.allCases, id: \.self) { color in
+                Button {
+                    onAccentColorChanged?(color)
+                } label: {
+                    Label(color.displayName, systemImage: song.accentColor == color ? "checkmark.circle.fill" : "circle.fill")
+                        .tint(Color(uiColor: color.tier1))
+                }
+            }
+        } label: {
+            Circle()
+                .fill(Color(uiColor: song.accentColor.tier1))
+                .frame(width: 16, height: 16)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
     }
 
     // MARK: - Helpers
