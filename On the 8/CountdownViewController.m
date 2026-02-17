@@ -11,7 +11,6 @@
 #import "MIDIHelpViewController.h"
 #import "HideSongSegue.h"
 #import "SongsTableViewController.h"
-#import "SongDetailTableViewController.h"
 #import "On_the_8-Swift.h"
 
 @interface CountdownViewController ()
@@ -465,64 +464,6 @@
     }];
 }
 
-- (IBAction)showNewSongDetail:(id)sender {
-    
-    //UIViewController *vc = (UIViewController *)sender;
-    
-    [UIView animateWithDuration:0.5 animations:^{
-        self->_songsTableView.view.alpha = 0;
-    } completion:^(BOOL finished) {
-        self->_songsTableView.view.hidden = YES;
-    }];
-
-    SongDetailTableViewController *viewController = [self.storyboard instantiateViewControllerWithIdentifier:@"SongDetailsTableViewController"];
-    [self addChildViewController:viewController];
-    [self.view addSubview:viewController.view];
-    [viewController didMoveToParentViewController:self];
-}
-
-- (IBAction)hideNewSongDetail:(id)sender {
-    
-    _songsTableView.view.hidden = NO;
-    _songsTableView.view.alpha = 0;
-    
-    
-    UIViewController *vc = (UIViewController *)sender;
-    [UIView animateWithDuration:0.75 delay:0.25 options:0 animations:^{
-        vc.view.layer.opacity = 0;
-    } completion:^(BOOL finished) {
-        [vc didMoveToParentViewController:nil];
-        [vc removeFromParentViewController];
-        [vc.view removeFromSuperview];
-    }];
-    
-    
-    /*
-    [UIView animateWithDuration:1.0 delay:0
-         usingSpringWithDamping:0.9 initialSpringVelocity:50.0f
-                        options:0 animations:^{
-                            vc.view.layer.transform = CATransform3DTranslate(CATransform3DIdentity, 0.f, 120.f, 0.f);
-                            vc.view.layer.opacity = 0;
-                            
-                        } completion:^(BOOL finished) {
-                            [vc didMoveToParentViewController:nil];
-                            [vc removeFromParentViewController];
-                            [vc.view removeFromSuperview];
-                        }];
-
-    */
-
-    [_songsTableView.tableView reloadData];
-    [UIView animateWithDuration:0.5 delay:0.25 options:0 animations:^{
-        self->_songsTableView.view.alpha = 1;
-    } completion:^(BOOL finished) {
-        //UIViewController *vc = (UIViewController *)sender;
-        //[vc didMoveToParentViewController:nil];
-        //[vc removeFromParentViewController];
-        //[vc.view removeFromSuperview];
-    }] ;
-    
-}
 
 - (void) setState:(NSString *)state {
     

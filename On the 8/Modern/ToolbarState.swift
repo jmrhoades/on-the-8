@@ -33,9 +33,19 @@ public final class ToolbarState: NSObject, ObservableObject {
 
     public var isToolbarVisible: Bool = true { didSet { objectWillChange.send() } }
 
+    // MARK: - Song detail sheet
+
+    /// Set by ObjC when user taps a song cell in list mode; SwiftUI presents the edit sheet.
+    public var editingSong: SongRecordBridge? {
+        didSet { objectWillChange.send() }
+    }
+
+    /// Triggers the song detail sheet in create mode.
+    public var showSongDetail: Bool = false { didSet { objectWillChange.send() } }
+
     // MARK: - Action callbacks (set by ObjC VC, called from SwiftUI)
 
     public var onDeleteTap: (() -> Void)?
     public var onMIDITap: (() -> Void)?
-    public var onAddTap: (() -> Void)?
+    public var onSongsChanged: (() -> Void)?
 }

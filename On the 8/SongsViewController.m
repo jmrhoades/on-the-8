@@ -82,8 +82,17 @@ static NSString * const SongCellIdentifier = @"SongCell";
     _toolbarState.onMIDITap = ^{
         [weakSelf onBluetoothStatusBtn:nil];
     };
-    _toolbarState.onAddTap = ^{
-        [weakSelf onAddSongTap:nil];
+    _toolbarState.onSongsChanged = ^{
+        __strong typeof(weakSelf) strongSelf = weakSelf;
+        if (!strongSelf) return;
+        strongSelf->_songsList = [strongSelf.dataStore legacySongsList];
+        [strongSelf->_songsCollectionView reloadData];
+        if (strongSelf->_songsList.count > 0) {
+            NSUInteger lastItem = strongSelf->_songsList.count - 1;
+            strongSelf->_selectedItem = lastItem;
+            [strongSelf scrollToItem:lastItem animated:YES];
+        }
+        [strongSelf updateButtonStates];
     };
 
     // Get saved song list
@@ -756,6 +765,10 @@ static NSString * const SongCellIdentifier = @"SongCell";
         _isFocussed = NO;
         _songsCollectionView.scrollEnabled = YES;
     } else {
+        // Open edit sheet for the tapped song
+        NSDictionary *song = [_songsList objectAtIndex:indexPath.row];
+        SongRecordBridge *bridge = [[SongRecordBridge alloc] initWithDictionary:song];
+        _toolbarState.editingSong = bridge;
         layout.fullscreen = YES;
         _isFocussed = YES;
         _songsCollectionView.scrollEnabled = NO;

@@ -23,6 +23,7 @@
 		B1C2D3E4F5060001A0000003 /* SongsViewControllerRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000003 /* SongsViewControllerRepresentable.swift */; };
 		B1C2D3E4F5060001A0000004 /* AppRootFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000004 /* AppRootFactory.swift */; };
 		B1C2D3E4F5060001A0000005 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000005 /* AboutView.swift */; };
+		B1C2D3E4F5060001A0000006 /* SongDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5060002A0000006 /* SongDetailView.swift */; };
 		9E134F7D65B948A4A0033DCC /* On_the_8Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = D0385A9719CCC18000E33B6C /* On_the_8Tests.m */; };
 		D001AD031A6573FB005686D9 /* NumbersLabelView.m in Sources */ = {isa = PBXBuildFile; fileRef = D001AD021A6573FB005686D9 /* NumbersLabelView.m */; };
 		D00C3ABA1B7BD2CD001DF657 /* MIDIConnectionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D00C3AB91B7BD2CD001DF657 /* MIDIConnectionsViewController.m */; };
@@ -35,7 +36,6 @@
 		D03573B81A00A0F000B8B0CF /* MIDIStatusView.m in Sources */ = {isa = PBXBuildFile; fileRef = D03573B71A00A0F000B8B0CF /* MIDIStatusView.m */; };
 		D03573BA1A01CCB300B8B0CF /* BryantPro-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = D03573B91A01CCB300B8B0CF /* BryantPro-Regular.otf */; };
 		D0367D171A7EB48B00B8B63C /* AKPickerView.m in Sources */ = {isa = PBXBuildFile; fileRef = D0367D161A7EB48B00B8B63C /* AKPickerView.m */; };
-		D0367D1A1A7EB8E400B8B63C /* SongDetailPickerTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D0367D191A7EB8E400B8B63C /* SongDetailPickerTableViewCell.m */; };
 		D0367D1D1A7F146000B8B63C /* ActionTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D0367D1C1A7F146000B8B63C /* ActionTableViewCell.m */; };
 		D0385A7E19CCC18000E33B6C /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = D0385A7D19CCC18000E33B6C /* main.m */; };
 		D0385A8119CCC18000E33B6C /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = D0385A8019CCC18000E33B6C /* AppDelegate.m */; };
@@ -48,8 +48,6 @@
 		D0385AB119CCC36900E33B6C /* PGMidiMessage.m in Sources */ = {isa = PBXBuildFile; fileRef = D0385AAB19CCC36900E33B6C /* PGMidiMessage.m */; };
 		D0385AB219CCC36900E33B6C /* PGMidiSession.mm in Sources */ = {isa = PBXBuildFile; fileRef = D0385AAD19CCC36900E33B6C /* PGMidiSession.mm */; };
 		D03ED1421A789F7700EE207A /* HideSongSegue.m in Sources */ = {isa = PBXBuildFile; fileRef = D03ED1411A789F7700EE207A /* HideSongSegue.m */; };
-		D03ED1461A7A009100EE207A /* SongDetailTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D03ED1451A7A009100EE207A /* SongDetailTableViewController.m */; };
-		D03ED1491A7A084A00EE207A /* SongDetailTextFieldTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D03ED1481A7A084A00EE207A /* SongDetailTextFieldTableViewCell.m */; };
 		D0514A5E1B82A1FB006935F7 /* info_view_scripts.js in Resources */ = {isa = PBXBuildFile; fileRef = D0514A5C1B82A1FB006935F7 /* info_view_scripts.js */; };
 		D0514A5F1B82A1FB006935F7 /* info_view_styles.css in Resources */ = {isa = PBXBuildFile; fileRef = D0514A5D1B82A1FB006935F7 /* info_view_styles.css */; };
 		D0514A631B82C518006935F7 /* Icon-76-Rounded-OnBlack@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = D0514A621B82C518006935F7 /* Icon-76-Rounded-OnBlack@2x.png */; };
@@ -121,6 +119,7 @@
 		B1C2D3E4F5060002A0000003 /* SongsViewControllerRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsViewControllerRepresentable.swift; sourceTree = "<group>"; };
 		B1C2D3E4F5060002A0000004 /* AppRootFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRootFactory.swift; sourceTree = "<group>"; };
 		B1C2D3E4F5060002A0000005 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		B1C2D3E4F5060002A0000006 /* SongDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongDetailView.swift; sourceTree = "<group>"; };
 		80513164351C4EBAA3B7DF43 /* SongRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRecord.swift; sourceTree = "<group>"; };
 		8DC0A0002D580001AABBCCDD /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		8DDFFB912F38EDBC00AB2633 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -149,8 +148,6 @@
 		D03573B91A01CCB300B8B0CF /* BryantPro-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "BryantPro-Regular.otf"; sourceTree = "<group>"; };
 		D0367D151A7EB48B00B8B63C /* AKPickerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AKPickerView.h; sourceTree = "<group>"; };
 		D0367D161A7EB48B00B8B63C /* AKPickerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AKPickerView.m; sourceTree = "<group>"; };
-		D0367D181A7EB8E400B8B63C /* SongDetailPickerTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SongDetailPickerTableViewCell.h; sourceTree = "<group>"; };
-		D0367D191A7EB8E400B8B63C /* SongDetailPickerTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SongDetailPickerTableViewCell.m; sourceTree = "<group>"; };
 		D0367D1B1A7F146000B8B63C /* ActionTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionTableViewCell.h; sourceTree = "<group>"; };
 		D0367D1C1A7F146000B8B63C /* ActionTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ActionTableViewCell.m; sourceTree = "<group>"; };
 		D0385A7819CCC18000E33B6C /* On the 8.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "On the 8.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -177,10 +174,6 @@
 		D0385AAD19CCC36900E33B6C /* PGMidiSession.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = PGMidiSession.mm; sourceTree = "<group>"; };
 		D03ED1401A789F7700EE207A /* HideSongSegue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HideSongSegue.h; sourceTree = "<group>"; };
 		D03ED1411A789F7700EE207A /* HideSongSegue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HideSongSegue.m; sourceTree = "<group>"; };
-		D03ED1441A7A009100EE207A /* SongDetailTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SongDetailTableViewController.h; sourceTree = "<group>"; };
-		D03ED1451A7A009100EE207A /* SongDetailTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SongDetailTableViewController.m; sourceTree = "<group>"; };
-		D03ED1471A7A084A00EE207A /* SongDetailTextFieldTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SongDetailTextFieldTableViewCell.h; sourceTree = "<group>"; };
-		D03ED1481A7A084A00EE207A /* SongDetailTextFieldTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SongDetailTextFieldTableViewCell.m; sourceTree = "<group>"; };
 		D0514A5C1B82A1FB006935F7 /* info_view_scripts.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; name = info_view_scripts.js; path = assets/info_view_scripts.js; sourceTree = SOURCE_ROOT; };
 		D0514A5D1B82A1FB006935F7 /* info_view_styles.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; name = info_view_styles.css; path = assets/info_view_styles.css; sourceTree = SOURCE_ROOT; };
 		D0514A621B82C518006935F7 /* Icon-76-Rounded-OnBlack@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-76-Rounded-OnBlack@2x.png"; path = "assets/Icon-76-Rounded-OnBlack@2x.png"; sourceTree = SOURCE_ROOT; };
@@ -300,6 +293,7 @@
 				B1C2D3E4F5060002A0000003 /* SongsViewControllerRepresentable.swift */,
 				B1C2D3E4F5060002A0000004 /* AppRootFactory.swift */,
 				B1C2D3E4F5060002A0000005 /* AboutView.swift */,
+				B1C2D3E4F5060002A0000006 /* SongDetailView.swift */,
 			);
 			path = Modern;
 			sourceTree = "<group>";
@@ -419,7 +413,6 @@
 				D0EFD7A41A75EC05004D8E1D /* BPMView.m */,
 				D02E31E61A4539DA00FD40B4 /* MIDIHelpViewController.h */,
 				D02E31E71A4539DA00FD40B4 /* MIDIHelpViewController.m */,
-				D03ED1431A7A006200EE207A /* Song Detail Table View */,
 				D0E1BAF71A773E9700D5C4B4 /* Songs Table View */,
 				D0E1D8C31A6425950013E535 /* About Table View */,
 				D0E459AB1A5FAC570031E9BA /* Options Table View */,
@@ -470,19 +463,6 @@
 				D0385AAD19CCC36900E33B6C /* PGMidiSession.mm */,
 			);
 			path = PGMidi;
-			sourceTree = "<group>";
-		};
-		D03ED1431A7A006200EE207A /* Song Detail Table View */ = {
-			isa = PBXGroup;
-			children = (
-				D03ED1441A7A009100EE207A /* SongDetailTableViewController.h */,
-				D03ED1451A7A009100EE207A /* SongDetailTableViewController.m */,
-				D03ED1471A7A084A00EE207A /* SongDetailTextFieldTableViewCell.h */,
-				D03ED1481A7A084A00EE207A /* SongDetailTextFieldTableViewCell.m */,
-				D0367D181A7EB8E400B8B63C /* SongDetailPickerTableViewCell.h */,
-				D0367D191A7EB8E400B8B63C /* SongDetailPickerTableViewCell.m */,
-			);
-			name = "Song Detail Table View";
 			sourceTree = "<group>";
 		};
 		D05ACB841A9EE64900480201 /* Collection View */ = {
@@ -720,7 +700,6 @@
 				D001AD031A6573FB005686D9 /* NumbersLabelView.m in Sources */,
 				D0385AAF19CCC36900E33B6C /* PGMidiAllSources.mm in Sources */,
 				D0385AB019CCC36900E33B6C /* PGMidiFind.mm in Sources */,
-				D03ED1491A7A084A00EE207A /* SongDetailTextFieldTableViewCell.m in Sources */,
 				D0E363F91A4012FE001C5F1F /* TimerView.m in Sources */,
 				D0E1BAFD1A775D7300D5C4B4 /* AddSongTableViewCell.m in Sources */,
 				D01008211AA25540002F3F7C /* SongsViewController.m in Sources */,
@@ -734,14 +713,12 @@
 				D092316A1A82166600BCF6C8 /* CenterRing.m in Sources */,
 				D0E1BB031A775DB500D5C4B4 /* SongTableViewCell.m in Sources */,
 				D0E1D8C21A63B2920013E535 /* OptionsSingleTableViewCell.m in Sources */,
-				D03ED1461A7A009100EE207A /* SongDetailTableViewController.m in Sources */,
 				D015EB791A3CEAE70093EC01 /* BaseRing.m in Sources */,
 				D00C3ABA1B7BD2CD001DF657 /* MIDIConnectionsViewController.m in Sources */,
 				D03573B81A00A0F000B8B0CF /* MIDIStatusView.m in Sources */,
 				D0AA84BF19FE1F150093612D /* TrackLabels.m in Sources */,
 				D0367D1D1A7F146000B8B63C /* ActionTableViewCell.m in Sources */,
 				D0E1BAF61A773E8D00D5C4B4 /* SongsTableViewController.m in Sources */,
-				D0367D1A1A7EB8E400B8B63C /* SongDetailPickerTableViewCell.m in Sources */,
 				D05ACB8B1A9EE6FA00480201 /* SongsCollectionViewController.m in Sources */,
 				D03ED1421A789F7700EE207A /* HideSongSegue.m in Sources */,
 				D0E1D8BF1A63AECB0013E535 /* BarCountTableViewCell.m in Sources */,
@@ -774,6 +751,7 @@
 				B1C2D3E4F5060001A0000003 /* SongsViewControllerRepresentable.swift in Sources */,
 				B1C2D3E4F5060001A0000004 /* AppRootFactory.swift in Sources */,
 				B1C2D3E4F5060001A0000005 /* AboutView.swift in Sources */,
+				B1C2D3E4F5060001A0000006 /* SongDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

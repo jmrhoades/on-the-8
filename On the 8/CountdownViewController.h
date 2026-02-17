@@ -101,9 +101,6 @@ static NSString * const Ot8SectionBarCount    = @"SectionBarCount";
 
 - (IBAction)showSongsList:(id)sender;
 - (IBAction)hideSongsList:(id)sender;
-- (IBAction)showNewSongDetail:(id)sender;
-- (IBAction)hideNewSongDetail:(id)sender;
-
 + (UIFont *) getCornerLabelFont;
 + (CGSize) getCornerLabelMargins;
 + (UIFont *) getCenterNumberFont;

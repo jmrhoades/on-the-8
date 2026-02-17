@@ -24,6 +24,21 @@ public final class SongRecordBridge: NSObject {
         updatedAt = record.updatedAt
     }
 
+    /// Creates a bridge from a legacy NSDictionary (callable from ObjC).
+    public init(dictionary: NSDictionary) {
+        let dict = dictionary as? [String: Any] ?? [:]
+        let record = SongRecord(legacyDictionary: dict)
+        identifier = record.id.uuidString
+        title = record.title
+        key = record.key
+        controlChange = record.controlChange
+        bpm = record.bpm
+        barCount = record.barCount
+        accentColorName = record.accentColor.rawValue
+        createdAt = record.createdAt
+        updatedAt = record.updatedAt
+    }
+
     public func toSongRecord() -> SongRecord {
         let uuid = UUID(uuidString: identifier) ?? UUID()
         let accent = AccentColor(rawValue: accentColorName) ?? .defaultAccent

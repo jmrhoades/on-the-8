@@ -10,6 +10,8 @@ import SwiftUI
 struct SongsHostingView: View {
     @StateObject private var toolbarState = ToolbarState()
     @State private var showAbout = false
+    @State private var songDetailRecord: SongRecord?
+    @State private var showSongDetail = false
 
     private var showToolbar: Bool {
         toolbarState.isToolbarVisible && toolbarState.mode == .list
@@ -45,8 +47,28 @@ struct SongsHostingView: View {
                 .sheet(isPresented: $showAbout) {
                     AboutView()
                 }
+                .sheet(isPresented: $showSongDetail) {
+                    SongDetailView(
+                        toolbarState: toolbarState,
+                        existingRecord: songDetailRecord
+                    )
+                }
         }
         .preferredColorScheme(.dark)
+        .onReceive(toolbarState.objectWillChange) {
+            // When ObjC sets editingSong, open the edit sheet
+            if let bridge = toolbarState.editingSong {
+                songDetailRecord = bridge.toSongRecord()
+                toolbarState.editingSong = nil
+                showSongDetail = true
+            }
+            // When SwiftUI "+" button sets showSongDetail flag
+            if toolbarState.showSongDetail {
+                songDetailRecord = nil
+                toolbarState.showSongDetail = false
+                showSongDetail = true
+            }
+        }
     }
 
     // MARK: - Bottom overlay for text-only modes
@@ -101,7 +123,10 @@ struct SongsHostingView: View {
             Button { toolbarState.onMIDITap?() } label: {
                 Image(systemName: "antenna.radiowaves.left.and.right")
             }
-            Button { toolbarState.onAddTap?() } label: {
+            Button {
+                songDetailRecord = nil
+                showSongDetail = true
+            } label: {
                 Image(systemName: "plus")
             }
         }

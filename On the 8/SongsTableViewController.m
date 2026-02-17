@@ -10,7 +10,6 @@
 #import "CloseSongTableViewCell.h"
 #import "AddSongTableViewCell.h"
 #import "CountdownViewController.h"
-#import "SongDetailTableViewController.h"
 #import "ActionTableViewCell.h"
 #import "SongTableViewCell.h"
 #import "On_the_8-Swift.h"
@@ -149,8 +148,7 @@ static NSString * const SongCellIdentifier    = @"SongCell";
     NSInteger numRows = [self.tableView numberOfRowsInSection:0];
 
     if (indexPath.row == numRows-2) {
-        CountdownViewController *countdownViewController = (CountdownViewController *)([[UIApplication sharedApplication] delegate]).window.rootViewController;
-        [countdownViewController showNewSongDetail:self];
+        // Song detail is now handled by SwiftUI SongDetailView
     }
     else if (indexPath.row == numRows-1) {
         
