@@ -10,50 +10,57 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 # Build
-xcodebuild build -scheme "On the 8" -destination "platform=iOS Simulator,name=iPhone 16"
+xcodebuild build -scheme "On the 8" -destination "platform=iOS Simulator,name=iPhone 17 Pro"
 
 # Run tests
-xcodebuild test -scheme "On the 8" -destination "platform=iOS Simulator,name=iPhone 16"
+xcodebuild test -scheme "On the 8" -destination "platform=iOS Simulator,name=iPhone 17 Pro"
 ```
 
-No external dependencies (CocoaPods, SPM, etc.) — the project uses only system frameworks (UIKit, Foundation, CoreMIDI).
+No external dependencies (CocoaPods, SPM, etc.) — the project uses only system frameworks (UIKit, Foundation, CoreMIDI, CoreAudioKit).
 
 ## Architecture
 
-**Hybrid Objective-C / Swift codebase** undergoing gradual modernization. Currently ~80% Obj-C, ~20% Swift.
+**Pure Swift / SwiftUI codebase** with a single Obj-C dependency (PGMidi). Uses `@main` App struct lifecycle.
 
-### Modern Swift Layer (`On the 8/Modern/`)
+### App Entry Point
 
-The modernization entry point. All new data layer code goes here:
+- **`OnThe8App.swift`** — `@main` App struct. Bootstraps data store, disables idle timer, configures appearance.
+- **`SongsHostingView.swift`** — Root SwiftUI view, sets `.preferredColorScheme(.dark)`.
 
-- **`SongRecord.swift`** — Core `Codable` struct for song data. Handles conversion to/from legacy dictionaries.
-- **`SongsDataStore.swift`** — Singleton persistence layer. Stores JSON in UserDefaults under key `songLibrary.v1`. Dual-writes to both modern (JSON) and legacy (NSArray of dictionaries under key `songsList`) formats for backward compatibility.
-- **`SongsLegacyBridge.swift`** — Two bridge classes (`SongRecordBridge`, `SongsLegacyBridge`) that expose Swift types to Obj-C via `@objcMembers`. This is how existing Obj-C controllers interact with the modern data layer.
+### SwiftUI Views (`On the 8/Modern/`)
+
+- **`SongsView.swift`** — Main screen. ZStack-based carousel with drag-to-page between song cards. Focused/list mode toggle. Bottom toolbar with add/delete/Bluetooth MIDI/about actions. Uses `.sharedBackgroundVisibility(.hidden)` (iOS 26+) for plain status text in toolbar.
+- **`SongCardView.swift`** — Individual song card with progress ring + corner labels (title, key, CC/timer, BPM). Editable TextFields in list mode with cross-fade transitions via ZStack. Per-song accent color tinting on cursor.
+- **`ProgressRingView.swift`** — Animated progress ring using `Circle().trim(from:to:)`. Contains sub-views: `WaitingRingView` (KeyframeAnimator-based loop), `MIDIStatusOverlay` (SF Symbol `network.slash`), `BarNumberView`, `AccentFlashView`.
+- **`AboutView.swift`** — About/info sheet.
+
+### State Management
+
+- **`MIDIClockState.swift`** — `@MainActor ObservableObject` owning MIDI clock state: tick/bar counting, BPM tracking, elapsed time, connection polling, `CADisplayLink` progress updates. Conforms to `PGMidiSessionDelegate` for MIDI callbacks.
+- **`SongsObservableStore.swift`** — `ObservableObject` wrapping `SongsDataStore` to publish `[SongRecord]` for SwiftUI.
+
+### Data Layer
+
+- **`SongRecord.swift`** — Core `Codable` struct for song data.
+- **`SongsDataStore.swift`** — Singleton persistence layer. Stores JSON in UserDefaults under key `songLibrary.v1`. One-time migration from legacy `songsList` key on first launch.
+- **`SongRecordBridge` (in `SongsLegacyBridge.swift`)** — Bridge type for converting between `SongRecord` and legacy dictionary format. Used by tests.
 - **`AppPreferences.swift`** — User preferences singleton (bar count selection).
 
-### Legacy Objective-C Layer
+### Design System
 
-- **`CountdownViewController`** — Main screen (821 lines). Manages MIDI monitoring via `PGMidiSourceDelegate`, drives animated circular progress ring via `CADisplayLink`, handles state machine (`Running`, `NoMIDI`, `MIDIConnected`, `SetBarCount`, `Default`), and coordinates three scrollable sections (songs, progress, bar count).
-- **`SongsTableViewController` / `SongsCollectionViewController`** — Song list management.
-- **`SongDetailTableViewController`** — Song editing.
-- **`OptionsTableViewController`** — Settings screen.
-- **`PGMidi/`** — Third-party MIDI library (handles CoreMIDI session, source/destination management, message parsing).
+- All colors use system UIColors (`.systemYellow`, `.tertiaryLabel`, etc.) — no custom color constants.
+- All fonts use SF Pro Rounded via `.system(..., design: .rounded)` — no custom font files.
+- **`AccentColor.swift`** — Per-song accent color enum (yellow, cyan, purple, pink, green) mapped to system UIColors with tier1/2/3 brightness variants. Handles legacy `"gold"`/`"coral"` decoding.
 
-### Key Patterns
+### Obj-C Layer (PGMidi only)
 
-- **Storyboard-based navigation** — UI layout in `Main.storyboard` with custom segues (`HideSongSegue`, `ShowSongsSegue`).
-- **Data persistence** — `SongsDataStore` always dual-writes legacy + modern formats. When modifying persistence, maintain both paths until Obj-C code is fully migrated.
-- **Obj-C ↔ Swift interop** — Swift classes use `@objcMembers` and inherit `NSObject`. Bridge classes convert between Swift value types and Obj-C-compatible types (`NSDictionary`, `NSArray`, `NSNumber`).
-- **Custom views** — `CircleProgressView`, `BaseRing`, `CenterRing` form the animated progress ring. `StyleKit` centralizes colors and styling.
+- **`PGMidi/`** — Third-party MIDI library wrapping CoreMIDI C API. Handles session management, source/destination enumeration, message parsing.
+- **Bridging Header** — `On the 8-Bridging-Header.h` imports only `PGMidi.h` and `PGMidiSession.h`.
 
 ## Build Configuration
 
-- **Deployment target:** iOS 15.0+
+- **Deployment target:** iOS 17.0+
 - **Devices:** iPhone and iPad (arm64)
 - **Swift version:** 5.0
 - **Xcconfig files** in `Configs/` directory (Project-Base, App-Base, Test-Base with Debug/Release variants)
 - **Zero warnings policy** — all compiler warnings are enabled and the build should remain warning-free
-
-## Bridging Header
-
-The auto-generated bridging header (`On the 8-Bridging-Header.h`) enables Swift code to access Obj-C types. When adding new Obj-C headers that Swift needs to see, they must be imported there.

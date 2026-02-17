@@ -16,7 +16,7 @@ struct AboutView: View {
             } label: {
                 Image(systemName: "xmark")
                     .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(Color(uiColor: DesignTokens.gray0))
+                    .foregroundStyle(Color(uiColor: .secondaryLabel))
             }
             .padding(.top, 12)
             .padding(.leading, 12)

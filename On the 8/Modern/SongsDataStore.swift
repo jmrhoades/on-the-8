@@ -1,21 +1,19 @@
 import Foundation
 
-@objcMembers
-public final class SongsDataStore: NSObject {
+public final class SongsDataStore {
     public static let shared = SongsDataStore()
 
     private let defaults: UserDefaults
-    private let legacyKey = "songsList"
     private let modernKey = "songLibrary.v1"
+    private let legacyKey = "songsList" // Read-only: for one-time migration
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
-    private override init() {
+    private init() {
         defaults = .standard
         encoder.outputFormatting = [.sortedKeys]
         decoder.dateDecodingStrategy = .millisecondsSince1970
         encoder.dateEncodingStrategy = .millisecondsSince1970
-        super.init()
     }
 
     public func bootstrapDefaults() {
@@ -53,8 +51,6 @@ public final class SongsDataStore: NSObject {
         do {
             let data = try encoder.encode(records)
             defaults.set(data, forKey: modernKey)
-            let legacyDictionaries = records.map { $0.legacyDictionary }
-            defaults.set(legacyDictionaries, forKey: legacyKey)
         } catch {
             NSLog("Failed to encode song library: %@", error.localizedDescription)
         }
@@ -68,28 +64,4 @@ public final class SongsDataStore: NSObject {
         save(records: records)
     }
 
-    public func legacySongsList() -> NSMutableArray {
-        let records = loadRecords()
-        if records.isEmpty {
-            let legacyArray = (defaults.array(forKey: legacyKey) as? [[String: Any]]) ?? []
-            return NSMutableArray(array: legacyArray)
-        }
-        let dictionaries = records.map { $0.legacyDictionary }
-        return NSMutableArray(array: dictionaries)
-    }
-
-    public func persistLegacyList(_ list: NSArray) {
-        defaults.set(list, forKey: legacyKey)
-        let dictionaries = list.compactMap { $0 as? [String: Any] }
-        let records = dictionaries.map { SongRecord(legacyDictionary: $0) }
-        save(records: records)
-    }
-
-    public func songDictionaryMatchingControlChange(_ controlChange: Int) -> NSDictionary? {
-        let records = loadRecords()
-        guard let record = records.first(where: { $0.controlChange == controlChange }) else {
-            return nil
-        }
-        return record.legacyDictionary as NSDictionary
-    }
 }

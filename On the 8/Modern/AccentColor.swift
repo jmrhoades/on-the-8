@@ -3,10 +3,10 @@ import UIKit
 /// Per-song accent color options. Each case generates three brightness tiers
 /// that replace the legacy yellow1/yellow2/yellow3 pattern.
 public enum AccentColor: String, Codable, CaseIterable {
+    case yellow
     case cyan
     case purple
-    case coral
-    case gold
+    case pink
     case green
 
     /// Full brightness — progress ring, active bar count, song title, BPM text
@@ -24,22 +24,33 @@ public enum AccentColor: String, Codable, CaseIterable {
         return adjustedBrightness(0.40)
     }
 
-    public static let defaultAccent: AccentColor = .gold
+    public static let defaultAccent: AccentColor = .yellow
+
+    /// Decode legacy raw values (gold → yellow, coral → pink).
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let raw = try container.decode(String.self)
+        switch raw {
+        case "gold":  self = .yellow
+        case "coral": self = .pink
+        default:
+            guard let value = AccentColor(rawValue: raw) else {
+                self = .defaultAccent
+                return
+            }
+            self = value
+        }
+    }
 
     // MARK: - Private
 
     private var baseColor: UIColor {
         switch self {
-        case .cyan:
-            return UIColor(red: 0.00, green: 0.83, blue: 1.00, alpha: 1.0)
-        case .purple:
-            return UIColor(red: 0.73, green: 0.33, blue: 1.00, alpha: 1.0)
-        case .coral:
-            return UIColor(red: 0.986, green: 0.0, blue: 0.32, alpha: 1.0)
-        case .gold:
-            return UIColor(red: 1.0, green: 0.804, blue: 0.0, alpha: 1.0)
-        case .green:
-            return UIColor(red: 0.205, green: 0.785, blue: 0.237, alpha: 1.0)
+        case .yellow:  return .systemYellow
+        case .cyan:    return .systemCyan
+        case .purple:  return .systemPurple
+        case .pink:    return .systemPink
+        case .green:   return .systemGreen
         }
     }
 

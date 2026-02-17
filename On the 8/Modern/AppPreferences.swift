@@ -1,15 +1,13 @@
 import Foundation
 
-@objcMembers
-public final class AppPreferences: NSObject {
+public final class AppPreferences {
     public static let shared = AppPreferences()
 
     private let defaults: UserDefaults
     private let barCountKey = "barCountUnit"
 
-    private override init() {
+    private init() {
         defaults = .standard
-        super.init()
     }
 
     public var barCountSelectionIndex: Int {
