@@ -29,14 +29,14 @@ No external dependencies (CocoaPods, SPM, etc.) — the project uses only system
 
 ### SwiftUI Views (`On the 8/Modern/`)
 
-- **`SongsView.swift`** — Main screen. ZStack-based carousel with unified `DragGesture` handling three modes via axis disambiguation (`DragAxis` enum): horizontal paging in list mode, swipe-down-to-unfocus when focused (rubber-banded pull with scale), and swipe-up-to-delete in list mode (task manager-style fly-off). Bottom toolbar with add/delete/Bluetooth MIDI/about actions. Uses `.sharedBackgroundVisibility(.hidden)` (iOS 26+) for plain status text in toolbar.
-- **`SongCardView.swift`** — Individual song card with progress ring + corner labels (title, key, CC/timer, BPM). Editable TextFields in list mode with cross-fade transitions via ZStack. Per-song accent color tinting on cursor. Accent flash fills entire card background on bar reset (driven by `onChange(of: clock.barNumber)`).
-- **`ProgressRingView.swift`** — Animated progress ring. Sub-views: `WaitingRingView` (KeyframeAnimator-based loop with `.symbolEffect(.disappear)` transition), `MIDIStatusOverlay` (connection checkmark + green ring draw-on/draw-off animation), `BarNumberView` (centered, shows "0" when idle-connected). Progress arc uses `TimelineView(.animation)` reading `clock.percent` (non-`@Published`) for 60fps updates scoped to the arc only — no full view tree diffing. Playing-state visuals (arc, bar number) gated behind `isFocused` to hide in list mode.
+- **`SongsView.swift`** — Main screen. ZStack-based carousel with unified `DragGesture` handling three modes via axis disambiguation (`DragAxis` enum): horizontal paging in list mode, swipe-down-to-unfocus when focused (rubber-banded pull with scale), and swipe-up-to-delete in list mode (task manager-style fly-off). System toolbar hidden; list mode uses a custom bottom bar overlay with `.glassEffect(in: .capsule)` (iOS 26+) for action buttons. `GlassBackground` modifier provides `.ultraThinMaterial` fallback on older iOS.
+- **`SongCardView.swift`** — Individual song card with progress ring + toolbar rows. Top toolbar: waiting labels + help button (focused+waiting) or title/key (connected/list). Bottom toolbar: elapsed time + BPM (focused+connected) or CC picker + accent picker (list mode). Editable TextFields in list mode with cross-fade transitions via ZStack. Per-song accent color tinting. Accent flash fills entire card background on bar reset (driven by `onChange(of: clock.barNumber)`).
+- **`ProgressRingView.swift`** — Animated progress ring. Sub-views: `ProgressArcView` (isolated subview using `withAnimation(.linear)` on Shape.trim — Core Animation interpolates off-main-thread like `CAShapeLayer.strokeEnd`), `WaitingRingView` (KeyframeAnimator-based loop with `.symbolEffect(.disappear)` transition), `MIDIStatusOverlay` (connection checkmark + green ring draw-on/draw-off animation), `BarNumberView` (centered, shows "0" when idle-connected). Playing-state visuals (arc, bar number) gated behind `isFocused` to hide in list mode.
 - **`AboutView.swift`** — About/info sheet with expandable help sections.
 
 ### State Management
 
-- **`MIDIClockState.swift`** — `@MainActor ObservableObject` owning MIDI clock state: tick/bar counting, BPM tracking, elapsed time, connection polling. Exposes `percent` as `private(set)` (non-`@Published`) for direct per-frame reads by `TimelineView`. Conforms to `PGMidiSessionDelegate` for MIDI callbacks.
+- **`MIDIClockState.swift`** — `@MainActor @Observable` owning MIDI clock state: tick/bar counting, BPM tracking, elapsed time, connection polling. `percent` is observed so SwiftUI's animation system can interpolate Shape.trim through Core Animation. `isWrapping` flag (ObservationIgnored) lets the arc view snap on bar resets. Conforms to `PGMidiSessionDelegate` for MIDI callbacks.
 - **`SongsObservableStore.swift`** — `ObservableObject` wrapping `SongsDataStore` to publish `[SongRecord]` for SwiftUI.
 
 ### Data Layer
@@ -50,6 +50,7 @@ No external dependencies (CocoaPods, SPM, etc.) — the project uses only system
 
 - All colors use system UIColors (`.systemYellow`, `.tertiaryLabel`, etc.) — no custom color constants.
 - All fonts use SF Pro Rounded via `.system(..., design: .rounded)` — no custom font files.
+- **Display labels vs buttons** — Elapsed time, BPM, and other read-only status text are display labels that belong on the card view, never in the system toolbar. Buttons (help, add, delete, Bluetooth) go in a custom bottom bar overlay with `.glassEffect(in: .capsule)` (iOS 26+) or `.ultraThinMaterial` fallback. The system `.toolbar` is hidden (`.toolbar(.hidden, for: .bottomBar)`) to avoid layout jumps and glass blob artifacts when focused cards fill the screen.
 - **`AccentColor.swift`** — Per-song accent color enum (yellow, cyan, purple, pink, green) mapped to system UIColors with tier1/2/3 brightness variants. Handles legacy `"gold"`/`"coral"` decoding.
 
 ### Obj-C Layer (PGMidi only)
@@ -64,3 +65,13 @@ No external dependencies (CocoaPods, SPM, etc.) — the project uses only system
 - **Swift version:** 5.0
 - **Xcconfig files** in `Configs/` directory (Project-Base, App-Base, Test-Base with Debug/Release variants)
 - **Zero warnings policy** — all compiler warnings are enabled and the build should remain warning-free
+
+## Outstanding TODOs
+
+- **List mode bottom bar — restore SwiftUI toolbar** — The default SwiftUI `.toolbar` with `.bottomBar` placement looks great in list mode (Liquid Glass capsule grouping for free). Currently replaced with a custom overlay + `GlassBackground` modifier because the toolbar caused layout jumps and glass blob artifacts during the focused↔list transition. Find a modern SwiftUI approach that uses the real toolbar in list mode without layout glitches when the focused card fills the entire screen. The core tension: the toolbar's safe area changes `GeometryReader` height, shifting card centering mid-animation.
+
+- **Progress ring animation — predictive timeline approach** — The arc animation is choppy and low-framerate, even in Xcode canvas previews. Currently `ProgressArcView` waits for each MIDI tick callback to update `clock.percent`, then animates `Shape.trim()` with `withAnimation(.linear(duration: tickDuration))`. This is too literal — it stutters between discrete tick updates. Since BPM, clock start time, and bar count are all known, the animation could be a continuous timeline (e.g. `TimelineView` or a single long `withAnimation(.linear(duration: barDuration))`) that sweeps smoothly from 0→1 over the full bar cycle, with occasional corrections when MIDI ticks drift. Smooth, performant animation is more important than perfect per-tick accuracy.
+
+## Shelved Features
+
+- **Pause/resume clock support** — Attempted to add MIDI Continue (0xFB) handling so that Stop→Start preserves elapsed time and resumes in sync. PGMidiSession.mm always resets `currentNumTicks = 0` on MIDI Start (0xFA), causing counter mismatches. Two on-device attempts failed. The PGMidiSession.h/mm changes (optional `midiClockContinue` delegate method + Continue handler) are still in place but unused. Revisiting this would likely require changes to PGMidiSession.mm's Start handler or a different approach to tick synchronization.

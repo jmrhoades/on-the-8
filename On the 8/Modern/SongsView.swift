@@ -46,55 +46,11 @@ struct SongsView: View {
             }
             .ignoresSafeArea(.keyboard)
             .toolbar(.hidden, for: .navigationBar)
-            .toolbar {
-                if !isFocused || !clock.isConnected {
-                    ToolbarItem(placement: .bottomBar) {
-                        Button { showAbout = true } label: {
-                            Image(systemName: "questionmark.circle")
-                        }
-                        .tint(Color(uiColor: .tertiaryLabel))
-                    }
-
-                    ToolbarItem(placement: .bottomBar) {
-                        Spacer()
-                    }
-                }
-
-                if isFocused && !clock.isConnected {
-                    if #available(iOS 26.0, *) {
-                        ToolbarItem(placement: .bottomBar) {
-                            waitingLabel
-                        }
-                        .sharedBackgroundVisibility(.hidden)
-                    } else {
-                        ToolbarItem(placement: .bottomBar) {
-                            waitingLabel
-                        }
-                    }
-                }
-
+            .toolbar(.hidden, for: .bottomBar)
+            .overlay(alignment: .bottom) {
                 if !isFocused {
-                    ToolbarItem(placement: .bottomBar) {
-                        Button { deleteSelectedSong() } label: {
-                            Image(systemName: "trash")
-                        }
-                        .tint(Color(uiColor: .tertiaryLabel))
-                        .disabled(store.songs.isEmpty)
-                    }
-
-                    ToolbarItem(placement: .bottomBar) {
-                        Button { showBluetoothMIDI = true } label: {
-                            Image(systemName: "antenna.radiowaves.left.and.right")
-                        }
-                        .tint(Color(uiColor: .tertiaryLabel))
-                    }
-
-                    ToolbarItem(placement: .bottomBar) {
-                        Button { addSong() } label: {
-                            Image(systemName: "plus")
-                        }
-                        .tint(Color(uiColor: .tertiaryLabel))
-                    }
+                    listModeBar
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
             .onAppear {
@@ -157,6 +113,9 @@ struct SongsView: View {
                     onBarCountChanged: { pickerIndex in
                         store.updateSongBarCount(id: song.id, pickerIndex: pickerIndex)
                         updateBarCountForSelection()
+                    },
+                    onHelpTapped: {
+                        showAbout = true
                     }
                 )
                     .frame(width: isSelected ? availW : listW,
@@ -365,12 +324,42 @@ struct SongsView: View {
         selectedID = store.songs[idx - 1].id
     }
 
-    private var waitingLabel: some View {
-        Text(!clock.isConnected ? "Waiting for connection" : "")
-            .font(.system(size: 22, weight: .regular, design: .rounded))
-            .foregroundStyle(Color(uiColor: .tertiaryLabel))
-            .lineLimit(1)
-            .fixedSize()
+    // MARK: - List Mode Bar
+
+    private var listModeBar: some View {
+        HStack {
+            Button { showAbout = true } label: {
+                Image(systemName: "questionmark.circle")
+                    .font(.system(size: 20))
+            }
+            .tint(Color(uiColor: .tertiaryLabel))
+
+            Spacer()
+
+            HStack(spacing: 20) {
+                Button { deleteSelectedSong() } label: {
+                    Image(systemName: "trash")
+                        .font(.system(size: 17))
+                }
+                .disabled(store.songs.isEmpty)
+
+                Button { showBluetoothMIDI = true } label: {
+                    Image(systemName: "antenna.radiowaves.left.and.right")
+                        .font(.system(size: 17))
+                }
+
+                Button { addSong() } label: {
+                    Image(systemName: "plus")
+                        .font(.system(size: 17))
+                }
+            }
+            .tint(Color(uiColor: .tertiaryLabel))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .modifier(GlassBackground())
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 8)
     }
 
     // MARK: - Empty State
@@ -459,6 +448,19 @@ struct SongsView: View {
                 selectedID = song.id
             }
             updateBarCountForSelection()
+        }
+    }
+}
+
+// MARK: - Glass Background Modifier
+
+/// Applies `.glassEffect` on iOS 26+, falls back to `.ultraThinMaterial` on older versions.
+private struct GlassBackground: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content.glassEffect(in: .capsule)
+        } else {
+            content.background(.ultraThinMaterial, in: Capsule())
         }
     }
 }

@@ -19,6 +19,7 @@ struct SongCardView: View {
     var onAccentColorChanged: ((AccentColor) -> Void)?
     var onControlChangeChanged: ((Int) -> Void)?
     var onBarCountChanged: ((Int) -> Void)?
+    var onHelpTapped: (() -> Void)?
 
     @State private var editTitle = ""
     @State private var editKey = ""
@@ -42,8 +43,9 @@ struct SongCardView: View {
 
     private var cornerRadius: CGFloat { 55 * contentScale }
 
+    /// Accent when connected (idle, playing, or paused).
     private var accentColor: Color {
-        if isFocused && clock.isPlaying {
+        if isFocused && clock.isConnected {
             return Color(uiColor: song.accentColor.tier1)
         }
         return Color(uiColor: .tertiaryLabel)
@@ -108,57 +110,85 @@ struct SongCardView: View {
 
     // MARK: - Top Toolbar
 
+    private static let waitingFont: Font = .system(size: 22, weight: .light, design: .rounded)
+
     private var topToolbar: some View {
         HStack {
-            // Title label — ZStack cross-fades between static text and editable field
-            ZStack(alignment: .leading) {
-                Text(song.title)
-                    .font(Self.labelFont)
-                    .foregroundStyle(titleColor)
-                    .lineLimit(1)
-                    .opacity(isFocused && !song.title.isEmpty ? 1 : 0)
-                    .animation(.easeInOut(duration: 0.3), value: titleColor)
+            ZStack(alignment: .topLeading) {
+                // Waiting state — shown when focused + disconnected
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Waiting for connection")
+                        .font(Self.waitingFont)
+                        .foregroundStyle(Color(uiColor: .label))
+                    Text("MIDI clock signal needed")
+                        .font(Self.waitingFont)
+                        .foregroundStyle(Color(uiColor: .tertiaryLabel))
+                }
+                .opacity(isFocused && !clock.isConnected ? 1 : 0)
 
-                TextField("Song Title", text: $editTitle)
-                    .font(Self.labelFont)
-                    .foregroundStyle(titleColor)
-                    .tint(Color(uiColor: song.accentColor.tier1))
-                    .lineLimit(1)
-                    .focused($focusedField, equals: .title)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .opacity(isFocused ? 0 : 1)
-                    .allowsHitTesting(!isFocused)
-                    .onSubmit { commitAndDismiss() }
-                    .animation(.easeInOut(duration: 0.3), value: titleColor)
+                // Title label — ZStack cross-fades between static text and editable field
+                HStack {
+                    ZStack(alignment: .leading) {
+                        Text(song.title)
+                            .font(Self.labelFont)
+                            .foregroundStyle(titleColor)
+                            .lineLimit(1)
+                            .opacity(isFocused && clock.isConnected && !song.title.isEmpty ? 1 : 0)
+                            .animation(.easeInOut(duration: 0.3), value: titleColor)
+
+                        TextField("Song Title", text: $editTitle)
+                            .font(Self.labelFont)
+                            .foregroundStyle(titleColor)
+                            .tint(Color(uiColor: song.accentColor.tier1))
+                            .lineLimit(1)
+                            .focused($focusedField, equals: .title)
+                            .autocorrectionDisabled()
+                            .textInputAutocapitalization(.never)
+                            .opacity(isFocused ? 0 : 1)
+                            .allowsHitTesting(!isFocused)
+                            .onSubmit { commitAndDismiss() }
+                            .animation(.easeInOut(duration: 0.3), value: titleColor)
+                    }
+
+                    // Key label — ZStack cross-fades between static text and editable field
+                    ZStack(alignment: .trailing) {
+                        Text(focusedKeyText)
+                            .font(Self.labelFont)
+                            .foregroundStyle(keyColor)
+                            .lineLimit(1)
+                            .opacity(isFocused && clock.isConnected && !focusedKeyText.isEmpty ? 1 : 0)
+                            .animation(.easeInOut(duration: 0.3), value: keyColor)
+
+                        TextField("Key", text: $editKey)
+                            .font(Self.labelFont)
+                            .foregroundStyle(keyColor)
+                            .tint(Color(uiColor: song.accentColor.tier1))
+                            .multilineTextAlignment(.trailing)
+                            .lineLimit(1)
+                            .fixedSize()
+                            .focused($focusedField, equals: .key)
+                            .autocorrectionDisabled()
+                            .textInputAutocapitalization(.never)
+                            .opacity(isFocused ? 0 : 1)
+                            .allowsHitTesting(!isFocused)
+                            .onSubmit { commitAndDismiss() }
+                            .animation(.easeInOut(duration: 0.3), value: keyColor)
+                    }
+                }
+                .opacity(isFocused && !clock.isConnected ? 0 : 1)
             }
             .scaleEffect(contentScale, anchor: .topLeading)
 
-            // Key label — ZStack cross-fades between static text and editable field
-            ZStack(alignment: .trailing) {
-                Text(focusedKeyText)
-                    .font(Self.labelFont)
-                    .foregroundStyle(keyColor)
-                    .lineLimit(1)
-                    .opacity(isFocused && !focusedKeyText.isEmpty ? 1 : 0)
-                    .animation(.easeInOut(duration: 0.3), value: keyColor)
+            Spacer()
 
-                TextField("Key", text: $editKey)
-                    .font(Self.labelFont)
-                    .foregroundStyle(keyColor)
-                    .tint(Color(uiColor: song.accentColor.tier1))
-                    .multilineTextAlignment(.trailing)
-                    .lineLimit(1)
-                    .fixedSize()
-                    .focused($focusedField, equals: .key)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .opacity(isFocused ? 0 : 1)
-                    .allowsHitTesting(!isFocused)
-                    .onSubmit { commitAndDismiss() }
-                    .animation(.easeInOut(duration: 0.3), value: keyColor)
+            // Help button — visible in focused waiting state
+            Button { onHelpTapped?() } label: {
+                Image(systemName: "questionmark.circle")
+                    .font(.system(size: 24, weight: .light))
             }
-            .scaleEffect(contentScale, anchor: .topTrailing)
+            .tint(Color(uiColor: .tertiaryLabel))
+            .opacity(isFocused && !clock.isConnected ? 1 : 0)
+            .allowsHitTesting(isFocused && !clock.isConnected)
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: .infinity)
@@ -168,32 +198,34 @@ struct SongCardView: View {
     // MARK: - Bottom Toolbar
 
     private var bottomToolbar: some View {
-        HStack {
-            ZStack(alignment: .leading) {
-                ccPicker
-                    .opacity(isFocused ? 0 : 1)
-
-                Text(clock.isPlaying ? clock.elapsedTime : "")
+        ZStack {
+            // Focused + connected: elapsed time (left) and BPM (right) display labels
+            HStack {
+                Text(clock.elapsedTime)
                     .font(Self.labelFont)
                     .foregroundStyle(accentColor)
                     .monospacedDigit()
-                    .opacity(isFocused && clock.isConnected ? 1 : 0)
-            }
-            .scaleEffect(contentScale, anchor: .bottomLeading)
 
-            Spacer()
-
-            ZStack(alignment: .trailing) {
-                accentColorPicker
-                    .opacity(isFocused ? 0 : 1)
+                Spacer()
 
                 Text(clock.bpm > 0 ? "\(clock.bpm)" : "")
                     .font(Self.labelFont)
                     .foregroundStyle(accentColor)
                     .monospacedDigit()
-                    .opacity(isFocused && clock.isConnected ? 1 : 0)
             }
-            .scaleEffect(contentScale, anchor: .bottomTrailing)
+            .opacity(isFocused && clock.isConnected ? 1 : 0)
+
+            // List mode: CC picker (left) and accent color picker (right)
+            HStack {
+                ccPicker
+                    .scaleEffect(contentScale, anchor: .bottomLeading)
+
+                Spacer()
+
+                accentColorPicker
+                    .scaleEffect(contentScale, anchor: .bottomTrailing)
+            }
+            .opacity(isFocused ? 0 : 1)
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: .infinity)

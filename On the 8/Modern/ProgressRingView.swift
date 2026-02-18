@@ -34,18 +34,9 @@ struct ProgressRingView: View {
                 Circle()
                     .stroke(Color(uiColor: .systemFill), lineWidth: lineWidth)
 
-                // Progress arc — TimelineView gives per-frame updates scoped
-                // to this closure only, no objectWillChange propagation.
-                if isFocused && clock.isConnected && clock.isPlaying {
-                    TimelineView(.animation) { _ in
-                        Circle()
-                            .trim(from: 0, to: clock.percent)
-                            .stroke(
-                                progressGradient,
-                                style: StrokeStyle(lineWidth: lineWidth + 1, lineCap: .round)
-                            )
-                            .rotationEffect(.degrees(-90))
-                    }
+                // Progress arc — Core Animation interpolates Shape.trim off-main-thread
+                if isFocused && clock.isConnected {
+                    ProgressArcView(clock: clock, gradient: progressGradient, lineWidth: lineWidth + 1)
                 }
 
                 // Waiting spinner — only in focused mode, fades out on connection
@@ -72,6 +63,43 @@ struct ProgressRingView: View {
             .position(x: geo.size.width / 2, y: geo.size.height / 2)
         }
         .aspectRatio(1, contentMode: .fit)
+    }
+}
+
+// MARK: - Progress Arc
+
+/// Isolated subview that reads only `clock.percent`, preventing tick updates
+/// from re-evaluating the entire ProgressRingView hierarchy.
+///
+/// Uses SwiftUI's animation system to interpolate Shape.trim() through
+/// Core Animation off-main-thread — the SwiftUI equivalent of the old
+/// CAShapeLayer.strokeEnd approach. No TimelineView, no per-frame body calls.
+private struct ProgressArcView: View {
+    var clock: MIDIClockState
+    var gradient: AngularGradient
+    var lineWidth: CGFloat
+
+    @State private var displayPercent: Double = 0
+
+    var body: some View {
+        Circle()
+            .trim(from: 0, to: displayPercent)
+            .stroke(gradient, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+            .rotationEffect(.degrees(-90))
+            .onChange(of: clock.percent) { old, new in
+                if new < old || !clock.isPlaying {
+                    // Wrap-around or stop: snap without animation
+                    var t = Transaction()
+                    t.disablesAnimations = true
+                    withTransaction(t) { displayPercent = new }
+                } else {
+                    // Normal tick: Core Animation interpolates the trim off-main-thread
+                    withAnimation(.linear(duration: clock.tickDuration)) {
+                        displayPercent = new
+                    }
+                }
+            }
+            .onAppear { displayPercent = clock.percent }
     }
 }
 
@@ -282,41 +310,6 @@ struct BarNumberView: View {
     }
 }
 
-// MARK: - Accent Flash View
-
-/// Full-screen gradient flash on bar reset.
-struct AccentFlashView: View {
-    var clock: MIDIClockState
-    var accent: AccentColor = .defaultAccent
-
-    @State private var showFlash = false
-
-    var body: some View {
-        Rectangle()
-            .fill(Color(uiColor: accent.tier1))
-            .opacity(showFlash ? 1.0 : 0.0)
-            .allowsHitTesting(false)
-            .onChange(of: clock.barNumber) {
-                guard clock.isPlaying else { return }
-                if clock.barNumber == clock.barCountUnit {
-                    withAnimation(.easeIn(duration: clock.transitionDuration * 3.9)) {
-                        showFlash = true
-                    }
-                } else if clock.barNumber == 1 || clock.barNumber == 0 {
-                    withAnimation(.easeOut(duration: clock.transitionDuration)) {
-                        showFlash = false
-                    }
-                }
-            }
-            .onChange(of: clock.isPlaying) {
-                if !clock.isPlaying {
-                    withAnimation(.easeOut(duration: 0.3)) {
-                        showFlash = false
-                    }
-                }
-            }
-    }
-}
 
 #Preview("Progress Ring - Counting") {
     struct CountingPreview: View {

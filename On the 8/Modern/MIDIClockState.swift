@@ -6,8 +6,8 @@ import AVFoundation
 /// Owns: tick/bar counting, BPM tracking, elapsed-time timer,
 /// MIDI connection polling. Uses @Observable for fine-grained
 /// reactivity — views only re-evaluate when properties they read change.
-/// `percent` is @ObservationIgnored since it's read per-frame by
-/// TimelineView, not by SwiftUI's observation system.
+/// `percent` is observed so SwiftUI's animation system can interpolate
+/// Shape.trim() through Core Animation off-main-thread (no TimelineView).
 @MainActor
 @Observable
 final class MIDIClockState: NSObject {
@@ -29,9 +29,9 @@ final class MIDIClockState: NSObject {
     @ObservationIgnored private var tickCount: Int = 0
     @ObservationIgnored private var barCount: Int = 1
     @ObservationIgnored private var beatCount: Int = 0
-    @ObservationIgnored private(set) var percent: Double = 0
+    private(set) var percent: Double = 0
+    @ObservationIgnored private(set) var isWrapping: Bool = false
     @ObservationIgnored private var isFirstRun: Bool = true
-    @ObservationIgnored private var wasPlaying: Bool = false
 
     // MARK: - Timers
 
@@ -122,6 +122,7 @@ final class MIDIClockState: NSObject {
 
     private func resetCounters() {
         percent = 0
+        isWrapping = false
         beatCount = 0
         barCount = 1
         tickCount = 0
@@ -187,6 +188,12 @@ final class MIDIClockState: NSObject {
 
     // MARK: - Bar count
 
+    /// Expected time between MIDI ticks, for animation duration.
+    var tickDuration: Double {
+        guard bpm > 0 else { return 0.02 }
+        return 240.0 / (Double(bpm) * 95.0)
+    }
+
     func setBarCountUnit(_ unit: Int) {
         barCountUnit = unit
         resetCounters()
@@ -232,6 +239,7 @@ extension MIDIClockState: PGMidiSessionDelegate {
             self.isPlaying = false
             self.stopElapsedTimer()
             self.resetCounters()
+            self.elapsedTime = "00:00"
         }
     }
 
@@ -239,7 +247,10 @@ extension MIDIClockState: PGMidiSessionDelegate {
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             let totalTicks = 95.0 * Double(self.barCountUnit)
-            if self.tickCount == Int(totalTicks) - 1 {
+            // Set wrapping flag BEFORE percent changes so the arc view
+            // can read it during the same update cycle to skip animation.
+            self.isWrapping = self.tickCount == Int(totalTicks) - 1
+            if self.isWrapping {
                 self.tickCount = 0
             } else {
                 self.tickCount += 1
