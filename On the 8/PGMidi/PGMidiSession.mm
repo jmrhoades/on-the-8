@@ -241,17 +241,26 @@ static PGMidiSession *shared = nil;
 			playing = NO;
             intervalInNanoseconds = 0;
             tickDelta = 0;
-            
+
             //clear messages queue
             pthread_mutex_lock(&midi_messages_mutex);
             clearQueue(midi_messages_queue);
             pthread_mutex_unlock(&midi_messages_mutex);
-            
+
             [quantizedNoteStepQueue removeAllObjects];
-            
+
             [delegate midiClockStop];
 		}
-        
+        else if (status == VVMIDIContinueVal)
+        {
+            playing = YES;
+            // Do NOT reset currentNumTicks — resume from where we left off
+
+            if ([delegate respondsToSelector:@selector(midiClockContinue)]) {
+                [delegate midiClockContinue];
+            }
+        }
+
         if (status == VVMIDINoteOnVal)
         {
             dispatch_async(dispatch_get_main_queue(), ^

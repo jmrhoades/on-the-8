@@ -99,4 +99,7 @@
 - (void) midiSource:(PGMidiSource *)source sentNote:(int)note velocity:(int)velocity;
 - (void) midiSource:(PGMidiSource *)source sentCC:(int)cc value:(int)value;
 
+@optional
+- (void) midiClockContinue;
+
 @end
