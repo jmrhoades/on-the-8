@@ -11,7 +11,6 @@ final class MIDIClockState: NSObject, ObservableObject {
 
     // MARK: - Published state
 
-    @Published var progress: Double = 0
     @Published var barNumber: Int = 0
     @Published var barCountUnit: Int = 8
     @Published var isConnected: Bool = false
@@ -20,20 +19,19 @@ final class MIDIClockState: NSObject, ObservableObject {
     @Published var elapsedTime: String = "00:00"
     @Published var transitionDuration: Double = 0.3
     @Published var lastReceivedNote: String?
-    @Published private(set) var isFirstConnectionAnimationPending: Bool = false
+    @Published var isFirstConnectionAnimationPending: Bool = false
 
     // MARK: - Internal counters
 
     private var tickCount: Int = 0
     private var barCount: Int = 1
     private var beatCount: Int = 0
-    private var percent: Double = 0
+    private(set) var percent: Double = 0
     private var isFirstRun: Bool = true
     private var wasPlaying: Bool = false
 
     // MARK: - Timers
 
-    private var displayLink: CADisplayLink?
     private var scanTimer: Timer?
     private var elapsedTimer: Timer?
     private var startTime: CFTimeInterval = 0
@@ -52,7 +50,7 @@ final class MIDIClockState: NSObject, ObservableObject {
 
     /// Call from the view's onAppear to begin MIDI monitoring.
     func startMonitoring() {
-        guard displayLink == nil else { return }
+        guard scanTimer == nil else { return }
 
         let session = PGMidiSession.shared()
         session?.delegate = self
@@ -75,17 +73,10 @@ final class MIDIClockState: NSObject, ObservableObject {
             }
         }
 
-        // CADisplayLink for smooth progress updates
-        let link = CADisplayLink(target: self, selector: #selector(updateProgress))
-        link.add(to: .main, forMode: .common)
-        displayLink = link
-
         isFirstRun = true
     }
 
     func stopMonitoring() {
-        displayLink?.invalidate()
-        displayLink = nil
         scanTimer?.invalidate()
         scanTimer = nil
         stopElapsedTimer()
@@ -128,7 +119,6 @@ final class MIDIClockState: NSObject, ObservableObject {
 
     private func resetCounters() {
         percent = 0
-        progress = 0
         beatCount = 0
         barCount = 1
         tickCount = 0
@@ -145,12 +135,6 @@ final class MIDIClockState: NSObject, ObservableObject {
             transitionDuration = dur
         } else {
             transitionDuration = 0.3
-        }
-    }
-
-    @objc private func updateProgress() {
-        if isPlaying {
-            progress = percent
         }
     }
 
@@ -244,6 +228,7 @@ extension MIDIClockState: PGMidiSessionDelegate {
             guard let self else { return }
             self.isPlaying = false
             self.stopElapsedTimer()
+            self.resetCounters()
         }
     }
 

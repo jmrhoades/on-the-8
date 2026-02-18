@@ -47,18 +47,20 @@ struct SongsView: View {
             .ignoresSafeArea(.keyboard)
             .toolbar(.hidden, for: .navigationBar)
             .toolbar {
-                ToolbarItem(placement: .bottomBar) {
-                    Button { showAbout = true } label: {
-                        Image(systemName: "questionmark.circle")
+                if !isFocused || !clock.isConnected {
+                    ToolbarItem(placement: .bottomBar) {
+                        Button { showAbout = true } label: {
+                            Image(systemName: "questionmark.circle")
+                        }
+                        .tint(Color(uiColor: .tertiaryLabel))
                     }
-                    .tint(Color(uiColor: .tertiaryLabel))
+
+                    ToolbarItem(placement: .bottomBar) {
+                        Spacer()
+                    }
                 }
 
-                ToolbarItem(placement: .bottomBar) {
-                    Spacer()
-                }
-
-                if isFocused {
+                if isFocused && !clock.isConnected {
                     if #available(iOS 26.0, *) {
                         ToolbarItem(placement: .bottomBar) {
                             waitingLabel
@@ -69,7 +71,9 @@ struct SongsView: View {
                             waitingLabel
                         }
                     }
-                } else {
+                }
+
+                if !isFocused {
                     ToolbarItem(placement: .bottomBar) {
                         Button { deleteSelectedSong() } label: {
                             Image(systemName: "trash")
@@ -340,11 +344,6 @@ struct SongsView: View {
                     dismissingID = nil
                     dismissOffset = 0
                     selectedID = nextID
-                }
-
-                if store.songs.isEmpty {
-                    store.addSong()
-                    selectedID = store.songs.first?.id
                 }
             }
         } else {
