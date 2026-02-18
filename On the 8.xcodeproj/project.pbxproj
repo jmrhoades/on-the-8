@@ -10,7 +10,7 @@
 		4F45C9023B724FEBA0A1D057 /* SongRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80513164351C4EBAA3B7DF43 /* SongRecord.swift */; };
 		58008826787D45DD901A414C /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAE2F621EBC34DDF948A8562 /* AppPreferences.swift */; };
 		808E19C19C3A4663AD6A2CFB /* SongRecordBridgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 975FA95E4A244FC69411E2A4 /* SongRecordBridgeTests.swift */; };
-		8DC0A0012D580001AABBCCDD /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8DC0A0002D580001AABBCCDD /* WebKit.framework */; };
+
 		8DDFFB922F38EDBC00AB2633 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8DDFFB912F38EDBC00AB2633 /* LaunchScreen.storyboard */; };
 		951E60193C5248DEA629F051 /* SongsDataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0CBF01D2ADA443AB1E6E678 /* SongsDataStore.swift */; };
 		9CA50DC9A5204162B4A20AB2 /* SongsLegacyBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7248048FB0294091B891EE14 /* SongsLegacyBridge.swift */; };
@@ -30,10 +30,6 @@
 		D0385AB019CCC36900E33B6C /* PGMidiFind.mm in Sources */ = {isa = PBXBuildFile; fileRef = D0385AA919CCC36900E33B6C /* PGMidiFind.mm */; };
 		D0385AB119CCC36900E33B6C /* PGMidiMessage.m in Sources */ = {isa = PBXBuildFile; fileRef = D0385AAB19CCC36900E33B6C /* PGMidiMessage.m */; };
 		D0385AB219CCC36900E33B6C /* PGMidiSession.mm in Sources */ = {isa = PBXBuildFile; fileRef = D0385AAD19CCC36900E33B6C /* PGMidiSession.mm */; };
-		D0514A5E1B82A1FB006935F7 /* info_view_scripts.js in Resources */ = {isa = PBXBuildFile; fileRef = D0514A5C1B82A1FB006935F7 /* info_view_scripts.js */; };
-		D0514A5F1B82A1FB006935F7 /* info_view_styles.css in Resources */ = {isa = PBXBuildFile; fileRef = D0514A5D1B82A1FB006935F7 /* info_view_styles.css */; };
-		D0514A631B82C518006935F7 /* Icon-76-Rounded-OnBlack@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = D0514A621B82C518006935F7 /* Icon-76-Rounded-OnBlack@2x.png */; };
-		D071C0291B82613F0098F198 /* info_view.html in Resources */ = {isa = PBXBuildFile; fileRef = D071C0271B82613F0098F198 /* info_view.html */; };
 		D0E363F41A3FF17E001C5F1F /* searching03.caf in Resources */ = {isa = PBXBuildFile; fileRef = D0E363F31A3FF17E001C5F1F /* searching03.caf */; };
 		D0E363F61A3FF18A001C5F1F /* connected02.caf in Resources */ = {isa = PBXBuildFile; fileRef = D0E363F51A3FF18A001C5F1F /* connected02.caf */; };
 		D0F4EE0D1B7AB8C70043F51E /* CoreAudioKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0F4EE0C1B7AB8C70043F51E /* CoreAudioKit.framework */; };
@@ -69,7 +65,7 @@
 		C1D2E3F405060001A0000005 /* SongsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsView.swift; sourceTree = "<group>"; };
 		C1D2E3F405060001A0000006 /* OnThe8App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnThe8App.swift; sourceTree = "<group>"; };
 		80513164351C4EBAA3B7DF43 /* SongRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRecord.swift; sourceTree = "<group>"; };
-		8DC0A0002D580001AABBCCDD /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+
 		8DDFFB912F38EDBC00AB2633 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		923FB29C43AD4F28B49C39AC /* Project-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Project-Release.xcconfig"; sourceTree = "<group>"; };
 		975FA95E4A244FC69411E2A4 /* SongRecordBridgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRecordBridgeTests.swift; sourceTree = "<group>"; };
@@ -91,10 +87,6 @@
 		D0385AAB19CCC36900E33B6C /* PGMidiMessage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PGMidiMessage.m; sourceTree = "<group>"; };
 		D0385AAC19CCC36900E33B6C /* PGMidiSession.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PGMidiSession.h; sourceTree = "<group>"; };
 		D0385AAD19CCC36900E33B6C /* PGMidiSession.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = PGMidiSession.mm; sourceTree = "<group>"; };
-		D0514A5C1B82A1FB006935F7 /* info_view_scripts.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; name = info_view_scripts.js; path = assets/info_view_scripts.js; sourceTree = SOURCE_ROOT; };
-		D0514A5D1B82A1FB006935F7 /* info_view_styles.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; name = info_view_styles.css; path = assets/info_view_styles.css; sourceTree = SOURCE_ROOT; };
-		D0514A621B82C518006935F7 /* Icon-76-Rounded-OnBlack@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-76-Rounded-OnBlack@2x.png"; path = "assets/Icon-76-Rounded-OnBlack@2x.png"; sourceTree = SOURCE_ROOT; };
-		D071C0271B82613F0098F198 /* info_view.html */ = {isa = PBXFileReference; explicitFileType = text.html; fileEncoding = 4; name = info_view.html; path = assets/info_view.html; sourceTree = SOURCE_ROOT; };
 		D0E363F31A3FF17E001C5F1F /* searching03.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = searching03.caf; sourceTree = "<group>"; };
 		D0E363F51A3FF18A001C5F1F /* connected02.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = connected02.caf; sourceTree = "<group>"; };
 		D0F4EE0C1B7AB8C70043F51E /* CoreAudioKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudioKit.framework; path = System/Library/Frameworks/CoreAudioKit.framework; sourceTree = SDKROOT; };
@@ -114,7 +106,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				D0F4EE0D1B7AB8C70043F51E /* CoreAudioKit.framework in Frameworks */,
-				8DC0A0012D580001AABBCCDD /* WebKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -169,7 +160,6 @@
 			isa = PBXGroup;
 			children = (
 				D0F4EE0C1B7AB8C70043F51E /* CoreAudioKit.framework */,
-				8DC0A0002D580001AABBCCDD /* WebKit.framework */,
 				87EF288DB2AC49B5BC98D461 /* Configs */,
 				D0385A7A19CCC18000E33B6C /* On the 8 */,
 				D0385A9419CCC18000E33B6C /* On the 8Tests */,
@@ -191,7 +181,6 @@
 			children = (
 				8DDFFB912F38EDBC00AB2633 /* LaunchScreen.storyboard */,
 				95330042A51146169BA4F4EE /* Modern */,
-				D0D0BFBE1AEAA3090098999E /* About View Controller */,
 				D0367D131A7EB44300B8B63C /* 3rd Party */,
 				D0E363E81A3FDF2C001C5F1F /* Sounds */,
 				D0385A8819CCC18000E33B6C /* Images.xcassets */,
@@ -244,17 +233,7 @@
 			path = PGMidi;
 			sourceTree = "<group>";
 		};
-		D0D0BFBE1AEAA3090098999E /* About View Controller */ = {
-			isa = PBXGroup;
-			children = (
-				D0514A621B82C518006935F7 /* Icon-76-Rounded-OnBlack@2x.png */,
-				D0514A5C1B82A1FB006935F7 /* info_view_scripts.js */,
-				D0514A5D1B82A1FB006935F7 /* info_view_styles.css */,
-				D071C0271B82613F0098F198 /* info_view.html */,
-			);
-			name = "About View Controller";
-			sourceTree = "<group>";
-		};
+
 		D0E363E81A3FDF2C001C5F1F /* Sounds */ = {
 			isa = PBXGroup;
 			children = (
@@ -356,14 +335,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D071C0291B82613F0098F198 /* info_view.html in Resources */,
 				D0E363F61A3FF18A001C5F1F /* connected02.caf in Resources */,
-				D0514A5F1B82A1FB006935F7 /* info_view_styles.css in Resources */,
 				8DDFFB922F38EDBC00AB2633 /* LaunchScreen.storyboard in Resources */,
-				D0514A5E1B82A1FB006935F7 /* info_view_scripts.js in Resources */,
 				D0E363F41A3FF17E001C5F1F /* searching03.caf in Resources */,
 				D0385A8919CCC18000E33B6C /* Images.xcassets in Resources */,
-				D0514A631B82C518006935F7 /* Icon-76-Rounded-OnBlack@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -35,6 +35,17 @@ public enum AccentColor: String, Codable, CaseIterable {
         return adjustedBrightness(0.40)
     }
 
+    /// Companion system color for the progress ring gradient midpoint.
+    public var gradientCompanion: UIColor {
+        switch self {
+        case .yellow: return .systemOrange
+        case .mint:   return .systemGreen
+        case .cyan:   return .systemBlue
+        case .purple: return .systemIndigo
+        case .pink:   return .systemRed
+        }
+    }
+
     public static let defaultAccent: AccentColor = .yellow
 
     /// Decode legacy raw values (gold → yellow, coral → pink, green → mint).
