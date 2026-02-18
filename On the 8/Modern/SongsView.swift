@@ -21,6 +21,13 @@ struct SongsView: View {
     @State private var dragOffset: CGFloat = 0
     @State private var isEditingField = false
 
+    // Gesture state
+    private enum DragAxis { case undecided, horizontal, vertical }
+    @State private var dragAxis: DragAxis = .undecided
+    @State private var focusPullOffset: CGFloat = 0
+    @State private var dismissingID: SongRecord.ID? = nil
+    @State private var dismissOffset: CGFloat = 0
+
     // MARK: - Body
 
     var body: some View {
@@ -122,7 +129,7 @@ struct SongsView: View {
         let bottomExtension = focusedH - availH
         let listW = availW - 96
         let listH = listW * focusedH / availW
-        let gap: CGFloat = 16
+        let gap: CGFloat = 20
 
         return ZStack {
             ForEach(store.songs) { song in
@@ -139,16 +146,24 @@ struct SongsView: View {
                     },
                     onAccentColorChanged: { color in
                         store.updateSongAccentColor(id: song.id, color: color)
+                    },
+                    onControlChangeChanged: { cc in
+                        store.updateSongControlChange(id: song.id, cc: cc)
+                    },
+                    onBarCountChanged: { pickerIndex in
+                        store.updateSongBarCount(id: song.id, pickerIndex: pickerIndex)
+                        updateBarCountForSelection()
                     }
                 )
                     .frame(width: isSelected ? availW : listW,
                            height: isSelected ? focusedH : listH)
                     .offset(x: xOffset(for: song, cardWidth: listW, gap: gap),
-                            y: isSelected ? bottomExtension / 2 : 0)
+                            y: cardYOffset(for: song, isSelected: isSelected, bottomExtension: bottomExtension))
+                    .scaleEffect(cardScale(for: song, isSelected: isSelected))
                     .opacity(cardOpacity(for: song))
                     .onTapGesture {
+                        guard dismissingID == nil else { return }
                         if isEditingField {
-                            // Dismiss keyboard — tapping dead space saves and closes
                             UIApplication.shared.sendAction(
                                 #selector(UIResponder.resignFirstResponder),
                                 to: nil, from: nil, for: nil
@@ -166,19 +181,56 @@ struct SongsView: View {
         .gesture(
             DragGesture()
                 .onChanged { value in
-                    guard !isFocused else { return }
-                    dragOffset = value.translation.width
+                    let dx = value.translation.width
+                    let dy = value.translation.height
+
+                    if isFocused {
+                        // Gesture 1: pull down to unfocus
+                        focusPullOffset = max(dy, 0)
+                    } else {
+                        // List mode: decide axis on first significant movement
+                        if dragAxis == .undecided {
+                            let total = abs(dx) + abs(dy)
+                            guard total > 10 else { return }
+                            dragAxis = abs(dx) >= abs(dy) ? .horizontal : .vertical
+                            if dragAxis == .vertical {
+                                dismissingID = cardIDNearestTo(
+                                    point: value.startLocation,
+                                    cardWidth: listW, gap: gap,
+                                    containerWidth: availW
+                                )
+                            }
+                        }
+
+                        switch dragAxis {
+                        case .horizontal:
+                            dragOffset = dx
+                        case .vertical:
+                            dismissOffset = min(dy, 0) // upward only
+                        case .undecided:
+                            break
+                        }
+                    }
                 }
                 .onEnded { value in
-                    guard !isFocused else { return }
-                    let predicted = value.predictedEndTranslation.width
-                    withAnimation(.spring(duration: 0.3, bounce: 0.1)) {
-                        if predicted < -50 {
-                            selectNext()
-                        } else if predicted > 50 {
-                            selectPrevious()
+                    if isFocused {
+                        handleFocusPullEnd(value)
+                    } else if dragAxis == .horizontal {
+                        let predicted = value.predictedEndTranslation.width
+                        withAnimation(.spring(duration: 0.3, bounce: 0.1)) {
+                            if predicted < -50 {
+                                selectNext()
+                            } else if predicted > 50 {
+                                selectPrevious()
+                            }
+                            dragOffset = 0
                         }
-                        dragOffset = 0
+                        dragAxis = .undecided
+                    } else if dragAxis == .vertical {
+                        handleDismissEnd(value)
+                        dragAxis = .undecided
+                    } else {
+                        dragAxis = .undecided
                     }
                 }
         )
@@ -200,6 +252,108 @@ struct SongsView: View {
         if hiddenIDs.contains(song.id) { return 0 }
         if isFocused && song.id != selectedID { return 0 }
         return 1
+    }
+
+    private func cardYOffset(for song: SongRecord, isSelected: Bool, bottomExtension: CGFloat) -> CGFloat {
+        if isSelected && isFocused {
+            return bottomExtension / 2 + focusPullOffset * 0.5
+        }
+        if song.id == dismissingID {
+            return dismissOffset
+        }
+        return 0
+    }
+
+    private func cardScale(for song: SongRecord, isSelected: Bool) -> CGFloat {
+        if isSelected && isFocused {
+            return 1.0 - min(focusPullOffset / 1000, 0.1)
+        }
+        if song.id == dismissingID {
+            let progress = min(abs(dismissOffset) / 300, 1.0)
+            return 1.0 - progress * 0.15
+        }
+        return 1.0
+    }
+
+    private func cardIDNearestTo(point: CGPoint, cardWidth: CGFloat, gap: CGFloat, containerWidth: CGFloat) -> SongRecord.ID? {
+        guard let selIdx = selectedIndex else { return selectedID }
+        let containerCenter = containerWidth / 2
+        var bestID = selectedID
+        var bestDist = CGFloat.greatestFiniteMagnitude
+        for (i, song) in store.songs.enumerated() {
+            let baseOffset = CGFloat(i - selIdx) * (cardWidth + gap)
+            let cardCenter = containerCenter + baseOffset + dragOffset
+            let dist = abs(point.x - cardCenter)
+            if dist < bestDist {
+                bestDist = dist
+                bestID = song.id
+            }
+        }
+        return bestID
+    }
+
+    private func handleFocusPullEnd(_ value: DragGesture.Value) {
+        let drag = value.translation.height
+        let predicted = value.predictedEndTranslation.height
+        if drag > 80 || predicted > 300 {
+            withAnimation(.spring(duration: 0.4, bounce: 0.1)) {
+                isFocused = false
+                focusPullOffset = 0
+            }
+        } else {
+            withAnimation(.spring(duration: 0.3, bounce: 0.15)) {
+                focusPullOffset = 0
+            }
+        }
+    }
+
+    private func handleDismissEnd(_ value: DragGesture.Value) {
+        let drag = abs(value.translation.height)
+        let velocity = abs(value.predictedEndTranslation.height)
+        guard let dismissID = dismissingID else {
+            dismissOffset = 0
+            return
+        }
+
+        if drag > 150 || velocity > 500 {
+            // Fly off screen + delete
+            let screenHeight = UIScreen.main.bounds.height
+            withAnimation(.spring(duration: 0.3, bounce: 0)) {
+                dismissOffset = -(screenHeight + 200)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                let index = store.songs.firstIndex { $0.id == dismissID }
+                let nextID: SongRecord.ID?
+                if store.songs.count <= 1 {
+                    nextID = nil
+                } else if let idx = index {
+                    let next = idx < store.songs.count - 1 ? idx + 1 : idx - 1
+                    nextID = store.songs[next].id
+                } else {
+                    nextID = selectedID
+                }
+
+                withAnimation(.spring(duration: 0.3, bounce: 0.1)) {
+                    if let idx = store.songs.firstIndex(where: { $0.id == dismissID }) {
+                        store.deleteSong(at: idx)
+                    }
+                    dismissingID = nil
+                    dismissOffset = 0
+                    selectedID = nextID
+                }
+
+                if store.songs.isEmpty {
+                    store.addSong()
+                    selectedID = store.songs.first?.id
+                }
+            }
+        } else {
+            // Snap back
+            withAnimation(.spring(duration: 0.3, bounce: 0.15)) {
+                dismissOffset = 0
+                dismissingID = nil
+            }
+        }
     }
 
     private func selectNext() {
@@ -321,4 +475,11 @@ struct BluetoothMIDIView: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ uiViewController: UINavigationController, context: Context) {}
+}
+
+// MARK: - Previews
+
+#Preview("Songs View") {
+    SongsView()
+        .preferredColorScheme(.dark)
 }
