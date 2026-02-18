@@ -4,42 +4,45 @@ import AVFoundation
 /// Observable MIDI clock state extracted from SongsViewController.
 ///
 /// Owns: tick/bar counting, BPM tracking, elapsed-time timer,
-/// MIDI connection polling, and CADisplayLink progress updates.
-/// All published properties drive the SwiftUI progress ring and song cards.
+/// MIDI connection polling. Uses @Observable for fine-grained
+/// reactivity — views only re-evaluate when properties they read change.
+/// `percent` is @ObservationIgnored since it's read per-frame by
+/// TimelineView, not by SwiftUI's observation system.
 @MainActor
-final class MIDIClockState: NSObject, ObservableObject {
+@Observable
+final class MIDIClockState: NSObject {
 
-    // MARK: - Published state
+    // MARK: - Observed state
 
-    @Published var barNumber: Int = 0
-    @Published var barCountUnit: Int = 8
-    @Published var isConnected: Bool = false
-    @Published var isPlaying: Bool = false
-    @Published var bpm: Int = 0
-    @Published var elapsedTime: String = "00:00"
-    @Published var transitionDuration: Double = 0.3
-    @Published var lastReceivedNote: String?
-    @Published var isFirstConnectionAnimationPending: Bool = false
+    var barNumber: Int = 0
+    var barCountUnit: Int = 8
+    var isConnected: Bool = false
+    var isPlaying: Bool = false
+    var bpm: Int = 0
+    var elapsedTime: String = "00:00"
+    var transitionDuration: Double = 0.3
+    var lastReceivedNote: String?
+    var isFirstConnectionAnimationPending: Bool = false
 
-    // MARK: - Internal counters
+    // MARK: - Internal counters (not observed)
 
-    private var tickCount: Int = 0
-    private var barCount: Int = 1
-    private var beatCount: Int = 0
-    private(set) var percent: Double = 0
-    private var isFirstRun: Bool = true
-    private var wasPlaying: Bool = false
+    @ObservationIgnored private var tickCount: Int = 0
+    @ObservationIgnored private var barCount: Int = 1
+    @ObservationIgnored private var beatCount: Int = 0
+    @ObservationIgnored private(set) var percent: Double = 0
+    @ObservationIgnored private var isFirstRun: Bool = true
+    @ObservationIgnored private var wasPlaying: Bool = false
 
     // MARK: - Timers
 
-    private var scanTimer: Timer?
-    private var elapsedTimer: Timer?
-    private var startTime: CFTimeInterval = 0
+    @ObservationIgnored private var scanTimer: Timer?
+    @ObservationIgnored private var elapsedTimer: Timer?
+    @ObservationIgnored private var startTime: CFTimeInterval = 0
 
     // MARK: - Sounds
 
-    private var connectedSound: SystemSoundID = 0
-    private var searchingSound: SystemSoundID = 0
+    @ObservationIgnored private var connectedSound: SystemSoundID = 0
+    @ObservationIgnored private var searchingSound: SystemSoundID = 0
 
     // MARK: - Lifecycle
 

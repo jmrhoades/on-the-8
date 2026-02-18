@@ -13,7 +13,7 @@ import SwiftUI
 struct SongCardView: View {
     let song: SongRecord
     let isFocused: Bool
-    @ObservedObject var clock: MIDIClockState
+    var clock: MIDIClockState
     var onFieldCommit: ((_ title: String?, _ key: String?) -> Void)?
     var onEditingChanged: ((Bool) -> Void)?
     var onAccentColorChanged: ((AccentColor) -> Void)?

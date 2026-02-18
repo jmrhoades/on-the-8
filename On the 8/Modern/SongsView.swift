@@ -10,8 +10,8 @@ import CoreAudioKit
 /// Animated per card: width, height, offset, opacity.
 /// Animated inside SongCardView: corner radius, ring padding, font sizes.
 struct SongsView: View {
-    @StateObject private var clock = MIDIClockState()
-    @StateObject private var store = SongsObservableStore()
+    @State private var clock = MIDIClockState()
+    @State private var store = SongsObservableStore()
 
     @State private var selectedID: SongRecord.ID?
     @State private var isFocused: Bool = true

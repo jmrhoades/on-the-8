@@ -3,7 +3,7 @@ import SwiftUI
 /// SwiftUI replacement for the ObjC ring view hierarchy:
 /// RingView + BaseRing + CircleProgressView + MIDIStatusView + NumbersLabelView + AccentView
 struct ProgressRingView: View {
-    @ObservedObject var clock: MIDIClockState
+    var clock: MIDIClockState
     var isFocused: Bool = true
     var accent: AccentColor = .defaultAccent
 
@@ -143,7 +143,7 @@ struct WaitingRingView: View {
 
 /// Network status icon + connection checkmark animation + connected ring draw-on.
 struct MIDIStatusOverlay: View {
-    @ObservedObject var clock: MIDIClockState
+    var clock: MIDIClockState
 
     @State private var showCheckmark = false
     @State private var checkmarkProgress: CGFloat = 0
@@ -286,7 +286,7 @@ struct BarNumberView: View {
 
 /// Full-screen gradient flash on bar reset.
 struct AccentFlashView: View {
-    @ObservedObject var clock: MIDIClockState
+    var clock: MIDIClockState
     var accent: AccentColor = .defaultAccent
 
     @State private var showFlash = false
@@ -320,7 +320,7 @@ struct AccentFlashView: View {
 
 #Preview("Progress Ring - Counting") {
     struct CountingPreview: View {
-        @StateObject private var clock = MIDIClockState()
+        @State private var clock = MIDIClockState()
         @State private var ticks = 0
         @State private var bar = 1
 

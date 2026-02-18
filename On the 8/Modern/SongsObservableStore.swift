@@ -1,13 +1,13 @@
 import Foundation
-import Combine
 
-/// Thin ObservableObject wrapper around SongsDataStore that publishes [SongRecord].
+/// Thin Observable wrapper around SongsDataStore.
 /// Replaces the NSMutableArray-based song management in SongsViewController.
 @MainActor
-final class SongsObservableStore: ObservableObject {
-    @Published var songs: [SongRecord] = []
+@Observable
+final class SongsObservableStore {
+    var songs: [SongRecord] = []
 
-    private let store = SongsDataStore.shared
+    @ObservationIgnored private let store = SongsDataStore.shared
 
     init() {
         reload()
@@ -65,6 +65,20 @@ final class SongsObservableStore: ObservableObject {
     func updateSongAccentColor(id: UUID, color: AccentColor) {
         guard let index = songs.firstIndex(where: { $0.id == id }) else { return }
         songs[index].accentColor = color
+        songs[index].updatedAt = Date()
+        persist()
+    }
+
+    func updateSongControlChange(id: UUID, cc: Int) {
+        guard let index = songs.firstIndex(where: { $0.id == id }) else { return }
+        songs[index].controlChange = cc
+        songs[index].updatedAt = Date()
+        persist()
+    }
+
+    func updateSongBarCount(id: UUID, pickerIndex: Int) {
+        guard let index = songs.firstIndex(where: { $0.id == id }) else { return }
+        songs[index].barCount = "\(pickerIndex)"
         songs[index].updatedAt = Date()
         persist()
     }
