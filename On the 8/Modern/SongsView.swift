@@ -4,8 +4,11 @@ import CoreAudioKit
 /// Main song carousel view.
 ///
 /// ZStack-based carousel — no ScrollView layout to fight.
+/// The card layer ignores the bottom container safe area so that
+/// GeometryReader height is stable regardless of toolbar visibility.
 /// Focused: card fills available area (top safe → screen bottom).
-/// List: card proportionally smaller, centered, drag to page.
+/// List: card proportionally smaller, centered above home indicator, drag to page.
+/// The system `.toolbar(.bottomBar)` provides Liquid Glass capsule grouping on iOS 26+.
 ///
 /// Animated per card: width, height, offset, opacity.
 /// Animated inside SongCardView: corner radius, ring padding, font sizes.
@@ -44,13 +47,31 @@ struct SongsView: View {
                     }
                 }
             }
+            .ignoresSafeArea(.container, edges: .bottom)
             .ignoresSafeArea(.keyboard)
             .toolbar(.hidden, for: .navigationBar)
-            .toolbar(.hidden, for: .bottomBar)
-            .overlay(alignment: .bottom) {
-                if !isFocused {
-                    listModeBar
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
+            .toolbar(isFocused ? .hidden : .visible, for: .bottomBar)
+            .toolbar {
+                ToolbarItemGroup(placement: .bottomBar) {
+                    Button { showAbout = true } label: {
+                        Image(systemName: "questionmark.circle")
+                    }
+                    .tint(Color(uiColor: .tertiaryLabel))
+
+                    Spacer()
+
+                    Button { deleteSelectedSong() } label: {
+                        Image(systemName: "trash")
+                    }
+                    .disabled(store.songs.isEmpty)
+
+                    Button { showBluetoothMIDI = true } label: {
+                        Image(systemName: "antenna.radiowaves.left.and.right")
+                    }
+
+                    Button { addSong() } label: {
+                        Image(systemName: "plus")
+                    }
                 }
             }
             .onAppear {
@@ -84,11 +105,8 @@ struct SongsView: View {
     private func songCarousel(in geo: GeometryProxy) -> some View {
         let availW = geo.size.width
         let availH = geo.size.height
-        // Focused card: from content top to device bottom (behind toolbar)
-        let focusedH = UIScreen.main.bounds.height - geo.frame(in: .global).minY
-        let bottomExtension = focusedH - availH
         let listW = availW - 96
-        let listH = listW * focusedH / availW
+        let listH = listW * availH / availW
         let gap: CGFloat = 20
 
         return ZStack {
@@ -119,9 +137,9 @@ struct SongsView: View {
                     }
                 )
                     .frame(width: isSelected ? availW : listW,
-                           height: isSelected ? focusedH : listH)
+                           height: isSelected ? availH : listH)
                     .offset(x: xOffset(for: song, cardWidth: listW, gap: gap),
-                            y: cardYOffset(for: song, isSelected: isSelected, bottomExtension: bottomExtension))
+                            y: cardYOffset(for: song, isSelected: isSelected))
                     .scaleEffect(cardScale(for: song, isSelected: isSelected))
                     .opacity(cardOpacity(for: song))
                     .onTapGesture {
@@ -217,14 +235,22 @@ struct SongsView: View {
         return 1
     }
 
-    private func cardYOffset(for song: SongRecord, isSelected: Bool, bottomExtension: CGFloat) -> CGFloat {
+    /// Device bottom safe area (home indicator), used to center list-mode cards
+    /// in the usable area since the card layer extends past the home indicator.
+    private var deviceBottomSafe: CGFloat {
+        UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first?.windows.first?.safeAreaInsets.bottom ?? 0
+    }
+
+    private func cardYOffset(for song: SongRecord, isSelected: Bool) -> CGFloat {
         if isSelected && isFocused {
-            return bottomExtension / 2 + focusPullOffset * 0.5
+            return focusPullOffset * 0.5
         }
         if song.id == dismissingID {
-            return dismissOffset
+            return dismissOffset - deviceBottomSafe / 2
         }
-        return 0
+        return -deviceBottomSafe / 2
     }
 
     private func cardScale(for song: SongRecord, isSelected: Bool) -> CGFloat {
@@ -324,44 +350,6 @@ struct SongsView: View {
         selectedID = store.songs[idx - 1].id
     }
 
-    // MARK: - List Mode Bar
-
-    private var listModeBar: some View {
-        HStack {
-            Button { showAbout = true } label: {
-                Image(systemName: "questionmark.circle")
-                    .font(.system(size: 20))
-            }
-            .tint(Color(uiColor: .tertiaryLabel))
-
-            Spacer()
-
-            HStack(spacing: 20) {
-                Button { deleteSelectedSong() } label: {
-                    Image(systemName: "trash")
-                        .font(.system(size: 17))
-                }
-                .disabled(store.songs.isEmpty)
-
-                Button { showBluetoothMIDI = true } label: {
-                    Image(systemName: "antenna.radiowaves.left.and.right")
-                        .font(.system(size: 17))
-                }
-
-                Button { addSong() } label: {
-                    Image(systemName: "plus")
-                        .font(.system(size: 17))
-                }
-            }
-            .tint(Color(uiColor: .tertiaryLabel))
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .modifier(GlassBackground())
-        }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 8)
-    }
-
     // MARK: - Empty State
 
     private var emptyState: some View {
@@ -448,19 +436,6 @@ struct SongsView: View {
                 selectedID = song.id
             }
             updateBarCountForSelection()
-        }
-    }
-}
-
-// MARK: - Glass Background Modifier
-
-/// Applies `.glassEffect` on iOS 26+, falls back to `.ultraThinMaterial` on older versions.
-private struct GlassBackground: ViewModifier {
-    func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
-            content.glassEffect(in: .capsule)
-        } else {
-            content.background(.ultraThinMaterial, in: Capsule())
         }
     }
 }
