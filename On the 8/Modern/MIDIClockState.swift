@@ -87,6 +87,13 @@ final class MIDIClockState: NSObject {
         scanTimer = nil
         stopElapsedTimer()
         NotificationCenter.default.removeObserver(self)
+
+        // Break the strong delegate cycle — PGMidiSession singleton
+        // declares its delegate property as `strong` (PGArc.h).
+        let session = PGMidiSession.shared()
+        if session?.delegate === self {
+            session?.delegate = nil
+        }
     }
 
     deinit {
