@@ -24,13 +24,16 @@ final class MIDIClockState: NSObject {
     var lastReceivedNote: String?
     var isFirstConnectionAnimationPending: Bool = false
 
+    /// Incremented each time the tick counter wraps (full cycle complete).
+    /// ProgressArcView observes this to restart its predictive sweep.
+    var cycleWrapCount: Int = 0
+
     // MARK: - Internal counters (not observed)
 
     @ObservationIgnored private var tickCount: Int = 0
     @ObservationIgnored private var barCount: Int = 1
     @ObservationIgnored private var beatCount: Int = 0
-    private(set) var percent: Double = 0
-    @ObservationIgnored private(set) var isWrapping: Bool = false
+    @ObservationIgnored private(set) var percent: Double = 0
     @ObservationIgnored private var isFirstRun: Bool = true
 
     // MARK: - Timers
@@ -122,7 +125,6 @@ final class MIDIClockState: NSObject {
 
     private func resetCounters() {
         percent = 0
-        isWrapping = false
         beatCount = 0
         barCount = 1
         tickCount = 0
@@ -247,11 +249,9 @@ extension MIDIClockState: PGMidiSessionDelegate {
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             let totalTicks = 95.0 * Double(self.barCountUnit)
-            // Set wrapping flag BEFORE percent changes so the arc view
-            // can read it during the same update cycle to skip animation.
-            self.isWrapping = self.tickCount == Int(totalTicks) - 1
-            if self.isWrapping {
+            if self.tickCount == Int(totalTicks) - 1 {
                 self.tickCount = 0
+                self.cycleWrapCount += 1
             } else {
                 self.tickCount += 1
             }

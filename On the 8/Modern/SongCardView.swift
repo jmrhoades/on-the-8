@@ -32,16 +32,8 @@ struct SongCardView: View {
 
     private static let labelFont: Font = .system(size: 32, weight: .light, design: .rounded)
 
-    /// Scale factor: 1.0 when focused, proportionally smaller in list mode.
-    private static let screenW = UIScreen.main.bounds.width
-    private static let listScale: CGFloat = (screenW - 96) / screenW
-
     /// Fixed ring size — always the focused-mode dimension so ring never redraws on focus change.
-    private static let ringSize: CGFloat = screenW - 64
-
-    private var contentScale: CGFloat { isFocused ? 1.0 : Self.listScale }
-
-    private var cornerRadius: CGFloat { 55 * contentScale }
+    private static let ringSize: CGFloat = UIScreen.main.bounds.width - 64
 
     /// Accent when connected (idle, playing, or paused).
     private var accentColor: Color {
@@ -65,7 +57,6 @@ struct SongCardView: View {
                     ProgressRingView(clock: clock, isFocused: isFocused, accent: song.accentColor)
                         .overlay { barCountOverlay }
                         .frame(width: Self.ringSize, height: Self.ringSize)
-                        .scaleEffect(contentScale)
                 }
 
             // Bottom toolbar — 96pt tall, 24pt horizontal padding
@@ -74,9 +65,9 @@ struct SongCardView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
             showFlash ? Color(uiColor: song.accentColor.tier1) : Self.cardColor,
-            in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            in: RoundedRectangle(cornerRadius: 55, style: .continuous)
         )
-        .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 55, style: .continuous))
         .onChange(of: clock.barNumber) {
             guard clock.isPlaying, isFocused else { return }
             if clock.barNumber == clock.barCountUnit {
@@ -177,8 +168,6 @@ struct SongCardView: View {
                 }
                 .opacity(isFocused && !clock.isConnected ? 0 : 1)
             }
-            .scaleEffect(contentScale, anchor: .topLeading)
-
             Spacer()
 
             // Help button — visible in focused waiting state
@@ -218,12 +207,10 @@ struct SongCardView: View {
             // List mode: CC picker (left) and accent color picker (right)
             HStack {
                 ccPicker
-                    .scaleEffect(contentScale, anchor: .bottomLeading)
 
                 Spacer()
 
                 accentColorPicker
-                    .scaleEffect(contentScale, anchor: .bottomTrailing)
             }
             .opacity(isFocused ? 0 : 1)
         }
@@ -464,33 +451,27 @@ private struct BarCountWheelPicker: View {
 }
 
 #Preview("List Mode - Edited") {
-    let screenW: CGFloat = 393
-    let screenH: CGFloat = 852
-    let listW = screenW - 96
-    let listH = listW * screenH / screenW
+    let listScale: CGFloat = (UIScreen.main.bounds.width - 96) / UIScreen.main.bounds.width
     let clock = MIDIClockState()
     SongCardView(
         song: SongRecord(title: "Song Title", key: "C#", controlChange: 1, bpm: "140", barCount: "3"),
         isFocused: false,
         clock: clock
     )
-    .frame(width: listW, height: listH)
+    .scaleEffect(listScale)
     .background(.black)
     .preferredColorScheme(.dark)
 }
 
 #Preview("List Mode - Empty") {
-    let screenW: CGFloat = 393
-    let screenH: CGFloat = 852
-    let listW = screenW - 96
-    let listH = listW * screenH / screenW
+    let listScale: CGFloat = (UIScreen.main.bounds.width - 96) / UIScreen.main.bounds.width
     let clock = MIDIClockState()
     SongCardView(
         song: SongRecord(title: "", key: "", controlChange: 1, bpm: "", barCount: "1"),
         isFocused: false,
         clock: clock
     )
-    .frame(width: listW, height: listH)
+    .scaleEffect(listScale)
     .background(.black)
     .preferredColorScheme(.dark)
 }

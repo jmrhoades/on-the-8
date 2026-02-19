@@ -68,12 +68,17 @@ struct ProgressRingView: View {
 
 // MARK: - Progress Arc
 
-/// Isolated subview that reads only `clock.percent`, preventing tick updates
-/// from re-evaluating the entire ProgressRingView hierarchy.
+/// Predictive sweep arc — one animation per cycle instead of per-tick.
 ///
-/// Uses SwiftUI's animation system to interpolate Shape.trim() through
-/// Core Animation off-main-thread — the SwiftUI equivalent of the old
-/// CAShapeLayer.strokeEnd approach. No TimelineView, no per-frame body calls.
+/// Launches a `.linear` animation from 0→1 immediately when playback
+/// starts, using the last known BPM (or a 120 BPM fallback). Core
+/// Animation interpolates Shape.trim off-main-thread at display rate.
+///
+/// Drift correction is invisible: on each bar change (and when BPM
+/// first arrives or changes), the view estimates its current presentation
+/// value from elapsed time, snaps to that estimate (no visible jump),
+/// then retargets the sweep so the arc arrives at 1.0 in sync with the
+/// actual MIDI cycle. The speed subtly adjusts — never a hard cut.
 private struct ProgressArcView: View {
     var clock: MIDIClockState
     var gradient: AngularGradient
@@ -81,25 +86,110 @@ private struct ProgressArcView: View {
 
     @State private var displayPercent: Double = 0
 
+    // Sweep bookkeeping — used to estimate presentation value on retarget
+    @State private var sweepStartTime: CFTimeInterval = 0
+    @State private var sweepStartPercent: Double = 0
+    @State private var sweepDuration: Double = 0
+
+    /// Full cycle duration from current BPM. Returns 0 when BPM is unknown.
+    private var cycleDuration: Double {
+        guard clock.bpm > 0 else { return 0 }
+        return 240.0 / Double(clock.bpm) * Double(clock.barCountUnit)
+    }
+
+    /// Fallback cycle duration when BPM isn't known yet (assumes 120 BPM).
+    private var fallbackCycleDuration: Double {
+        240.0 / 120.0 * Double(clock.barCountUnit)
+    }
+
+    /// Estimated presentation value from elapsed time since sweep started.
+    private var estimatedPercent: Double {
+        guard sweepDuration > 0 else { return sweepStartPercent }
+        let elapsed = CACurrentMediaTime() - sweepStartTime
+        let progress = min(elapsed / sweepDuration, 1.0)
+        return sweepStartPercent + (1.0 - sweepStartPercent) * progress
+    }
+
     var body: some View {
         Circle()
             .trim(from: 0, to: displayPercent)
             .stroke(gradient, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
             .rotationEffect(.degrees(-90))
-            .onChange(of: clock.percent) { old, new in
-                if new < old || !clock.isPlaying {
-                    // Wrap-around or stop: snap without animation
-                    var t = Transaction()
-                    t.disablesAnimations = true
-                    withTransaction(t) { displayPercent = new }
+            .onChange(of: clock.isPlaying) { _, playing in
+                if playing {
+                    snap(to: 0)
+                    beginSweep(from: 0)
                 } else {
-                    // Normal tick: Core Animation interpolates the trim off-main-thread
-                    withAnimation(.linear(duration: clock.tickDuration)) {
-                        displayPercent = new
-                    }
+                    snap(to: 0)
+                    sweepDuration = 0
                 }
             }
-            .onAppear { displayPercent = clock.percent }
+            .onChange(of: clock.cycleWrapCount) {
+                guard clock.isPlaying else { return }
+                snap(to: 0)
+                beginSweep(from: 0)
+            }
+            .onChange(of: clock.bpm) { _, new in
+                guard clock.isPlaying, new > 0 else { return }
+                retarget()
+            }
+            .onChange(of: clock.barNumber) {
+                guard clock.isPlaying else { return }
+                retarget()
+            }
+            .onAppear {
+                if clock.isPlaying {
+                    snap(to: clock.percent)
+                    beginSweep(from: clock.percent)
+                }
+            }
+    }
+
+    /// Start a sweep from `startPercent` → 1.0.
+    /// Uses real BPM if known, otherwise a 120 BPM fallback.
+    private func beginSweep(from startPercent: Double) {
+        let totalDuration = cycleDuration > 0 ? cycleDuration : fallbackCycleDuration
+        let duration = totalDuration * (1.0 - startPercent)
+        guard duration > 0 else { return }
+
+        sweepStartTime = CACurrentMediaTime()
+        sweepStartPercent = startPercent
+        sweepDuration = duration
+
+        withAnimation(.linear(duration: duration)) {
+            displayPercent = 1.0
+        }
+    }
+
+    /// Invisibly retarget the sweep to align with actual MIDI position.
+    ///
+    /// 1. Estimates where the arc is visually (from elapsed time)
+    /// 2. Snaps to that estimate (no visible jump — matches presentation)
+    /// 3. Calculates corrected remaining time from actual MIDI percent
+    /// 4. Sweeps to 1.0 — speed subtly adjusts to converge with MIDI
+    private func retarget() {
+        guard cycleDuration > 0 else { return }
+
+        let estimated = estimatedPercent
+        snap(to: estimated)
+
+        let remaining = cycleDuration * (1.0 - clock.percent)
+        guard remaining > 0 else { return }
+
+        sweepStartTime = CACurrentMediaTime()
+        sweepStartPercent = estimated
+        sweepDuration = remaining
+
+        withAnimation(.linear(duration: remaining)) {
+            displayPercent = 1.0
+        }
+    }
+
+    /// Instant snap to a value, no animation.
+    private func snap(to value: Double) {
+        var t = Transaction()
+        t.disablesAnimations = true
+        withTransaction(t) { displayPercent = value }
     }
 }
 

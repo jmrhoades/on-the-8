@@ -6,13 +6,19 @@ import CoreAudioKit
 /// ZStack-based carousel — no ScrollView layout to fight.
 /// The card layer ignores the bottom container safe area so that
 /// GeometryReader height is stable regardless of toolbar visibility.
-/// Focused: card fills available area (top safe → screen bottom).
-/// List: card proportionally smaller, centered above home indicator, drag to page.
+/// App-switcher model: cards always render at full-screen size.
+/// Focused: scaleEffect 1.0. List: scaleEffect ~0.756, offset positions carousel.
 /// The system `.toolbar(.bottomBar)` provides Liquid Glass capsule grouping on iOS 26+.
 ///
-/// Animated per card: width, height, offset, opacity.
-/// Animated inside SongCardView: corner radius, ring padding, font sizes.
+/// Animated per card: scaleEffect, offset, opacity.
+/// Cards always render at full-screen size; list mode applies scaleEffect.
 struct SongsView: View {
+    /// Visual scale in list mode — card renders full-screen, parent scales down.
+    private static let listScale: CGFloat = {
+        let w = UIScreen.main.bounds.width
+        return (w - 96) / w
+    }()
+
     @State private var clock = MIDIClockState()
     @State private var store = SongsObservableStore()
 
@@ -105,8 +111,7 @@ struct SongsView: View {
     private func songCarousel(in geo: GeometryProxy) -> some View {
         let availW = geo.size.width
         let availH = geo.size.height
-        let listW = availW - 96
-        let listH = listW * availH / availW
+        let visualW = availW * Self.listScale   // visual width after scale
         let gap: CGFloat = 20
 
         return ZStack {
@@ -136,11 +141,10 @@ struct SongsView: View {
                         showAbout = true
                     }
                 )
-                    .frame(width: isSelected ? availW : listW,
-                           height: isSelected ? availH : listH)
-                    .offset(x: xOffset(for: song, cardWidth: listW, gap: gap),
+                    .frame(width: availW, height: availH)
+                    .scaleEffect(cardDisplayScale(for: song, isSelected: isSelected))
+                    .offset(x: xOffset(for: song, visualCardWidth: visualW, gap: gap),
                             y: cardYOffset(for: song, isSelected: isSelected))
-                    .scaleEffect(cardScale(for: song, isSelected: isSelected))
                     .opacity(cardOpacity(for: song))
                     .onTapGesture {
                         guard dismissingID == nil else { return }
@@ -177,7 +181,7 @@ struct SongsView: View {
                             if dragAxis == .vertical {
                                 dismissingID = cardIDNearestTo(
                                     point: value.startLocation,
-                                    cardWidth: listW, gap: gap,
+                                    visualCardWidth: visualW, gap: gap,
                                     containerWidth: availW
                                 )
                             }
@@ -219,10 +223,10 @@ struct SongsView: View {
 
     // MARK: - Offset
 
-    private func xOffset(for song: SongRecord, cardWidth: CGFloat, gap: CGFloat) -> CGFloat {
+    private func xOffset(for song: SongRecord, visualCardWidth: CGFloat, gap: CGFloat) -> CGFloat {
         guard let selIdx = selectedIndex else { return 0 }
         let idx = store.songs.firstIndex(where: { $0.id == song.id }) ?? 0
-        let baseOffset = CGFloat(idx - selIdx) * (cardWidth + gap)
+        let baseOffset = CGFloat(idx - selIdx) * (visualCardWidth + gap)
         if isFocused { return baseOffset }
         return baseOffset + dragOffset
     }
@@ -253,24 +257,29 @@ struct SongsView: View {
         return -deviceBottomSafe / 2
     }
 
-    private func cardScale(for song: SongRecord, isSelected: Bool) -> CGFloat {
-        if isSelected && isFocused {
-            return 1.0 - min(focusPullOffset / 1000, 0.1)
+    private func cardDisplayScale(for song: SongRecord, isSelected: Bool) -> CGFloat {
+        if isFocused {
+            // Focused: all cards at full size (non-selected hidden via opacity).
+            // Returning 1.0 for all prevents scale-in artifact on app start
+            // when selectedID hasn't been set yet.
+            let pullScale = isSelected ? min(focusPullOffset / 1000, 0.1) : 0
+            return 1.0 - pullScale
         }
+        // List mode: list scale with dismiss shrink
         if song.id == dismissingID {
             let progress = min(abs(dismissOffset) / 300, 1.0)
-            return 1.0 - progress * 0.15
+            return Self.listScale * (1.0 - progress * 0.15)
         }
-        return 1.0
+        return Self.listScale
     }
 
-    private func cardIDNearestTo(point: CGPoint, cardWidth: CGFloat, gap: CGFloat, containerWidth: CGFloat) -> SongRecord.ID? {
+    private func cardIDNearestTo(point: CGPoint, visualCardWidth: CGFloat, gap: CGFloat, containerWidth: CGFloat) -> SongRecord.ID? {
         guard let selIdx = selectedIndex else { return selectedID }
         let containerCenter = containerWidth / 2
         var bestID = selectedID
         var bestDist = CGFloat.greatestFiniteMagnitude
         for (i, song) in store.songs.enumerated() {
-            let baseOffset = CGFloat(i - selIdx) * (cardWidth + gap)
+            let baseOffset = CGFloat(i - selIdx) * (visualCardWidth + gap)
             let cardCenter = containerCenter + baseOffset + dragOffset
             let dist = abs(point.x - cardCenter)
             if dist < bestDist {
